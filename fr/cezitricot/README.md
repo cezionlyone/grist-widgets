@@ -2,6 +2,7 @@
 
 Carnet de tricot pour Grist, en français (madeXcé) : laines, modèles, matériel, dessins et calculs.
 
+- Accueil : le tricot en cours et son avancement, des idées à tricoter, le panier de laines et le geste du jour.
 - Modèles : catalogue avec filtres et tri, photos, patrons PDF, instructions par taille, laine d'origine et besoins par taille.
 - Je tricote : un gros bouton compte les rangs, morceau par morceau (dos, manche 1, manche 2…), avec l'étape d'instructions en face.
 - Glossaire : 47 termes de départ, à compléter et corriger. Les mots connus des instructions ouvrent leur définition.
@@ -18,6 +19,18 @@ Adresse à coller dans Grist : `https://cezionlyone.github.io/grist-widgets/fr/c
 
 Dans le panneau de droite de la vue personnalisée, rubrique « Accès », choisissez « Accès complet au document ». Au premier affichage, un bouton crée les tables et les champs manquants. Les données déjà saisies sont conservées.
 
+## Une page Grist par vue
+
+Ajoutez `?vue=` à l'adresse pour n'afficher qu'une vue, par exemple `https://cezionlyone.github.io/grist-widgets/fr/cezitricot/?vue=laines`. Sans ce paramètre, l'appli complète s'affiche avec son menu.
+
+Vues : `accueil`, `modeles`, `laines`, `materiel`, `projets`, `instructions`, `compteur`, `glossaire`, `dessins`, `calcul`, `mensurations`, `mesure`, `magasin`, `magique`, `reglages`.
+
+La table Grist d'origine peut rester sur la page, réduite dans la barre du haut.
+
+## Illustrations
+
+Sans photo, l'appli dessine l'ouvrage, la pelote ou l'outil. La couleur vient de la teinte de la laine, ou du nom de sa couleur (colonne formule « Teinte affichée »). Une photo ajoutée remplace le dessin.
+
 ## Où sont les calculs
 
 Les calculs sont des colonnes formules de Grist (métrages, faisabilité, prix, placement des dessins, sur mesure). Le rang en cours, l'avancement et les mots du glossaire présents dans une étape sont aussi calculés par Grist. Sans le widget, l'interrupteur « Rang fini » de la page Compteur de rangs ajoute un rang à chaque clic. Le widget envoie la saisie et affiche les résultats : sans lui, les tables et leurs formules continuent de fonctionner. L'éditeur de grilles, les aperçus en couleur et les actions groupées (réserver la laine d'un projet, dupliquer un modèle) demandent le widget.
@@ -25,5 +38,7 @@ Les calculs sont des colonnes formules de Grist (métrages, faisabilité, prix, 
 Les textes du glossaire sont rédigés pour ce widget. Les liens mènent aux vidéos DROPS Design et aux pages du Craft Yarn Council.
 
 Ce dossier ne contient que du code : ni patron, ni photo, ni mensurations.
+
+La police des titres est Fraunces, sous licence SIL Open Font License 1.1 (© The Fraunces Project Authors).
 
 Licence MIT. made X Cé
