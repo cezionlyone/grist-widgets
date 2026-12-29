@@ -191,8 +191,17 @@ header h1 button{all:unset;cursor:pointer}header h1 button:focus-visible{outline
 .projet>img,.projet>.ouvrage{height:200px}.projet .suivi{margin-top:12px}.projet .anneau progress{width:76px;height:76px;--e:8px}.projet .anneau>div{font-size:15px}.retour{margin-bottom:14px}
 @media(min-width:1000px){.heros~section .grille.cat{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(min-width:701px){header nav button.roue{padding-inline:7px}.roue .ico{display:inline!important}.roue .mot2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
-nav[hidden]{display:none!important}
+nav[hidden],#origine[hidden]{display:none!important}
 .outilD{display:block;width:100%;height:104px}.attente{color:#3A3026;font-size:14px}.creer>.ouvrage{height:230px}
+
+/* longueur des aiguilles */
+.lgcm{display:inline-block;padding:2px 10px;border-radius:10px;background:var(--accent-l);color:var(--ink);font-weight:700;white-space:nowrap}
+.mesures{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}.aNoter{width:auto;margin:0;padding:6px 8px;min-height:40px;border:1.5px dashed var(--accent);border-radius:12px;background:var(--s);color:var(--accent);font-weight:600;font-size:14px}
+.aMoi{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-top:4px;font-size:14px}
+.qte{white-space:nowrap;font-weight:600}
+.carte,.heros .toile{position:relative}.numeros{position:absolute;top:10px;right:10px;z-index:1;display:grid;gap:6px;pointer-events:none}.numero{display:grid;place-content:center;justify-items:center;width:56px;height:56px;border-radius:50%;background:#1B2A33;color:#FFF;box-shadow:0 0 0 3px #FFF,0 3px 10px rgb(0 0 0/.35);font-size:11px;font-weight:600;line-height:1.1}.numero b{font-size:23px;line-height:1;font-variant-numeric:tabular-nums}.fiche .numero{width:68px;height:68px;font-size:12px}.fiche .numero b{font-size:29px}
+@media(max-width:700px){.numeros{top:8px;right:8px}.grille.cat .numero{width:48px;height:48px;font-size:10px}.grille.cat .numero b{font-size:20px}}
+.heros .toile>.numeros{width:auto;height:auto;min-height:0;top:16px;right:16px}.heros .numero{width:68px;height:68px}.heros .numero b{font-size:29px}
 </style>
 </head>
 <body>
@@ -255,43 +264,64 @@ const SCHEMA = [
     "label": "Photo"
    },
    {
+    "id": "Laine_origine",
+    "type": "Ref:Laines",
+    "label": "Laine du patron",
+    "v": "Libelle",
+    "d": "La fiche de cette laine, dans la table Laines. Ses caractéristiques remplissent les champs du modèle."
+   },
+   {
     "id": "Epaisseur",
     "type": "Choice",
-    "label": "Épaisseur de laine",
-    "ch": "epaisseur"
+    "label": "Type de laine (épaisseur)",
+    "ch": "epaisseur",
+    "f": "return $Laine_origine.Epaisseur or value",
+    "decl": 2
    },
    {
     "id": "Fibre",
     "type": "Choice",
     "label": "Matière",
-    "ch": "fibre"
+    "ch": "fibre",
+    "f": "return $Laine_origine.Fibre or value",
+    "decl": 2
    },
    {
     "id": "Composition",
     "type": "Text",
     "label": "Composition de la laine prévue",
+    "f": "return $Laine_origine.Composition or value",
+    "decl": 2,
     "d": "Comme sur l'étiquette : 80 % laine, 20 % alpaga."
    },
    {
     "id": "Marque_laine",
     "type": "Choice",
     "label": "Marque de la laine prévue",
-    "ch": "marque"
+    "ch": "marque",
+    "f": "return $Laine_origine.Marque or value",
+    "decl": 2
    },
    {
     "id": "Laine_conseillee",
     "type": "Text",
-    "label": "Laine conseillée"
+    "label": "Laine conseillée",
+    "f": "return $Laine_origine.Nom or value",
+    "decl": 2
    },
    {
     "id": "Metrage_pelote",
     "type": "Numeric",
-    "label": "Métrage d'une pelote conseillée (m)"
+    "label": "Métrage d'une pelote conseillée (m)",
+    "f": "return $Laine_origine.Metrage_pelote or value",
+    "decl": 2
    },
    {
     "id": "Poids_pelote",
     "type": "Numeric",
-    "label": "Poids d'une pelote conseillée (g)"
+    "label": "Poids d'une pelote conseillée (g)",
+    "f": "return $Laine_origine.Poids_pelote or value",
+    "decl": 2
    },
    {
     "id": "Echantillon_mailles",
@@ -344,6 +374,13 @@ const SCHEMA = [
     "id": "Exemple",
     "type": "Bool",
     "label": "Ligne d'exemple"
+   },
+   {
+    "id": "Aiguilles_mm",
+    "type": "Text",
+    "label": "Numéro d'aiguille (mm)",
+    "d": "Les tailles d'aiguilles du modèle, d'après le matériel nécessaire.",
+    "f": "t = ('Aiguilles droites', 'Aiguilles circulaires', 'Aiguilles double pointe', 'Pointes interchangeables')\nb = [x for x in Besoins_materiel.lookupRecords(Modele=$id, order_by='id') if x.Taille_mm]\nr = []\nfor x in [x for x in b if x.Type in t] or [x for x in b if x.Type == 'Crochet']:\n  n = ('%g' % round(x.Taille_mm, 2)).replace('.', ',')\n  if n not in r:\n    r.append(n)\nreturn ' · '.join(r)"
    },
    {
     "id": "Taille_choisie",
@@ -481,6 +518,12 @@ const SCHEMA = [
     "label": "Aiguilles conseillées"
    },
    {
+    "id": "Echantillon",
+    "type": "Text",
+    "label": "Échantillon",
+    "d": "Comme sur l'étiquette : 16 m x 20 rgs en 5 mm."
+   },
+   {
     "id": "Emplacement",
     "type": "Text",
     "label": "Rangement"
@@ -530,6 +573,13 @@ const SCHEMA = [
     "type": "Numeric",
     "label": "Valeur du stock (€)",
     "f": "return round($Pelotes_dispo * ($Prix_pelote or 0), 2)"
+   },
+   {
+    "id": "Pour_modeles",
+    "type": "RefList:Modeles",
+    "label": "Laine prévue pour",
+    "v": "Nom",
+    "f": "return sorted(set(b.Modele for b in Besoins_laine.lookupRecords(Laine_origine=$id) if b.Modele), key=lambda m: m.id)"
    },
    {
     "id": "Modeles_une_couleur",
@@ -750,6 +800,14 @@ const SCHEMA = [
     "label": "Fil"
    },
    {
+    "id": "Laine_origine",
+    "type": "Ref:Laines",
+    "label": "Laine du patron",
+    "v": "Libelle",
+    "f": "return value or (None if $Laine_prevue else $Modele.Laine_origine)",
+    "decl": 2
+   },
+   {
     "id": "Laine_prevue",
     "type": "Text",
     "label": "Laine prévue, si différente"
@@ -768,20 +826,16 @@ const SCHEMA = [
     "id": "Metrage_pelote",
     "type": "Numeric",
     "label": "Métrage d'une pelote (m)",
-    "f": "return value or $Modele.Metrage_pelote",
-    "decl": [
-     "Modele"
-    ]
+    "f": "return $Laine_origine.Metrage_pelote or value or $Modele.Metrage_pelote",
+    "decl": 2
    },
    {
     "id": "Epaisseur",
     "type": "Choice",
     "label": "Épaisseur",
     "ch": "epaisseur",
-    "f": "return value or $Modele.Epaisseur",
-    "decl": [
-     "Modele"
-    ]
+    "f": "return $Laine_origine.Epaisseur or value or $Modele.Epaisseur",
+    "decl": 2
    },
    {
     "id": "Metrage_patron",
@@ -899,7 +953,7 @@ const SCHEMA = [
     "type": "RefList:Materiel",
     "label": "Matériel qui convient",
     "v": "Libelle",
-    "f": "def taille(m):\n  return not $Taille_mm or abs((m.Taille_mm or 0) - $Taille_mm) < 0.01\ndef longueur(m):\n  return not $Longueur_cm or (m.Longueur_cm or 0) >= $Longueur_cm\ntypes = ['Aiguilles circulaires', 'Aiguilles droites'] if $Type == 'Aiguilles droites' else [$Type]\nr = []\nfor t in types:\n  for m in Materiel.lookupRecords(Type=t):\n    if taille(m) and (longueur(m) or $Type == 'Aiguilles droites'):\n      r.append(m)\nif $Type in ('Aiguilles circulaires', 'Aiguilles droites'):\n  cables = [c for c in Materiel.lookupRecords(Type='Câble interchangeable') if longueur(c) or $Type == 'Aiguilles droites']\n  pointes = [p for p in Materiel.lookupRecords(Type='Pointes interchangeables') if taille(p)]\n  if cables and pointes:\n    r += pointes + cables\nreturn r"
+    "f": "def taille(m):\n  return not $Taille_mm or abs((m.Taille_mm or 0) - $Taille_mm) < 0.01\ndef longueur(m):\n  return not $Longueur_cm or (m.Longueur_cm or 0) >= $Longueur_cm\ntypes = ['Aiguilles circulaires', 'Aiguilles droites'] if $Type == 'Aiguilles droites' else [$Type]\nr = []\nfor t in types:\n  for m in Materiel.lookupRecords(Type=t):\n    if taille(m) and (longueur(m) or ($Type == 'Aiguilles droites' and (t != $Type or not m.Longueur_cm))):\n      r.append(m)\nif $Type in ('Aiguilles circulaires', 'Aiguilles droites'):\n  cables = [c for c in Materiel.lookupRecords(Type='Câble interchangeable') if longueur(c) or $Type == 'Aiguilles droites']\n  pointes = [p for p in Materiel.lookupRecords(Type='Pointes interchangeables') if taille(p)]\n  if cables and pointes:\n    r += pointes + cables\nreturn r"
    },
    {
     "id": "Etat",
@@ -1810,7 +1864,7 @@ function champ(c, v){
   if (c.t === 'fichiers') { F.fichiers[c.k] = {ids:liste(v), neufs:[]}; return `<div><label for="f-${c.k}">${c.l}</label><div class="fichiers" data-fichiers="${c.k}"></div><input id="f-${c.k}" type="file" data-ajoutfichier="${c.k}" multiple ${c.accept ? `accept="${c.accept}"` : ''}></div>`; }
   if (c.t === 'case') return `<label class="case"><input type="checkbox" name="${c.k}" ${v?'checked':''}> ${c.l}</label>`;
   const i = c.t === 'choix' ? selChoix(c.ch, v, c.k) : c.t === 'texte' ? `<textarea name="${c.k}" ${a}>${esc(v)}</textarea>` : c.t === 'couleur' ? `<input type="color" name="${c.k}" value="${/^#[0-9a-f]{6}$/i.test(v||'')?v:'#b0aaa2'}">`
-    : c.t === 'date' ? `<input type="date" name="${c.k}" value="${v ? new Date(v*1000).toISOString().slice(0,10) : ''}">` : c.t === 'nb' ? `<input name="${c.k}" inputmode="decimal" autocomplete="off" value="${v ? String(v).replace('.',',') : ''}">` : `<input name="${c.k}" autocomplete="off" ${a} value="${esc(v)}">`;
+    : c.t === 'date' ? `<input type="date" name="${c.k}" value="${v ? new Date(v*1000).toISOString().slice(0,10) : ''}">` : c.t === 'nb' ? `<input name="${c.k}" inputmode="decimal" autocomplete="off" ${c.sug ? `list="sug-${c.k}" placeholder="Choisis ou écris"` : ''} value="${v ? String(v).replace('.',',') : ''}">${c.sug ? `<datalist id="sug-${c.k}">${c.sug.map(x => `<option value="${String(x).replace('.',',')}">`).join('')}</datalist>` : ''}` : `<input name="${c.k}" autocomplete="off" ${a} value="${esc(v)}">`;
   return `<label>${c.l}${i}</label>`;
 }
 function dessinerFichiers(k){
@@ -1840,14 +1894,24 @@ function fiche(table, titre, champs, rec, o = {}){ // formulaire simple, une lig
   nouveauF();
   ouvrir(rec.id ? 'Modifier ' + titre : 'Ajouter ' + titre, `<div class="deux">${champs.filter(c => !c.large).map(c => champ(c, rec[c.k])).join('')}</div>${champs.filter(c => c.large).map(c => champ(c, rec[c.k])).join('')}${pied('Enregistrer', !!rec.id)}`, {
     pret:o.pret, suppr: rec.id ? () => o.suppr ? o.suppr(rec) : confirmer(`Supprimer ${titre} ?`, 'Cette ligne sera supprimée de Grist.', [['RemoveRecord', table, rec.id]]) : null,
-    ok: async form => { const v = {...(o.defaut || {}), ...lireChamps(champs, form)}; const m = o.controle?.(v); if (m) throw new Error(m); await poserListes(); Object.assign(v, await envoyerFichiers()); if (table === 'Laines' && !v.Epaisseur) delete v.Epaisseur; await agir([rec.id ? ['UpdateRecord', table, rec.id, v] : ['AddRecord', table, null, v]]); }});
+    ok: async form => { const v = {...(o.defaut || {}), ...lireChamps(champs, form)}; const m = o.controle?.(v); if (m) throw new Error(m); await poserListes(); Object.assign(v, await envoyerFichiers()); if (table === 'Laines' && !v.Epaisseur) delete v.Epaisseur; await agir([rec.id ? ['UpdateRecord', table, rec.id, v] : ['AddRecord', table, null, v], ...(rec.id && o.suite ? o.suite({...rec, ...v}) : [])]); }});
 }
 function confirmer(titre, texte, actions, apres){ nouveauF(); ouvrir(titre, `<p>${esc(texte)}</p>${pied('Supprimer')}`, {classe:'', ok: async () => { await agir(actions); apres?.(); }}); }
 function refuser(titre, texte){ nouveauF(); ouvrir(titre, `<p>${esc(texte)}</p><div class="actions"><button class="btn" value="non">Compris</button></div>`, {classe:''}); }
 
-const C_LAINE = [{k:'Photo',l:'Photo de la pelote',t:'fichiers',large:1,accept:'image/*'},{k:'Marque',l:'Marque',t:'choix',ch:'marque'},{k:'Nom',l:'Nom de la laine',auto:1},{k:'Couleur',l:'Couleur'},{k:'Teinte',l:'Teinte pour les aperçus',t:'couleur'},{k:'Bain',l:'Bain'},{k:'Fibre',l:'Matière',t:'choix',ch:'fibre'},{k:'Composition',l:'Composition (80 % laine, 20 % alpaga…)'},{k:'Pelotes',l:'Nombre de pelotes',t:'nb'},{k:'Metrage_pelote',l:'Mètres par pelote',t:'nb'},{k:'Poids_pelote',l:"Poids d'une pelote (g)",t:'nb'},{k:'Epaisseur',l:'Épaisseur (vide : calculée)',t:'choix',ch:'epaisseur'},{k:'Prix_pelote',l:"Prix d'une pelote (€)",t:'nb'},{k:'Aiguilles_conseillees',l:'Aiguilles conseillées'},{k:'Emplacement',l:'Rangement'},{k:'Notes',l:'Notes',t:'texte',large:1}];
-const ouvrirLaine = (r = {}) => fiche('Laines', 'une laine', C_LAINE, r, {controle:v => !v.Nom && !v.Couleur && !v.Marque ? 'Indique au moins un nom, une marque ou une couleur.' : '', suppr: r => D.Laine_des_projets.some(x => x.Laine === r.id) ? refuser('Laine utilisée', "Cette laine sert dans un projet. Retire-la d'abord du projet.") : confirmer('Supprimer cette laine ?', r.Libelle, [['RemoveRecord','Laines',r.id]])});
-const ouvrirOutil = (r = {Quantite:1}) => fiche('Materiel', 'du matériel', [{k:'Type',l:'Type',t:'choix',ch:'outil'},{k:'Taille_mm',l:'Taille (mm)',t:'nb'},{k:'Longueur_cm',l:'Longueur (cm)',t:'nb'},{k:'Quantite',l:'Quantité',t:'nb'},{k:'Matiere',l:'Matière'},{k:'Marque',l:'Marque'},{k:'Emplacement',l:'Rangement'},{k:'Notes',l:'Notes',t:'texte',large:1}], r, {controle:v => !v.Type ? 'Choisis un type.' : ''});
+const C_LAINE = [{k:'Photo',l:'Photo de la pelote',t:'fichiers',large:1,accept:'image/*'},{k:'Marque',l:'Marque',t:'choix',ch:'marque'},{k:'Nom',l:'Nom de la laine',auto:1},{k:'Couleur',l:'Couleur'},{k:'Teinte',l:'Teinte pour les aperçus',t:'couleur'},{k:'Bain',l:'Bain'},{k:'Fibre',l:'Matière',t:'choix',ch:'fibre'},{k:'Composition',l:'Composition (80 % laine, 20 % alpaga…)'},{k:'Pelotes',l:'Nombre de pelotes',t:'nb'},{k:'Metrage_pelote',l:'Mètres par pelote',t:'nb'},{k:'Poids_pelote',l:"Poids d'une pelote (g)",t:'nb'},{k:'Epaisseur',l:'Épaisseur (vide : calculée)',t:'choix',ch:'epaisseur'},{k:'Prix_pelote',l:"Prix d'une pelote (€)",t:'nb'},{k:'Aiguilles_conseillees',l:'Aiguilles conseillées'},{k:'Echantillon',l:'Échantillon (16 m x 20 rgs en 5 mm)'},{k:'Emplacement',l:'Rangement'},{k:'Notes',l:'Notes',t:'texte',large:1}];
+// La fiche de la table Laines fait foi : ses caractéristiques sont recopiées sur les modèles qui l'utilisent.
+const DE_LAINE = {Marque_laine:'Marque', Laine_conseillee:'Nom', Fibre:'Fibre', Composition:'Composition', Poids_pelote:'Poids_pelote', Metrage_pelote:'Metrage_pelote', Epaisseur:'Epaisseur'};
+const deLaine = (l, m = {}) => Object.fromEntries(Object.entries(DE_LAINE).map(([k,x]) => [k, l[x] || m[k] || (/_pelote$/.test(k) ? null : '')]));
+const suiteLaine = l => [...D.Modeles.filter(m => m.Laine_origine === l.id).map(m => ['UpdateRecord','Modeles',m.id,deLaine(l,m)]), ...D.Besoins_laine.filter(b => b.Laine_origine === l.id).map(b => ['UpdateRecord','Besoins_laine',b.id,{Metrage_pelote:l.Metrage_pelote || b.Metrage_pelote, Epaisseur:l.Epaisseur || b.Epaisseur}])];
+const pourModeles = l => uniques(D.Besoins_laine.filter(b => b.Laine_origine === l.id).map(b => par('Modeles',b.Modele)?.Nom));
+const typeLaine = l => [l.Epaisseur, l.Composition || l.Fibre, l.Metrage_pelote ? `${nb(l.Metrage_pelote)} m${l.Poids_pelote ? ' pour ' + nb(l.Poids_pelote) + ' g' : ''}` : '', l.Aiguilles_conseillees && 'aiguilles ' + l.Aiguilles_conseillees].filter(Boolean).join(' · ');
+const ouvrirLaine = (r = {}) => fiche('Laines', 'une laine', C_LAINE, r, {suite:suiteLaine, controle:v => !v.Nom && !v.Couleur && !v.Marque ? 'Indique au moins un nom, une marque ou une couleur.' : '', suppr: r => D.Laine_des_projets.some(x => x.Laine === r.id) ? refuser('Laine utilisée', "Cette laine sert dans un projet. Retire-la d'abord du projet.") : pourModeles(r).length ? refuser('Laine utilisée', `C'est la laine prévue pour ${pourModeles(r).join(', ')}. Garde-la, même à 0 pelote, ou choisis une autre laine sur le modèle.`) : confirmer('Supprimer cette laine ?', r.Libelle, [['RemoveRecord','Laines',r.id]])});
+// longueurs courantes du commerce, proposées à la saisie ; celles déjà notées s'y ajoutent
+const LONGUEURS = {'Aiguilles droites':[20,25,30,33,35,40], 'Aiguilles circulaires':[23,30,40,50,60,80,100,120,150], 'Aiguilles double pointe':[10,13,15,20], 'Pointes interchangeables':[8,10,13], 'Câble interchangeable':[40,50,60,80,100,120,150]};
+const longueursDe = t => [...new Set([...(LONGUEURS[t] || Object.values(LONGUEURS).flat()), ...D.Materiel.filter(o => !t || o.Type === t).map(o => o.Longueur_cm).filter(Boolean)])].sort((a,b) => a-b);
+const longueur = o => o.Longueur_cm ? `<span class="lgcm">${nb(o.Longueur_cm)} cm</span>` : LONGUEURS[o.Type] ? '<span class="sous">longueur non notée</span>' : '';
+const ouvrirOutil = (r = {Quantite:1}) => fiche('Materiel', 'du matériel', [{k:'Type',l:'Type',t:'choix',ch:'outil'},{k:'Taille_mm',l:'Taille (mm)',t:'nb'},{k:'Longueur_cm',l:'Longueur (cm)',t:'nb',sug:longueursDe(r.Type)},{k:'Quantite',l:'Quantité',t:'nb'},{k:'Matiere',l:'Matière'},{k:'Marque',l:'Marque'},{k:'Emplacement',l:'Rangement'},{k:'Notes',l:'Notes',t:'texte',large:1}], r, {controle:v => !v.Type ? 'Choisis un type.' : ''});
 const ouvrirPersonne = (r = {}) => fiche('Mensurations', 'une personne', [{k:'Nom',l:'Pour qui ?',auto:1},{k:'Poitrine',l:'Tour de poitrine (cm)',t:'nb'},{k:'Corps',l:"Corps voulu, de l'aisselle au bas (cm)",t:'nb'},{k:'Manche',l:"Manche voulue, de l'aisselle au poignet (cm)",t:'nb'},{k:'Bras',l:'Tour de bras (cm)',t:'nb'},{k:'Notes',l:'Notes',t:'texte',large:1}], r, {controle:v => !v.Nom ? 'Indique un nom.' : ''});
 const ouvrirEtape = (r, m) => fiche('Instructions', 'une étape', [{k:'Ordre',l:'Ordre',t:'nb'},{k:'Taille',l:'Taille',t:'choix',ch:'taille'},{k:'Partie',l:'Partie (dos, manche…)'},{k:'Titre',l:'Titre',auto:1},{k:'Rang_debut',l:'Du rang',t:'nb'},{k:'Rang_fin',l:'Au rang',t:'nb'},{k:'Texte',l:'Texte',t:'texte',large:1},{k:'Visuels',l:'Photos et schémas',t:'fichiers',large:1,accept:'image/*,.pdf'}], r || {Taille:m.Taille_choisie, Ordre:Math.max(0,...D.Instructions.filter(i => i.Modele === m.id && i.Taille === m.Taille_choisie).map(i => i.Ordre)) + 1}, {defaut:{Modele:m.id}});
 const ouvrirProjet = r => fiche('Projets', 'le projet', [{k:'Nom',l:'Nom',auto:1},{k:'Statut',l:'Statut',t:'choix',ch:'statut'},{k:'Taille',l:'Taille',t:'choix',ch:'taille'},{k:'Etape',l:'Étape en cours',t:'nb'},{k:'Debut',l:'Début',t:'date'},{k:'Fin',l:'Fin',t:'date'},{k:'Avancement',l:"Où j'en suis",t:'texte',large:1},{k:'Photos',l:'Photos',t:'fichiers',large:1,accept:'image/*'}], r, {suppr: r => { const l = D.Laine_des_projets.filter(x => x.Projet === r.id).map(x => x.id); confirmer('Supprimer ce projet ?', `« ${r.Nom} » sera supprimé et sa laine redeviendra disponible.`, [...(l.length ? [['BulkRemoveRecord','Laine_des_projets',l]] : []), ...(morceauxDe(r.id).length ? [['BulkRemoveRecord','Morceaux',morceauxDe(r.id).map(x => x.id)]] : []), ['RemoveRecord','Projets',r.id]]); }});
@@ -1857,7 +1921,7 @@ const COTES = [['Tour_fini','Poitrine'],['Corps_fini','Corps'],['Manche_finie','
 function ouvrirModele(m = {}, pre = {}){
   nouveauF();
   const b = m.id ? D.Besoins_laine.filter(x => x.Modele === m.id) : [], fils = [...new Set(b.map(x => x.Fil || ''))], tailles = [...new Set(b.map(x => x.Taille || ''))];
-  F.fils = fils.map(f => { const x = b.find(y => (y.Fil||'') === f); return {cle:f, Fil:f, Laine_prevue:x.Laine_prevue, Composition:x.Composition, Epaisseur:x.Epaisseur, Metrage_pelote:x.Metrage_pelote, Brins:x.Brins || 1, unite:x.Metrage_patron ? 'm' : 'p'}; });
+  F.fils = fils.map(f => { const x = b.find(y => (y.Fil||'') === f); return {cle:f, Fil:f, laine:x.Laine_origine || 0, Laine_prevue:x.Laine_prevue, Composition:x.Composition, Epaisseur:x.Epaisseur, Metrage_pelote:x.Metrage_pelote, Brins:x.Brins || 1, unite:x.Metrage_patron ? 'm' : 'p'}; });
   if (!F.fils.length) F.fils = [{cle:null, Fil:'Laine principale', Epaisseur:m.Epaisseur, Metrage_pelote:m.Metrage_pelote || pre.Metres_modele, Brins:1, unite:'p'}];
   F.tailles = tailles.map(t => { const l = b.filter(x => (x.Taille||'') === t), o = {cle:t, Taille:t, ma:l.some(x => x.Ma_taille), q:F.fils.map(f => { const x = l.find(y => (y.Fil||'') === f.cle); return x ? x.Metrage_patron || x.Pelotes : null; })}; for (const k of ['Mailles_piece', ...COTES.map(c => c[0])]) o[k] = l.map(x => x[k]).find(Boolean) || null; return o; });
   if (!F.tailles.length) F.tailles = [{cle:null, Taille:'Unique', ma:true, q:[pre.Pelotes || null]}];
@@ -1867,7 +1931,7 @@ function ouvrirModele(m = {}, pre = {}){
   const val = {...m, Nom:m.Nom || pre.Nom};
   ouvrir(m.id ? 'Modifier ' + m.Nom : 'Ajouter un modèle', `<div class="deux">${champs.map(c => champ(c, val[c.k])).join('')}</div>
     ${champ({k:'Photo',l:'Photo de couverture',t:'fichiers',accept:'image/*'}, m.Photo)}${champ({k:'Visuels',l:'Photos et schémas',t:'fichiers',accept:'image/*'}, m.Visuels)}${champ({k:'Patron',l:'Patron en PDF',t:'fichiers',accept:'.pdf,image/*'}, m.Patron)}
-    <fieldset class="origine"><legend>Laine prévue par le modèle</legend><div class="sous">Recopie l'étiquette indiquée sur le patron. Ces infos servent à calculer les mètres nécessaires.</div><div class="deux">${suite.map(c => champ(c, m[c.k])).join('')}</div><div id="fils"></div><button type="button" class="lien" data-m="fil">+ Ajouter une autre laine ou couleur</button></fieldset>
+    <fieldset class="origine"><legend>Laine prévue par le modèle</legend><div class="sous">Choisis sa fiche dans tes laines, ou recopie l'étiquette : la fiche sera créée avec 0 pelote. Ces infos servent à calculer les mètres nécessaires.</div><div class="deux" id="origine">${suite.map(c => champ(c, m[c.k])).join('')}</div><div id="fils"></div><button type="button" class="lien" data-m="fil">+ Ajouter une autre laine ou couleur</button></fieldset>
     <fieldset class="origine"><legend>Tailles et quantités</legend><div class="defile" id="tailles"></div><button type="button" class="lien" data-m="taille">+ Ajouter une taille</button>
       <details><summary>Mesures finies, pour le sur-mesure</summary><label>Adaptation possible${selChoix('adaptation', m.Adaptation, 'Adaptation')}</label><div class="defile" id="cotes"></div></details></fieldset>
     <fieldset class="origine"><legend>Matériel nécessaire</legend><div class="defile" id="outils"></div><button type="button" class="lien" data-m="outil">+ Ajouter du matériel</button></fieldset>
@@ -1876,11 +1940,13 @@ function ouvrirModele(m = {}, pre = {}){
 }
 const inp = (g, i, k, v, l, plus = '') => `<input aria-label="${l}" data-g="${g}" data-i="${i}" data-k="${k}" inputmode="decimal" autocomplete="off" value="${v || v === 0 ? esc(String(v).replace('.',',')) : ''}" ${plus}>`;
 const selg = (g, i, k, liste, v) => `<select data-g="${g}" data-i="${i}" data-k="${k}" data-liste="${liste}" aria-label="${k}"><option value=""></option>${V[liste].map(x => `<option ${x===v?'selected':''}>${esc(x)}</option>`).join('')}${v && !V[liste].includes(v) ? `<option selected>${esc(v)}</option>` : ''}<option value="+">+ Ajouter…</option></select>`;
+const selLaine = (i, f) => { const l = D.Laines.filter((x,n) => x.id === f.laine || D.Laines.findIndex(y => y.Cle === x.Cle) === n), c = par('Laines', f.laine); return `<label>Fiche de la laine<select data-g="fils" data-i="${i}" data-k="laine"><option value="0">Pas encore dans mes laines</option>${l.map(x => `<option value="${x.id}" ${x.id === f.laine ? 'selected' : ''}>${esc([x.Marque, x.Nom, x.Couleur].filter(Boolean).join(' · '))}</option>`).join('')}</select>${c ? `<span class="sous">${esc(typeLaine(c))}</span>` : ''}</label>`; };
 function dessinerModele(){
-  $('fils').innerHTML = F.fils.map((f,i) => `<div class="deux" style="border-top:1px solid var(--s3);margin-top:12px"><label>Fil${`<input data-g="fils" data-i="${i}" data-k="Fil" value="${esc(f.Fil)}">`}</label>${i ? `<label>Marque et nom de cette laine<input data-g="fils" data-i="${i}" data-k="Laine_prevue" value="${esc(f.Laine_prevue)}"></label><label>Composition<input data-g="fils" data-i="${i}" data-k="Composition" value="${esc(f.Composition)}"></label>` : ''}<label>Épaisseur${selg('fils',i,'Epaisseur','epaisseur',f.Epaisseur)}</label><label>Mètres par pelote${inp('fils',i,'Metrage_pelote',f.Metrage_pelote,'Mètres par pelote')}</label><label>Brins tenus ensemble${inp('fils',i,'Brins',f.Brins,'Brins')}</label><label>Le patron compte en<select data-g="fils" data-i="${i}" data-k="unite"><option value="p">pelotes</option><option value="m" ${f.unite==='m'?'selected':''}>mètres</option></select></label></div>${F.fils.length > 1 ? `<button type="button" class="lien danger" data-m="otefil" data-i="${i}">Retirer ce fil</button>` : ''}`).join('');
+  $('origine').hidden = !!F.fils[0].laine;
+  $('fils').innerHTML = F.fils.map((f,i) => `<div class="deux" style="border-top:1px solid var(--s3);margin-top:12px"><label>Fil${`<input data-g="fils" data-i="${i}" data-k="Fil" value="${esc(f.Fil)}">`}</label>${selLaine(i,f)}${i && !f.laine ? `<label>Marque et nom de cette laine<input data-g="fils" data-i="${i}" data-k="Laine_prevue" value="${esc(f.Laine_prevue)}"></label><label>Composition<input data-g="fils" data-i="${i}" data-k="Composition" value="${esc(f.Composition)}"></label>` : ''}${f.laine ? '' : `<label>Épaisseur${selg('fils',i,'Epaisseur','epaisseur',f.Epaisseur)}</label><label>Mètres par pelote${inp('fils',i,'Metrage_pelote',f.Metrage_pelote,'Mètres par pelote')}</label>`}<label>Brins tenus ensemble${inp('fils',i,'Brins',f.Brins,'Brins')}</label><label>Le patron compte en<select data-g="fils" data-i="${i}" data-k="unite"><option value="p">pelotes</option><option value="m" ${f.unite==='m'?'selected':''}>mètres</option></select></label></div>${F.fils.length > 1 ? `<button type="button" class="lien danger" data-m="otefil" data-i="${i}">Retirer ce fil</button>` : ''}`).join('');
   $('tailles').innerHTML = `<table class="tt"><tr><th>La mienne</th><th>Taille</th>${F.fils.map(f => `<th>${f.unite==='m'?'Mètres':'Pelotes'}${F.fils.length>1?', '+esc(f.Fil):''}</th>`).join('')}<th>Mailles du devant</th><th></th></tr>${F.tailles.map((t,i) => `<tr><td><input type="radio" name="ma" data-g="tailles" data-i="${i}" data-k="ma" aria-label="Ma taille" ${t.ma?'checked':''}></td><td>${selg('tailles',i,'Taille','taille',t.Taille)}</td>${F.fils.map((f,j) => `<td>${inp('tailles',i,'q'+j,t.q[j],'Quantité')}</td>`).join('')}<td>${inp('tailles',i,'Mailles_piece',t.Mailles_piece,'Mailles')}</td><td>${F.tailles.length>1?`<button type="button" class="lien danger" data-m="otetaille" data-i="${i}">Retirer</button>`:''}</td></tr>`).join('')}</table>`;
   $('cotes').innerHTML = `<table class="tt"><tr><th>Taille</th>${COTES.map(c => `<th>${c[1]} (cm)</th>`).join('')}</tr>${F.tailles.map((t,i) => `<tr><td>${esc(t.Taille)}</td>${COTES.map(([k,l]) => `<td>${inp('tailles',i,k,t[k],l)}</td>`).join('')}</tr>`).join('')}</table>`;
-  $('outils').innerHTML = F.outils.length ? `<table class="tt"><tr><th>Type</th><th>mm</th><th>cm min.</th><th>Qté</th><th>Facultatif</th><th></th></tr>${F.outils.map((o,i) => `<tr><td>${selg('outils',i,'Type','outil',o.Type)}</td><td>${inp('outils',i,'Taille_mm',o.Taille_mm,'Taille en mm')}</td><td>${inp('outils',i,'Longueur_cm',o.Longueur_cm,'Longueur en cm')}</td><td>${inp('outils',i,'Quantite',o.Quantite,'Quantité')}</td><td><input type="checkbox" data-g="outils" data-i="${i}" data-k="Facultatif" aria-label="Facultatif" ${o.Facultatif?'checked':''}></td><td><button type="button" class="lien danger" data-m="oteoutil" data-i="${i}">Retirer</button></td></tr>`).join('')}</table>` : '<p class="sous">Aucun matériel indiqué.</p>';
+  $('outils').innerHTML = F.outils.length ? `<table class="tt"><tr><th>Type</th><th>mm</th><th>Longueur min. (cm)</th><th>Qté</th><th>Facultatif</th><th></th></tr>${F.outils.map((o,i) => `<tr><td>${selg('outils',i,'Type','outil',o.Type)}</td><td>${inp('outils',i,'Taille_mm',o.Taille_mm,'Taille en mm')}</td><td>${inp('outils',i,'Longueur_cm',o.Longueur_cm,'Longueur en cm')}</td><td>${inp('outils',i,'Quantite',o.Quantite,'Quantité')}</td><td><input type="checkbox" data-g="outils" data-i="${i}" data-k="Facultatif" aria-label="Facultatif" ${o.Facultatif?'checked':''}></td><td><button type="button" class="lien danger" data-m="oteoutil" data-i="${i}">Retirer</button></td></tr>`).join('')}</table>` : '<p class="sous">Aucun matériel indiqué.</p>';
 }
 function boutonModele(b){
   const i = Number(b.dataset.i), q = b.dataset.m;
@@ -1900,7 +1966,7 @@ function saisieModele(e){
     n.addEventListener('change', ev => { ev.stopPropagation(); const x = n.value.trim(); if (x) { (F.listes[liste] ||= new Set()).add(x); r[k] = x; } dessinerModele(); });
     e.replaceWith(n); n.focus(); return;
   }
-  if (k === 'ma') F.tailles.forEach((t,j) => t.ma = j === Number(i)); else if (/^q\d+$/.test(k)) r.q[Number(k.slice(1))] = nombre(e.value); else r[k] = e.type === 'checkbox' ? e.checked : num ? nombre(e.value) : e.value;
+  if (k === 'laine') r.laine = Number(e.value); else if (k === 'ma') F.tailles.forEach((t,j) => t.ma = j === Number(i)); else if (/^q\d+$/.test(k)) r.q[Number(k.slice(1))] = nombre(e.value); else r[k] = e.type === 'checkbox' ? e.checked : num ? nombre(e.value) : e.value;
   if (e.tagName === 'SELECT') dessinerModele();
 }
 async function enregistrerModele(m, form, champs){
@@ -1908,11 +1974,21 @@ async function enregistrerModele(m, form, champs){
   if (new Set(F.tailles.map(t => t.Taille)).size < F.tailles.length) throw new Error('Deux lignes portent la même taille.');
   if (new Set(F.fils.map(f => f.Fil)).size < F.fils.length) throw new Error('Deux fils portent le même nom.');
   await poserListes(); Object.assign(v, await envoyerFichiers(), {Epaisseur:F.fils[0].Epaisseur || '', Metrage_pelote:F.fils[0].Metrage_pelote});
+  for (const [i,f] of F.fils.entries()) { // chaque laine nommée a sa fiche dans Laines, créée à 0 pelote si besoin
+    const nom = i ? f.Laine_prevue : v.Laine_conseillee, marque = i ? '' : v.Marque_laine; let l = par('Laines', f.laine);
+    if (!l && nom) {
+      const memes = D.Laines.filter(x => plat(x.Nom).trim() === plat(nom).trim() && (!marque || !x.Marque || x.Marque === marque) || i && plat([x.Marque, x.Nom].join(' ')).trim() === plat(nom).trim()); l = memes.find(x => !x.Couleur) || memes[0];
+      if (!l) { l = {Marque:marque || '', Nom:nom, Fibre:i ? '' : v.Fibre, Composition:(i ? f.Composition : v.Composition) || '', Poids_pelote:i ? null : v.Poids_pelote, Metrage_pelote:f.Metrage_pelote ?? null, Epaisseur:f.Epaisseur || '', Pelotes:0}; l.id = (await agir([['AddRecord','Laines',null,l]])).retValues[0]; D.Laines.push(l); }
+    }
+    f.laine = l?.id || 0; if (!l) continue;
+    f.Epaisseur = l.Epaisseur || f.Epaisseur; f.Metrage_pelote = l.Metrage_pelote || f.Metrage_pelote; if (i) { f.Laine_prevue = [l.Marque, l.Nom].filter(Boolean).join(' '); f.Composition = l.Composition || f.Composition; } else Object.assign(v, deLaine(l, v));
+  }
+  v.Laine_origine = F.fils[0].laine;
   let id = m.id; if (id) await agir([['UpdateRecord','Modeles',id,v]]); else id = (await agir([['AddRecord','Modeles',null,v]])).retValues[0];
   const anciens = m.id ? D.Besoins_laine.filter(x => x.Modele === id) : [], garde = new Set(), a = [];
   F.tailles.forEach(t => F.fils.forEach((f,j) => {
     const x = t.cle !== null && f.cle !== null ? anciens.find(y => (y.Taille||'') === t.cle && (y.Fil||'') === f.cle) : null;
-    const l = {Modele:id, Taille:t.Taille || '', Ma_taille:!!t.ma, Fil:f.Fil || '', Laine_prevue:f.Laine_prevue || '', Composition:f.Composition || '', Epaisseur:f.Epaisseur || '', Metrage_pelote:f.Metrage_pelote, Brins:f.Brins || 1, Pelotes:f.unite === 'p' ? t.q[j] : x?.Pelotes ?? null, Metrage_patron:f.unite === 'm' ? t.q[j] : null, Mailles_piece:j ? null : t.Mailles_piece ?? null};
+    const l = {Modele:id, Taille:t.Taille || '', Ma_taille:!!t.ma, Fil:f.Fil || '', Laine_origine:f.laine, Laine_prevue:f.Laine_prevue || '', Composition:f.Composition || '', Epaisseur:f.Epaisseur || '', Metrage_pelote:f.Metrage_pelote, Brins:f.Brins || 1, Pelotes:f.unite === 'p' ? t.q[j] : x?.Pelotes ?? null, Metrage_patron:f.unite === 'm' ? t.q[j] : null, Mailles_piece:j ? null : t.Mailles_piece ?? null};
     for (const [k] of COTES) l[k] = j ? null : t[k] ?? null;
     if (x) { garde.add(x.id); a.push(['UpdateRecord','Besoins_laine',x.id,l]); } else a.push(['AddRecord','Besoins_laine',null,l]);
   }));
@@ -1996,7 +2072,7 @@ function vueAccueil(){
   const ou = mo ? [mo.Nom, complet(mo) ? 'tous les rangs sont faits' : mo.Rang_en_cours ? 'rang ' + nb((mo.Premier_rang||1) + compte(mo).n) : ''].filter(Boolean).join(', ') : e ? [e.Partie, e.Titre].filter(Boolean).join(', ') : p?.Avancement || '';
   const faisables = D.Modeles.filter(x => x.Bilan === 'Tout est là').length, idees = D.Modeles.filter(x => x.id !== m?.id && !['En cours','En pause'].includes(x.Bilan)).sort((a,b) => (b.Bilan === 'Tout est là') - (a.Bilan === 'Tout est là') || !!b.Envie - !!a.Envie).slice(0,4);
   const stock = groupes.filter(g => g.dispo > 0).sort((a,b) => b.dispo - a.dispo), mots = D.Glossaire.filter(g => g.En_bref), mot = mots[Math.floor(Date.now()/864e5) % (mots.length || 1)], autres = tricots().slice(1,4);
-  return `${bandeau()}${p ? `<section class="heros"><div class="toile">${m ? visuel(m) : pelotes('#C4704F',1,{aiguilles:true})}</div><div class="mots"><div class="type">Sur mes aiguilles</div><h2>${esc(p.Nom)}</h2><div class="suivi">${anneau(p.Progression, 'Avancement de ' + p.Nom)}<div><div class="sous">J'en suis à</div><p>${esc(ou || 'À commencer')}</p>${p.Morceaux_finis ? `<div class="sous">${esc(p.Morceaux_finis)} morceaux finis</div>` : ''}</div></div>
+  return `${bandeau()}${p ? `<section class="heros"><div class="toile">${m ? visuel(m) : pelotes('#C4704F',1,{aiguilles:true})}${numeros(m)}</div><div class="mots"><div class="type">Sur mes aiguilles</div><h2>${esc(p.Nom)}</h2><div class="suivi">${anneau(p.Progression, 'Avancement de ' + p.Nom)}<div><div class="sous">J'en suis à</div><p>${esc(ou || 'À commencer')}</p>${p.Morceaux_finis ? `<div class="sous">${esc(p.Morceaux_finis)} morceaux finis</div>` : ''}</div></div>
       <div class="actions"><button class="btn plein grand" data-compter="${p.id}">Reprendre mon tricot</button>${m ? `<button class="btn" data-fiche="${m.id}">Voir la fiche</button>` : ''}</div>${autres.length ? `<div class="sous autres">Aussi en cours : ${autres.map(x => `<button class="lien" data-compter="${x.id}">${esc(x.Nom)}</button>`).join('')}</div>` : ''}</div></section>`
     : `<section class="heros"><div class="toile">${pelotes('#C4704F',1,{aiguilles:true})}</div><div class="mots"><h2>Qu'est-ce qu'on tricote ?</h2><p>Choisis un modèle ou pars d'une laine de ton stock.</p><div class="actions"><button class="btn plein grand" data-vue="modeles">Voir mes modèles</button><button class="btn" data-vue="magique">Partir d'une laine</button></div></div></section>`}
     <div class="panneau chiffres"><button data-vue="laines"><strong>${nb(groupes.reduce((s,g) => s+g.dispo,0))} m</strong><span>de laine disponible</span></button><button data-vue="modeles"><strong>${D.Modeles.length}</strong><span>modèle${D.Modeles.length > 1 ? 's' : ''}</span></button><button data-dispo="1"><strong>${faisables}</strong><span>à tricoter tout de suite</span></button></div>
@@ -2013,13 +2089,16 @@ function vueModeles(){
     <div class="barre">${choix('taille','Taille',V.taille.filter(t => D.Modeles.some(m => taillesDe(m).includes(t))),f.taille)}${choix('ep','Épaisseur de laine',V.epaisseur.filter(e => D.Modeles.some(m => m.Epaisseur===e)),f.ep)}${choix('fibre','Matière',uniques(D.Modeles.map(m => m.Fibre)),f.fibre)}${choix('dispo',"Ce que j'ai",Object.keys(STATUTS),f.dispo)}
     ${choix('tri','Trier par',[['type','Type'],['nom','Nom'],['metrage','Métrage nécessaire'],['dispo','Ce que je peux faire']],etat.tri,null)}</div></div>${vus.length ? `<div class="grille cat">${vus.map(vignette).join('')}</div>` : `<p class="vide">${D.Modeles.length ? 'Aucun modèle ne correspond à ces filtres.' : 'Ajoute ton premier modèle.'}</p>`}`;
 }
+// numéro d'aiguille du modèle, en pastille ronde sur son image
+const numeros = m => { const l = String(m?.Aiguilles_mm || '').split(' · ').filter(Boolean); return l.length ? `<span class="numeros" role="img" aria-label="Aiguille${l.length > 1 ? 's' : ''} ${esc(l.join(' et '))} mm">${l.slice(0,3).map(x => `<span class="numero"><b>${esc(x)}</b>mm</span>`).join('')}</span>` : ''; };
 function vignette(m){
   const ts = taillesDe(m);
-  return `<article class="carte"><button class="couv" data-fiche="${m.id}" aria-label="Ouvrir ${esc(m.Nom)}">${visuel(m)}</button><div class="corps"><div class="type">${esc(m.Type_ouvrage)}</div><h2>${m.Envie ? '♥ ' : ''}${esc(m.Nom)}</h2><div class="sous">${esc([m.Epaisseur, m.Fibre, m.Niveau].filter(Boolean).join(' · '))}</div>
+  return `<article class="carte"><button class="couv" data-fiche="${m.id}" aria-label="Ouvrir ${esc(m.Nom)}">${visuel(m)}</button>${numeros(m)}<div class="corps"><div class="type">${esc(m.Type_ouvrage)}</div><h2>${m.Envie ? '♥ ' : ''}${esc(m.Nom)}</h2><div class="sous">${esc([m.Epaisseur, m.Fibre, m.Niveau].filter(Boolean).join(' · '))}</div>${m.Laine_conseillee ? `<div class="sous">Laine : ${esc(m.Laine_conseillee)}</div>` : ''}
     <div class="sous">${ts.length > 1 ? 'Tailles ' + esc(ts.join(', ')) : 'Taille unique'}${m.Metrage_total ? ` · ${nb(m.Metrage_total)} m${ts.length>1?' en '+esc(m.Taille_choisie):''}` : ''}</div><div class="actions">${puce(STATUTS[m.Bilan]||'neutre', m.Bilan)}<button class="btn" data-fiche="${m.id}">Ouvrir</button></div></div></article>`;
 }
-const nomOutil = o => [o.Type, o.Taille_mm ? nb(o.Taille_mm)+' mm' : '', o.Longueur_cm ? nb(o.Longueur_cm)+' cm min.' : '', o.Quantite > 1 ? '× '+o.Quantite : ''].filter(Boolean).join(' ');
-const ligneOutil = o => `<li><div class="ligne"><span>${esc(nomOutil(o))}</span>${o.Etat === 'OK' ? puce('ok',"je l'ai") : o.Etat === 'Occupé' ? puce('att','sur un projet') : o.Etat === 'Manque' ? puce(o.Facultatif?'neutre':'non', o.Facultatif?'facultatif':'manque') : puce('neutre','à compléter')}</div>${o.Note ? `<div class="sous">${esc(o.Note)}</div>` : ''}</li>`;
+const nomOutil = o => [o.Type, o.Taille_mm ? nb(o.Taille_mm)+' mm' : '', o.Longueur_cm ? nb(o.Longueur_cm)+' cm de long minimum' : '', o.Quantite > 1 ? '× '+o.Quantite : ''].filter(Boolean).join(' ');
+const aMoi = o => { const l = liste(o.Materiel_ok).map(i => par('Materiel',i)).filter(x => x && LONGUEURS[x.Type]); return l.length ? `<div class="aMoi"><span class="sous">Tu as :</span>${l.map(x => `<span>${esc(x.Type === o.Type ? '' : x.Type + ' ')}${x.Taille_mm ? nb(x.Taille_mm) + ' mm ' : ''}${longueur(x)}</span>`).join('')}</div>` : ''; };
+const ligneOutil = o => `<li><div class="ligne"><span>${esc(nomOutil(o))}</span>${o.Etat === 'OK' ? puce('ok',"je l'ai") : o.Etat === 'Occupé' ? puce('att','sur un projet') : o.Etat === 'Manque' ? puce(o.Facultatif?'neutre':'non', o.Facultatif?'facultatif':'manque') : puce('neutre','à compléter')}</div>${o.Note ? `<div class="sous">${esc(o.Note)}</div>` : ''}${aMoi(o)}</li>`;
 function ligneLaine(b, projet){
   const n = b.Metrage_necessaire, g = groupes.find(x => x.lots.some(l => l.id === b.Laine_attribuee)), cls = b.Etat === 'En stock' ? 'ok' : b.Etat === 'Bains à mélanger' ? 'att' : b.Etat === 'À compléter' ? 'neutre' : 'non';
   const i = V.epaisseur.indexOf(b.Epaisseur), proche = !g && n ? groupes.find(x => Math.abs(V.epaisseur.indexOf(x.ep) - i) === 1 && x.dispo >= n) : null;
@@ -2060,16 +2139,21 @@ function sectionInstructions(m){
   return `<section><div class="titre"><h2>Instructions${ts.length>1?' en '+esc(t):''}</h2><button class="btn" data-act="etape">+ Ajouter une étape</button></div>${etapes.length ? parties(etapes, ou, !!actif, e => { const v = liste(e.Visuels), i = v.find(estImage);
       return `<article class="etape ${i?'avec':''} ${e.Ordre<ou?'fait':e.Ordre===ou?'ici':''}"><div class="num">${e.Ordre<ou?'✓':nb(e.Ordre)}</div><div><h3>${esc(e.Titre || e.Partie)}</h3><div class="texte">${miseEnForme(e)}</div>${v.filter(x => x !== i).map(x => estImage(x) ? zoom(x,'le schéma') : `<ul>${lienFichier(x)}</ul>`).join('')}<div class="actions">${actif && e.Ordre===ou ? `<button class="btn plein" data-finie="${actif.id}" data-n="${e.Ordre}">Étape terminée</button>` : actif ? `<button class="lien" data-finie="${actif.id}" data-n="${e.Ordre-1}">J'en suis ici</button>` : ''}<button class="lien" data-etape="${e.id}">Modifier</button></div></div>${i?`<div class="img">${zoom(i,'le schéma')}</div>`:''}</article>`; }) : `<p class="vide">Pas encore d'instructions rédigées.</p>`}</section>`;
 }
+function laineDuPatron(m){
+  const l = par('Laines', m.Laine_origine), x = l || {Marque:m.Marque_laine, Nom:m.Laine_conseillee, Epaisseur:m.Epaisseur, Composition:m.Composition, Fibre:m.Fibre, Metrage_pelote:m.Metrage_pelote, Poids_pelote:m.Poids_pelote};
+  if (!x.Nom && !x.Epaisseur && !x.Composition) return '';
+  return `<div class="ligne"><strong>${esc([x.Marque, x.Nom].filter(Boolean).join(' · ') || 'Laine du patron')}</strong>${l ? `<button class="lien" data-modiflaine="${l.id}">Voir la fiche</button>` : ''}</div><div class="sous">Type : ${esc(typeLaine(x) || 'à renseigner')}</div>`;
+}
 function vueFiche(){
   const m = par('Modeles', etat.fiche); if (!m) { etat.vue = 'modeles'; return vueModeles(); }
   const t = m.Taille_choisie, ts = taillesDe(m), bes = D.Besoins_laine.filter(b => b.Modele === m.id && (b.Taille||'') === (t||'')), out = D.Besoins_materiel.filter(o => o.Modele === m.id), projets = D.Projets.filter(p => p.Modele === m.id), actif = projets.find(p => ['En cours','En pause','Prévu'].includes(p.Statut));
   const docs = [...liste(m.Patron), ...liste(m.Visuels).filter(i => !estImage(i))], vis = [...liste(m.Photo), ...liste(m.Visuels), ...liste(m.Patron)].filter(estImage);
   const pose = D.Placements.filter(p => p.Modele === m.id && !p.Brouillon), sm = D.Sur_mesure.filter(p => p.Modele === m.id && !p.Brouillon);
-  return `<div class="actions" style="margin:0 0 12px"><button class="btn" data-vue="modeles">Retour aux modèles</button></div><div class="fiche"><aside class="carte">${visuel(m)}<div class="corps"><h2>${esc(m.Nom)}</h2><div class="sous">${esc([m.Createur, m.Type_ouvrage, m.Niveau, m.Epaisseur].filter(Boolean).join(' · '))}</div><p style="margin:8px 0 0">${puce(STATUTS[m.Bilan]||'neutre', m.Bilan)}</p>
+  return `<div class="actions" style="margin:0 0 12px"><button class="btn" data-vue="modeles">Retour aux modèles</button></div><div class="fiche"><aside class="carte">${visuel(m)}${numeros(m)}<div class="corps"><h2>${esc(m.Nom)}</h2><div class="sous">${esc([m.Createur, m.Type_ouvrage, m.Niveau, m.Epaisseur].filter(Boolean).join(' · '))}</div><p style="margin:8px 0 0">${puce(STATUTS[m.Bilan]||'neutre', m.Bilan)}</p>
     <div class="actions"><button class="btn" data-act="modifier">Modifier</button><button class="lien" data-act="dupliquer">Dupliquer</button><button class="lien danger" data-act="supprimer">Supprimer</button></div>
     ${ts.length > 1 ? `<h3>Ma taille</h3><div class="tailles" role="group" aria-label="Taille">${ts.map(x => `<button data-taille="${esc(x)}" aria-pressed="${x===t}">${esc(x)}</button>`).join('')}</div>` : ''}
     ${vis.length ? `<h3>Photos et schémas</h3><div class="vignettes">${vis.map(i => zoom(i,'la photo')).join('')}</div>` : ''}${docs.length ? `<h3>Patron</h3><ul>${docs.map(lienFichier).join('')}</ul>` : ''}
-    <h3>Laine${ts.length>1?' en '+esc(t):''}</h3>${m.Laine_conseillee || m.Composition ? `<div class="sous">Prévue par le patron : ${esc([m.Marque_laine, m.Laine_conseillee, m.Composition || m.Fibre].filter(Boolean).join(', '))}</div>` : ''}<ul>${bes.map(b => ligneLaine(b, actif)).join('') || '<li>À compléter.</li>'}</ul><h3>Matériel</h3><ul>${out.map(ligneOutil).join('') || '<li>À compléter.</li>'}</ul>
+    <h3>Laine${ts.length>1?' en '+esc(t):''}</h3>${laineDuPatron(m)}<ul>${bes.map(b => ligneLaine(b, actif)).join('') || '<li>À compléter.</li>'}</ul><h3>Matériel</h3><ul>${out.map(ligneOutil).join('') || '<li>À compléter.</li>'}</ul>
     <h3>Prix</h3><ul><li class="ligne"><span>Patron</span><span>${m.Prix_patron ? euros(m.Prix_patron) : 'à renseigner'}</span></li><li class="ligne"><span>Laine de mon stock</span><span>${m.Cout_laine ? euros(m.Cout_laine) : 'pas encore estimé'}</span></li></ul>
     ${projets.length ? `<h3>Projets</h3><ul>${projets.map(p => `<li class="ligne"><span>${esc(p.Nom)} <span class="sous">${esc(p.Statut)}</span></span><button class="lien" data-projet="${p.id}">Modifier</button></li>`).join('')}</ul>` : ''}
     ${sm.length ? `<h3>Sur mesure</h3><ul>${sm.map(x => `<li><div class="ligne"><span>${esc(par('Mensurations',x.Personne)?.Nom || '')}${x.Taille ? ', partir de ' + esc(x.Taille) : ''}</span><button class="lien danger" data-ote="Sur_mesure" data-id="${x.id}">Retirer</button></div><div class="sous">${x.Mailles_a_monter ? `${nb(x.Mailles_a_monter)} mailles, ${nb(x.Rangs_a_tricoter)} rangs` : `Corps ${signe(x.Rangs_corps)}, manches ${signe(x.Rangs_manche)}`}</div></li>`).join('')}</ul>` : ''}
@@ -2154,10 +2238,10 @@ function vueMagique(){
   const amies = groupes.filter(x => x !== g && x.ep === g.ep && x.dispo > 0).sort((a,b) => b.dispo - a.dispo), une = new Set(g.lots.flatMap(l => liste(l.Modeles_une_couleur))), plus = new Set(g.lots.flatMap(l => liste(l.Modeles_plusieurs_couleurs)));
   const ici = D.Modeles.filter(m => g.ep && m.Epaisseur === g.ep && m.Metrage_total && !['En cours','En pause'].includes(m.Bilan)), res = ici.filter(m => !etat.f.type || m.Type_ouvrage === etat.f.type).map(m => ({m, k: une.has(m.id) ? 'une' : plus.has(m.id) ? 'plusieurs' : 'manque'})), O = ['une','plusieurs','manque'];
   res.sort((x,y) => O.indexOf(x.k)-O.indexOf(y.k) || x.m.Metrage_total-y.m.Metrage_total); const nk = k => res.filter(x => x.k === k).length, vus = res.filter(x => etat.magie === 'tous' || x.k === etat.magie), tot = amies.reduce((s,x) => s+x.dispo, 0);
-  return `<h2 class="q">Que puis-je faire avec cette laine ?</h2><div class="ruban" role="group" aria-label="Choisir une laine">${rang.map(x => `<button data-laine="${esc(x.cle)}" aria-pressed="${x===g}">${visuelLaine(x)}<span>${esc(x.lots[0].Couleur || x.nom)}</span><span class="sous">${esc(x.ep)} · ${nb(x.dispo)} m</span></button>`).join('')}</div>
+  return `<h2 class="q">Que puis-je faire avec cette laine ?</h2><div class="ruban" role="group" aria-label="Choisir une laine">${rang.filter(x => x.dispo > 0 || x === g).map(x => `<button data-laine="${esc(x.cle)}" aria-pressed="${x===g}">${visuelLaine(x)}<span>${esc(x.lots[0].Couleur || x.nom)}</span><span class="sous">${esc(x.ep)} · ${nb(x.dispo)} m</span></button>`).join('')}</div>
     <div class="panneau"><div class="barre"><div><strong>${esc(g.nom)}</strong> : ${nb(g.dispo)} m disponibles</div>${choix('type','Type',uniques(ici.map(m => m.Type_ouvrage)),etat.f.type)}</div><div class="filtres">${[['tous','Toutes les idées',res.length],['une','Une seule couleur',nk('une')],['plusieurs','Plusieurs couleurs',nk('plusieurs')],['manque','Laine à acheter',nk('manque')]].filter(x => x[0]==='tous'||x[2]).map(([k,t,n]) => `<button class="filtre" data-magie="${k}" aria-pressed="${etat.magie===k}">${t} (${n})</button>`).join('')}</div></div>
     ${vus.length ? `<div class="grille magie">${vus.map(({m,k}) => { const n = m.Metrage_total, part = Math.min(100, Math.round(100*g.dispo/n)), [cls,txt] = {une:['ok','Assez pour une seule couleur'], plusieurs:['info','À faire en plusieurs couleurs'], manque:['att','Il faudra acheter']}[k];
-      return `<article class="carte">${visuel(m)}<div class="corps"><h2>${esc(m.Nom)}</h2><div class="sous">${esc(m.Type_ouvrage)}${taillesDe(m).length>1?' en '+esc(m.Taille_choisie):''} · ${nb(n)} m nécessaires</div><p style="margin:8px 0">${puce(cls,txt)}</p><div class="jauge" role="img" aria-label="Cette laine couvre ${part} % du modèle"><span style="width:${part}%;background:${couleur(g)}"></span></div>
+      return `<article class="carte">${visuel(m)}${numeros(m)}<div class="corps"><h2>${esc(m.Nom)}</h2><div class="sous">${esc(m.Type_ouvrage)}${taillesDe(m).length>1?' en '+esc(m.Taille_choisie):''} · ${nb(n)} m nécessaires</div><p style="margin:8px 0">${puce(cls,txt)}</p><div class="jauge" role="img" aria-label="Cette laine couvre ${part} % du modèle"><span style="width:${part}%;background:${couleur(g)}"></span></div>
         ${k==='une' ? `<div class="sous">Il te restera ${nb(g.dispo-n)} m.</div>` : `<div class="sous">Cette laine couvre ${part} % du modèle. ${k==='plusieurs' ? `Il manque ${nb(n-g.dispo)} m, à compléter avec :` : `Même avec tes autres laines ${esc(g.ep)}, il manque ${nb(n-g.dispo-tot)} m.`}</div><div class="nuancier">${amies.map(x => `<span><i style="background:${couleur(x)}"></i>${esc(x.lots[0].Couleur || x.nom)} ${nb(x.dispo)} m</span>`).join('')}</div>`}
         <div class="actions"><button class="btn" data-fiche="${m.id}">Ouvrir</button><button class="btn" data-dessiner="${m.id}">Ajouter un dessin</button></div></div></article>`; }).join('')}</div>` : `<p class="vide">${g.ep ? 'Aucun modèle de cette épaisseur dans ton catalogue.' : "Renseigne l'épaisseur de cette laine."}</p>`}`;
 }
@@ -2166,10 +2250,10 @@ function vueMagique(){
 const num = (t, k, l, v, aide = '') => `<label class="sel">${l}<input id="n-${k}" data-essai="${t}" data-k="${k}" inputmode="decimal" autocomplete="off" placeholder="${aide}" value="${v || v === 0 ? String(v).replace('.',',') : ''}"></label>`;
 const optM = v => D.Modeles.map(m => `<option value="${m.id}" ${m.id===v?'selected':''}>${esc(m.Nom)}</option>`).join('');
 function vueMagasin(){
-  const mms = [...new Set([...D.Materiel, ...D.Besoins_materiel].map(o => o.Taille_mm).filter(Boolean))].sort((a,b) => a-b), mm = etat.mm ?? mms[0], ai = D.Materiel.filter(o => o.Taille_mm === mm), veut = D.Besoins_materiel.filter(o => o.Taille_mm === mm && o.Etat === 'Manque' && !o.Facultatif && par('Modeles',o.Modele));
+  const mms = [...new Set([...D.Materiel, ...D.Besoins_materiel].map(o => o.Taille_mm).filter(Boolean))].sort((a,b) => a-b), mm = etat.mm ?? mms[0], ai = D.Materiel.filter(o => o.Taille_mm === mm).sort((a,b) => a.Type.localeCompare(b.Type) || (a.Longueur_cm||0)-(b.Longueur_cm||0)), veut = D.Besoins_materiel.filter(o => o.Taille_mm === mm && o.Etat === 'Manque' && !o.Facultatif && par('Modeles',o.Modele));
   const c = essai('Calculs_prix') || {}, m = par('Modeles', c.Modele), t = 'Calculs_prix', out = m ? D.Besoins_materiel.filter(o => o.Modele === m.id) : [];
   return `<div class="titre"><h2>En magasin</h2></div><div class="magasin"><article class="carte"><div class="corps"><h2>Ai-je cette aiguille ?</h2><div class="sous" style="margin-bottom:10px">En vert, les tailles que tu as déjà.</div><div class="chips">${mms.map(x => `<button data-mm="${x}" class="${D.Materiel.some(o => o.Taille_mm===x && o.Quantite)?'ai':''}" aria-pressed="${x===mm}">${nb(x)}</button>`).join('')}</div>
-      ${mm ? `<h3>En ${nb(mm)} mm, tu as</h3><ul>${ai.map(o => `<li class="ligne"><span>${esc(o.Type)}${o.Longueur_cm ? ' '+nb(o.Longueur_cm)+' cm' : ''}</span>${puce(o.Quantite_dispo>0?'ok':'att', o.Quantite_dispo>0?"je l'ai":'sur un projet')}</li>`).join('') || '<li>Rien dans cette taille.</li>'}</ul>` : '<p>Ajoute ton matériel pour le retrouver ici.</p>'}${veut.length ? `<h3>Il te manque</h3><ul>${veut.map(o => `<li><div class="ligne"><span>${esc(nomOutil(o))}</span>${puce('non','à acheter')}</div><div class="sous">Pour ${esc(par('Modeles',o.Modele).Nom)}</div></li>`).join('')}</ul>` : ''}</div></article>
+      ${mm ? `<h3>En ${nb(mm)} mm, tu as</h3><ul>${ai.map(o => `<li class="ligne"><span>${esc(o.Type)} ${longueur(o)}</span>${puce(o.Quantite_dispo>0?'ok':'att', o.Quantite_dispo>0?"je l'ai":'sur un projet')}</li>`).join('') || '<li>Rien dans cette taille.</li>'}</ul>` : '<p>Ajoute ton matériel pour le retrouver ici.</p>'}${veut.length ? `<h3>Il te manque</h3><ul>${veut.map(o => `<li><div class="ligne"><span>${esc(nomOutil(o))}</span>${puce('non','à acheter')}</div><div class="sous">Pour ${esc(par('Modeles',o.Modele).Nom)}</div></li>`).join('')}</ul>` : ''}</div></article>
     <article class="carte"><div class="corps"><h2>Combien ça va coûter ?</h2><label class="champ">Modèle<select data-essaisel="${t}" data-k="Modele"><option value="0">Nouveau modèle, pas encore enregistré</option>${optM(c.Modele)}</select></label>${m && taillesDe(m).length>1 ? `<label class="champ">Taille<select data-essaisel="${t}" data-k="Taille">${taillesDe(m).map(x => `<option ${x===(c.Taille||m.Taille_choisie)?'selected':''}>${esc(x)}</option>`).join('')}</select></label>` : ''}
       <div class="barre" style="margin-top:10px">${m ? '' : num(t,'Pelotes','Pelotes demandées',c.Pelotes)}${num(t,'Prix_pelote','Prix de la pelote',c.Prix_pelote)}${m ? '' : num(t,'Metres_modele','Mètres par pelote du modèle',c.Metres_modele)}${num(t,'Metres_etiquette',"Mètres sur l'étiquette",c.Metres_etiquette)}</div>
       <div class="resultat" role="status">${c.A_acheter ? `<div class="gros">${pluriel(c.A_acheter,'pelote')}${c.Total ? ', '+euros(c.Total) : ''}</div><div>${c.Metres_necessaires ? `${nb(c.Metres_necessaires)} m nécessaires${c.Reste !== null ? `, il restera ${nb(c.Reste)} m` : ''}.` : 'Avec le nombre de pelotes du modèle.'}</div>` : m ? "Indique le métrage écrit sur l'étiquette." : 'Indique le nombre de pelotes demandées.'}</div>
@@ -2225,27 +2309,29 @@ function vueDessins(seul){
 }
 
 /* ----- laines, matériel, réglages ----- */
+const enStock = g => g.lots.some(l => l.Pelotes > 0);
 function vueLaines(){
-  const f = etat.f, vus = groupes.filter(g => (!f.ep || g.ep === f.ep) && (!f.fibre || g.lots[0].Fibre === f.fibre) && (!f.marque || g.lots[0].Marque === f.marque) && cherche(g.nom, g.ep, ...g.lots.map(l => l.Emplacement + ' ' + l.Composition))).sort((a,b) => V.epaisseur.indexOf(a.ep)-V.epaisseur.indexOf(b.ep) || b.dispo-a.dispo);
+  const f = etat.f, vus = groupes.filter(g => (!f.ep || g.ep === f.ep) && (!f.fibre || g.lots[0].Fibre === f.fibre) && (!f.marque || g.lots[0].Marque === f.marque) && cherche(g.nom, g.ep, ...g.lots.map(l => l.Emplacement + ' ' + l.Composition))).sort((a,b) => V.epaisseur.indexOf(a.ep)-V.epaisseur.indexOf(b.ep) || b.dispo-a.dispo).sort((a,b) => enStock(b)-enStock(a));
   return `${bandeau()}<div class="titre"><h2>Mes laines</h2><button class="btn plein" data-ajout="laine">+ Ajouter une laine</button></div><div class="panneau barre">${choix('ep','Épaisseur',V.epaisseur.filter(e => groupes.some(g => g.ep === e)),f.ep)}${choix('fibre','Matière',uniques(D.Laines.map(l => l.Fibre)),f.fibre)}${choix('marque','Marque',uniques(D.Laines.map(l => l.Marque)),f.marque)}</div>
-    ${vus.length ? `<div class="grille cat">${vus.map(g => { const l0 = g.lots[0]; return `<article class="carte">${visuelLaine(g)}<div class="corps"><div class="tete"><span class="type">${esc(l0.Marque || 'Marque à renseigner')}</span>${puce(g.ep?'info':'neutre', g.ep || 'épaisseur ?')}</div><h2>${esc(l0.Nom || l0.Couleur || 'Laine')}</h2>${l0.Nom && l0.Couleur ? `<div class="teinte"><i style="background:${couleur(g)}"></i>${esc(l0.Couleur)}</div>` : ''}<div><strong>${nb(g.dispo)} m</strong> disponibles, ${pluriel(g.lots.reduce((s,l) => s+(l.Pelotes_dispo||0),0),'pelote')}</div>
-      <ul>${g.lots.map(l => `<li class="ligne"><span>${l.Bain ? 'Bain '+esc(l.Bain) : 'Bain non noté'}${l.Emplacement ? ` <span class="sous">${esc(l.Emplacement)}</span>` : ''}</span><span>${nb(l.Pelotes_dispo)} / ${nb(l.Pelotes)} <button class="lien" data-modiflaine="${l.id}">Modifier</button></span></li>`).join('')}</ul><div class="sous">${[esc(l0.Composition || l0.Fibre), l0.Metrage_pelote ? `pelotes de ${nb(l0.Metrage_pelote)} m` : '', l0.Prix_pelote ? euros(l0.Prix_pelote)+' la pelote' : ''].filter(Boolean).join(' · ')}</div>
-      <div class="actions"><button class="btn" data-laine="${esc(g.cle)}">Que faire ?</button><button class="lien" data-bain="${l0.id}">+ Autre bain</button></div></div></article>`; }).join('')}</div>` : `<p class="vide">${groupes.length ? 'Aucune laine ne correspond.' : 'Ajoute ta première laine.'}</p>`}`;
+    ${vus.length ? `<div class="grille cat">${vus.map(g => { const l0 = g.lots[0]; return `<article class="carte">${visuelLaine(g)}<div class="corps"><div class="tete"><span class="type">${esc(l0.Marque || 'Marque à renseigner')}</span>${puce(g.ep?'info':'neutre', g.ep || 'épaisseur ?')}</div><h2>${esc(l0.Nom || l0.Couleur || 'Laine')}</h2>${l0.Nom && l0.Couleur ? `<div class="teinte"><i style="background:${couleur(g)}"></i>${esc(l0.Couleur)}</div>` : ''}<div>${enStock(g) ? `<strong>${nb(g.dispo)} m</strong> disponibles, ${pluriel(g.lots.reduce((s,l) => s+(l.Pelotes_dispo||0),0),'pelote')}` : puce('neutre','pas dans mon stock')}</div>${g.lots.some(l => pourModeles(l).length) ? `<div class="sous">Prévue pour ${esc(uniques(g.lots.flatMap(pourModeles)).join(', '))}</div>` : ''}
+      <ul>${g.lots.map(l => `<li class="ligne"><span>${l.Bain ? 'Bain '+esc(l.Bain) : 'Bain non noté'}${l.Emplacement ? ` <span class="sous">${esc(l.Emplacement)}</span>` : ''}</span><span>${pluriel(l.Pelotes||0,'pelote')}${l.Pelotes > l.Pelotes_dispo ? ` <span class="sous">dont ${nb(l.Pelotes - l.Pelotes_dispo)} pour un projet</span>` : ''} <button class="lien" data-modiflaine="${l.id}">Modifier</button></span></li>`).join('')}</ul><div class="sous">${[esc(l0.Composition || l0.Fibre), l0.Metrage_pelote ? `pelotes de ${nb(l0.Metrage_pelote)} m` : '', l0.Aiguilles_conseillees ? 'aiguilles ' + esc(l0.Aiguilles_conseillees) : '', l0.Prix_pelote ? euros(l0.Prix_pelote)+' la pelote' : ''].filter(Boolean).join(' · ')}</div>
+      <div class="actions">${g.dispo > 0 ? `<button class="btn" data-laine="${esc(g.cle)}">Que faire ?</button>` : ''}<button class="lien" data-bain="${l0.id}">+ Autre bain</button><button class="lien" data-autrecouleur="${l0.id}">+ Autre couleur</button></div></div></article>`; }).join('')}</div>` : `<p class="vide">${groupes.length ? 'Aucune laine ne correspond.' : 'Ajoute ta première laine.'}</p>`}`;
 }
 function vueMateriel(){
+  const sans = D.Materiel.filter(o => LONGUEURS[o.Type] && !o.Longueur_cm).length;
   const manque = new Map(); for (const o of D.Besoins_materiel) if (o.Etat === 'Manque' && !o.Facultatif && par('Modeles',o.Modele)) { const k = nomOutil(o); (manque.get(k) || manque.set(k,new Set()).get(k)).add(par('Modeles',o.Modele).Nom); }
   const cartes = V.outil.map(t => { const l = D.Materiel.filter(o => o.Type === t && cherche(o.Libelle, o.Matiere, o.Emplacement)).sort((a,b) => (a.Taille_mm||0)-(b.Taille_mm||0) || (a.Longueur_cm||0)-(b.Longueur_cm||0));
-    return l.length ? `<article class="carte">${outilDessin(t)}<div class="corps"><h2>${esc(t)}</h2><ul>${l.map(o => { const pris = liste(o.Occupe_par).map(i => par('Projets',i)?.Nom).filter(Boolean); return `<li><div class="ligne"><span>${esc([o.Taille_mm ? nb(o.Taille_mm)+' mm' : '', o.Longueur_cm ? nb(o.Longueur_cm)+' cm' : '', o.Matiere, o.Marque].filter(Boolean).join(' · ') || o.Type)}</span><span>${puce(o.Quantite_dispo>0?'ok':'att', `${nb(o.Quantite_dispo)} / ${nb(o.Quantite)}`)} <button class="lien" data-modifoutil="${o.id}">Modifier</button></span></div>${pris.length ? `<div class="sous">Sur ${esc(pris.join(', '))}</div>` : ''}</li>`; }).join('')}</ul></div></article>` : ''; }).join('');
-  return `${bandeau()}<div class="titre"><h2>Mon matériel</h2><button class="btn plein" data-ajout="outil">+ Ajouter du matériel</button></div>${manque.size ? `<section><h2>Ce qui te manque pour tes modèles</h2><article class="carte"><div class="corps"><ul>${[...manque].map(([k,s]) => `<li><strong>${esc(k)}</strong><div class="sous">Pour ${esc([...s].join(', '))}</div></li>`).join('')}</ul></div></article></section>` : ''}<section><h2>Ce que j'ai</h2>${cartes ? `<div class="grille">${cartes}</div>` : '<p class="vide">Aucun matériel à afficher.</p>'}</section>`;
+    return l.length ? `<article class="carte">${outilDessin(t)}<div class="corps"><h2>${esc(t)}</h2><ul>${l.map(o => { const pris = liste(o.Occupe_par).map(i => par('Projets',i)?.Nom).filter(Boolean); return `<li><div class="ligne"><span class="mesures">${o.Taille_mm ? `<strong>${nb(o.Taille_mm)} mm</strong>` : ''}${o.Longueur_cm ? longueur(o) : LONGUEURS[t] ? `<select class="aNoter" data-longueur="${o.id}" aria-label="Longueur de : ${esc(o.Libelle)}"><option value="">Longueur ?</option>${longueursDe(t).map(x => `<option value="${x}">${nb(x)} cm</option>`).join('')}<option value="+">Autre longueur</option></select>` : ''}<span class="sous">${esc([o.Matiere, o.Marque].filter(Boolean).join(' · ') || (o.Taille_mm || o.Longueur_cm ? '' : o.Type))}</span></span><span>${o.Quantite ? `<span class="qte">Quantité : ${nb(o.Quantite)}</span>` : ''} <button class="lien" data-modifoutil="${o.id}">Modifier</button></span></div>${pris.length ? `<div class="sous">${puce('att', o.Quantite > 1 ? `${nb(o.Quantite - o.Quantite_dispo)} en cours d'utilisation` : "en cours d'utilisation")} ${esc(pris.join(', '))}</div>` : ''}</li>`; }).join('')}</ul></div></article>` : ''; }).join('');
+  return `${bandeau()}<div class="titre"><h2>Mon matériel</h2><button class="btn plein" data-ajout="outil">+ Ajouter du matériel</button></div>${manque.size ? `<section><h2>Ce qui te manque pour tes modèles</h2><article class="carte"><div class="corps"><ul>${[...manque].map(([k,s]) => `<li><strong>${esc(k)}</strong><div class="sous">Pour ${esc([...s].join(', '))}</div></li>`).join('')}</ul></div></article></section>` : ''}<section><h2>Ce que j'ai</h2>${sans ? `<p class="sous" style="margin-top:0">${sans > 1 ? `${sans} lignes attendent` : 'Une ligne attend'} ${sans > 1 ? 'leur' : 'sa'} longueur : choisis-la dans la liste, elle s'enregistre toute seule.</p>` : ''}${cartes ? `<div class="grille">${cartes}</div>` : '<p class="vide">Aucun matériel à afficher.</p>'}</section>`;
 }
 const usages = (k, v) => colonnesListe(k).reduce((s,[t,c]) => s + D[t].filter(r => r[c] === v).length, 0);
 /* ----- vues des pages Projets, Instructions et Mensurations ----- */
 function vueProjets(){
   const O = ['En cours','En pause','Prévu','Terminé','Abandonné'], l = D.Projets.filter(p => cherche(p.Nom, par('Modeles',p.Modele)?.Nom, p.Statut));
-  const carte = p => { const m = par('Modeles',p.Modele), ph = liste(p.Photos).find(estImage), la = D.Laine_des_projets.filter(x => x.Projet === p.id), e = D.Instructions.find(i => i.Modele === p.Modele && (i.Taille||'') === (p.Taille||'') && i.Ordre === p.Etape), fini = ['Terminé','Abandonné'].includes(p.Statut), jour = v => new Date(v*1000).toLocaleDateString('fr-FR',{timeZone:'UTC'});
-    return `<article class="carte projet">${ph ? image(ph, p.Nom) : m ? visuel(m) : pelotes('#C4704F',1,{aiguilles:true})}<div class="corps"><div class="tete"><span class="type">${esc(m?.Nom || 'Sans modèle')}${p.Taille ? ' · ' + esc(p.Taille) : ''}</span>${puce({'En cours':'info','Terminé':'ok','En pause':'att'}[p.Statut] || 'neutre', p.Statut || 'À préciser')}</div><h2>${esc(p.Nom)}</h2>
+  const carte = p => { const m = par('Modeles',p.Modele), ph = liste(p.Photos).find(estImage), la = D.Laine_des_projets.filter(x => x.Projet === p.id), ou = liste(p.Materiel).map(i => par('Materiel',i)).filter(Boolean), e = D.Instructions.find(i => i.Modele === p.Modele && (i.Taille||'') === (p.Taille||'') && i.Ordre === p.Etape), fini = ['Terminé','Abandonné'].includes(p.Statut), jour = v => new Date(v*1000).toLocaleDateString('fr-FR',{timeZone:'UTC'});
+    return `<article class="carte projet">${ph ? image(ph, p.Nom) : m ? visuel(m) : pelotes('#C4704F',1,{aiguilles:true})}${numeros(m)}<div class="corps"><div class="tete"><span class="type">${esc(m?.Nom || 'Sans modèle')}${p.Taille ? ' · ' + esc(p.Taille) : ''}</span>${puce({'En cours':'info','Terminé':'ok','En pause':'att'}[p.Statut] || 'neutre', p.Statut || 'À préciser')}</div><h2>${esc(p.Nom)}</h2>
       ${fini ? '' : `<div class="suivi">${anneau(p.Progression, 'Avancement de ' + p.Nom)}<div>${e ? `<p>${esc([e.Partie, e.Titre].filter(Boolean).join(', '))}</p>` : ''}${p.Morceaux_finis ? `<div class="sous">${esc(p.Morceaux_finis)} morceaux finis</div>` : ''}</div></div>`}
-      ${p.Avancement ? `<p class="sous" style="margin:8px 0 0">${esc(p.Avancement)}</p>` : ''}${la.length ? `<h3>Laine réservée</h3><ul>${la.map(x => `<li class="ligne"><span>${esc(par('Laines',x.Laine)?.Libelle || 'Laine')}</span><span>${pluriel(x.Pelotes||0,'pelote')}</span></li>`).join('')}</ul>` : ''}${p.Debut || p.Fin ? `<div class="sous" style="margin-top:8px">${[p.Debut && 'Commencé le ' + jour(p.Debut), p.Fin && 'fini le ' + jour(p.Fin)].filter(Boolean).join(', ')}</div>` : ''}
+      ${p.Avancement ? `<p class="sous" style="margin:8px 0 0">${esc(p.Avancement)}</p>` : ''}${la.length ? `<h3>Laine réservée</h3><ul>${la.map(x => `<li class="ligne"><span>${esc(par('Laines',x.Laine)?.Libelle || 'Laine')}</span><span>${pluriel(x.Pelotes||0,'pelote')}</span></li>`).join('')}</ul>` : ''}${ou.length ? `<h3>Matériel réservé</h3><ul>${ou.map(o => `<li>${esc(o.Type)} ${o.Taille_mm ? nb(o.Taille_mm)+' mm ' : ''}${longueur(o)}</li>`).join('')}</ul>` : ''}${p.Debut || p.Fin ? `<div class="sous" style="margin-top:8px">${[p.Debut && 'Commencé le ' + jour(p.Debut), p.Fin && 'fini le ' + jour(p.Fin)].filter(Boolean).join(', ')}</div>` : ''}
       <div class="actions">${fini ? '' : `<button class="btn plein" data-compter="${p.id}">Compter mes rangs</button>`}${m ? `<button class="btn" data-fiche="${m.id}">Voir la fiche</button>` : ''}<button class="lien" data-projet="${p.id}">Modifier</button></div></div></article>`; };
   return `${bandeau()}<div class="titre"><h2>Mes projets</h2><button class="btn plein" data-tricoter="0">+ Commencer un tricot</button></div>${O.concat('').map(s => { const x = l.filter(p => s ? p.Statut === s : !O.includes(p.Statut)); return x.length ? `<section><div class="titre"><h2>${esc(s || 'À préciser')} (${x.length})</h2></div><div class="grille">${x.map(carte).join('')}</div></section>` : ''; }).join('') || `<p class="vide">${D.Projets.length ? 'Aucun projet ne correspond.' : 'Aucun projet pour le moment.'}</p>`}`;
 }
@@ -2317,7 +2403,7 @@ document.addEventListener('click', e => {
   if (s.taille !== undefined) return void faire(b, async () => { const l = D.Besoins_laine.filter(x => x.Modele === etat.fiche); await agir([['BulkUpdateRecord','Besoins_laine',l.map(x => x.id),{Ma_taille:l.map(x => x.Taille === s.taille)}]]); await charger(); });
   if (s.type !== undefined) { etat.f.type = s.type; return rendre(); } if (s.cat !== undefined) { etat.cat = s.cat; if (s.cat !== 'Alphabet' && essai('Placements')?.Texte) essayer('Placements', {Texte:''}); return rendre(); }
   if (s.magie) { etat.magie = s.magie; return rendre(); } if (s.laine) { etat.laine = s.laine; etat.magie = 'tous'; etat.f.type = ''; return aller('magique'); } if (s.mm) { etat.mm = Number(s.mm); return rendre(); }
-  if (s.modiflaine) return ouvrirLaine(par('Laines',id('modiflaine'))); if (s.bain) return ouvrirLaine({...par('Laines',id('bain')), id:undefined, Bain:'', Pelotes:null}); if (s.modifoutil) return ouvrirOutil(par('Materiel',id('modifoutil'))); if (s.modifdessin) return ouvrirDessin(par('Dessins',id('modifdessin'))); if (s.personne) return ouvrirPersonne(par('Mensurations',id('personne'))); if (s.projet) return ouvrirProjet(par('Projets',id('projet'))); if (s.etape) return ouvrirEtape(par('Instructions',id('etape')), par('Modeles',etat.fiche));
+  if (s.modiflaine) return ouvrirLaine(par('Laines',id('modiflaine'))); if (s.bain) return ouvrirLaine({...par('Laines',id('bain')), id:undefined, Bain:'', Pelotes:null}); if (s.autrecouleur) return ouvrirLaine({...par('Laines',id('autrecouleur')), id:undefined, Couleur:'', Teinte:'', Bain:'', Photo:null, Pelotes:null}); if (s.modifoutil) return ouvrirOutil(par('Materiel',id('modifoutil'))); if (s.modifdessin) return ouvrirDessin(par('Dessins',id('modifdessin'))); if (s.personne) return ouvrirPersonne(par('Mensurations',id('personne'))); if (s.projet) return ouvrirProjet(par('Projets',id('projet'))); if (s.etape) return ouvrirEtape(par('Instructions',id('etape')), par('Modeles',etat.fiche));
   if (s.ote) return confirmer('Retirer de ce modèle ?', 'Le calcul enregistré sera supprimé.', [['RemoveRecord', s.ote, Number(s.id)]]);
   if (s.rang) return compter(id('rang')); if (s.annuler) return annulerRang(id('annuler')); if (s.morceaufini) return finirMorceau(id('morceaufini'), s.v === '1'); if (s.renvoi) return envoyerCompte(id('renvoi'));
   if (s.morceau) { etat.morceau = id('morceau'); return rendre(); } if (s.modifmorceau) return ouvrirMorceau(par('Morceaux', id('modifmorceau'))); if (s.ajoutmorceau) return ouvrirMorceau(null, id('ajoutmorceau'));
@@ -2347,6 +2433,7 @@ document.addEventListener('change', e => {
   if (s.liste && t.closest('#dlgForm')) { const x = t.parentElement.querySelector('[data-neuf]'); if (t.value === '+' && !x) { t.insertAdjacentHTML('afterend','<input data-neuf placeholder="Nouvelle valeur" aria-label="Nouvelle valeur">'); t.nextElementSibling.focus(); } else if (t.value !== '+') x?.remove(); return; }
   if (s.ajoutfichier) { const k = s.ajoutfichier, n = [...t.files]; F.fichiers[k].neufs.push(...n); t.value = ''; dessinerFichiers(k); const c = $('dlgForm').elements.Teinte; if (c && n[0]) teinteDe(n[0]).then(v => { if (v) c.value = v; }); return; }
   if (s.dim) return changerDim(t); if (t.id === 'miroir') { G.miroir = t.checked; return; }
+  if (s.longueur) { const id = Number(s.longueur); if (t.value === '+') { t.value = ''; return ouvrirOutil(par('Materiel',id)); } if (t.value) void faire(t, async () => { await agir([['UpdateRecord','Materiel',id,{Longueur_cm:Number(t.value)}]]); await charger(); }); return; }
   if (s.essaicase) return void essayer(s.essaicase, {[s.k]:t.checked});
   if (s.essaisel) { const v = {[s.k]: s.bool ? !!t.value : s.k === 'Taille' ? t.value : Number(t.value)}; if (s.k === 'Modele') { if (s.essaisel !== 'Sur_mesure') v.Taille = ''; if (s.essaisel === 'Placements') Object.assign(v, {Mailles_piece:null, Mon_echantillon_mailles:null, Mon_echantillon_rangs:null}); } return void essayer(s.essaisel, v); }
   if (s.modiflettre !== undefined) { if (t.value) ouvrirDessin(par('Dessins',Number(t.value))); return; }
