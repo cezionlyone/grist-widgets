@@ -212,6 +212,16 @@ nav[hidden],#origine[hidden]{display:none!important}
 
 .numero.plage b,.grille.cat .numero.plage b{font-size:15px}.ligneFiltre[data-ligne=nom] .filtres{max-height:122px;overflow-y:auto}
 @media(max-width:700px){.grille.cat .numero.plage b{font-size:13px}}
+.onglets{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}.onglets button{padding:8px 16px;min-height:44px;border-radius:22px;background:var(--s);border:1px solid var(--s3);color:var(--ink);font-weight:600}.onglets [aria-pressed=true]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.intro{max-width:70ch;margin:12px 0}.pastille{display:inline-block;width:14px;height:14px;border-radius:50%;border:1px solid var(--s3);vertical-align:-2px;margin-right:5px}.coul{display:flex;flex-wrap:wrap;gap:4px 12px}.fils .coul{display:inline}
+.idees{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}.idee .mini{display:block;width:100%;height:130px;overflow:hidden;border:0;padding:0;background:var(--s2)}.idee .mini img,.idee .mini svg{width:100%;height:100%;object-fit:cover}.idee .proche{margin-top:10px}.idee .lien{min-height:44px}
+.proches{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px}.proche{border:1.5px solid var(--s3);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:6px;align-items:flex-start;font-size:13px;background:var(--s)}.proche.oui{border-color:var(--accent);background:var(--accent-l)}.proche strong{font-size:15px}.proche li strong{font-size:inherit}.proche ul{width:100%}.proche>.btn{margin-top:auto}
+.conversion+section,.conversion~section{margin-top:18px}.conversion .suite{margin-top:20px}.conseils{margin-top:12px}.conversion h3{font-size:14px;margin:18px 0 6px}
+.conv{width:100%;max-width:640px;border-collapse:collapse;font-size:14px}.conv th{font-size:13px;color:var(--ink2);text-align:right;font-weight:600;padding:4px 0 4px 8px}.conv th:first-child,.conv td:first-child{text-align:left;padding-left:0}.conv td{border-top:1px solid var(--s2);padding:7px 0 7px 8px;text-align:right}.conv .p th{color:var(--accent);padding-top:14px}.conv strong{font-size:17px;color:var(--accent)}
+.reg{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:start}.reg .magasin{grid-template-columns:minmax(0,1fr)}.reg .barre{margin-bottom:0}.reg .sel{min-width:0;flex:1 1 110px}@media(max-width:860px){.reg{grid-template-columns:minmax(0,1fr)}}
+.eventail{display:block;width:100%;height:auto;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}.eventail:active{cursor:grabbing}.eventail text{font-family:inherit;text-anchor:middle;dominant-baseline:central}.regle{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;gap:10px;align-items:center;margin-top:10px}.regle .btn{min-height:44px;padding:0;font-size:20px}.regle input{width:100%;height:44px;accent-color:#8E1B2C}.bascule{display:flex;gap:8px;margin-bottom:8px}.bascule [aria-pressed=true]{background:var(--accent);color:var(--on-accent)}
+.echs{grid-template-columns:repeat(auto-fill,minmax(min(100%,255px),1fr));align-items:start}.echs .corps,.ech{display:grid;gap:8px}.carre{display:block;width:100%;max-width:230px;margin:auto}.carre text{font-size:11px;font-weight:600;fill:var(--ink)}.manque{border:2px dashed var(--s3);border-radius:14px;padding:22px 12px;text-align:center;color:var(--ink2)}
+summary{cursor:pointer}[data-partie=loin] summary{min-height:44px;padding:12px 0;font-weight:600;color:var(--accent)}
 </style>
 </head>
 <body>
@@ -228,6 +238,7 @@ nav[hidden],#origine[hidden]{display:none!important}
     <button data-vue="laines"><span class="ico">🧶</span>Laines</button>
     <button data-vue="magasin"><span class="ico">🛍️</span><span class="long">En </span><span class="mag">magasin</span></button>
     <button id="plusMenu" data-plus="1"><span class="ico">☰</span>Plus</button>
+    <button class="extra" data-vue="convertir"><span class="ico">🔁</span>Convertir</button>
     <button class="extra" data-vue="glossaire"><span class="ico">📚</span>Glossaire</button>
     <button class="extra" data-vue="projets"><span class="ico">🚧</span>Projets</button>
     <button class="extra" data-vue="dessins"><span class="ico">❄️</span>Dessins</button>
@@ -240,7 +251,7 @@ nav[hidden],#origine[hidden]{display:none!important}
 <main id="main"><p class="vide">Chargement…</p></main>
 <dialog id="dlg" aria-labelledby="dlgTitre"><h1 id="dlgTitre"></h1><form method="dialog" id="dlgForm"></form></dialog>
 <script>
-const CHOIX = {"type": ["Pull", "Gilet", "Top", "Robe", "Bonnet", "Écharpe", "Châle", "Snood", "Gants", "Chaussettes", "Layette", "Couverture", "Accessoire", "Autre"], "taille": ["Unique", "XS", "S", "S/M", "M", "M/L", "L", "XL", "XXL"], "epaisseur": ["Lace", "Fingering", "Sport", "DK", "Worsted", "Aran", "Bulky", "Super bulky"], "fibre": ["Laine", "Mérinos", "Alpaga", "Mohair", "Cachemire", "Coton", "Lin", "Soie", "Laine et nylon", "Mélange", "Acrylique"], "marque": ["We Are Knitters"], "famille": ["Mailles de base", "Augmentations", "Diminutions", "Torsades et croisements", "Points", "Montages et rabats", "Techniques", "Finitions"], "categorie": ["Hiver", "Animaux", "Symboles", "Nature", "Frises", "Alphabet"], "outil": ["Aiguilles circulaires", "Aiguilles droites", "Aiguilles double pointe", "Pointes interchangeables", "Câble interchangeable", "Crochet", "Aiguille à torsades", "Marqueurs", "Arrête-mailles", "Aiguille à laine", "Compte-rangs", "Bloqueurs / épingles", "Autre"], "niveau": ["Débutant", "Facile", "Intermédiaire", "Avancé"], "adaptation": ["Longueurs", "Largeur et longueur", "À étudier"], "statut": ["Prévu", "En cours", "En pause", "Terminé", "Abandonné"]};
+const CHOIX = {"type": ["Pull", "Gilet", "Top", "Robe", "Bonnet", "Écharpe", "Châle", "Snood", "Gants", "Chaussettes", "Layette", "Couverture", "Accessoire", "Autre"], "taille": ["Unique", "XS", "S", "S/M", "M", "M/L", "L", "XL", "XXL"], "epaisseur": ["Lace", "Fingering", "Sport", "DK", "Worsted", "Aran", "Bulky", "Super bulky"], "fibre": ["Laine", "Mérinos", "Alpaga", "Mohair", "Cachemire", "Coton", "Lin", "Soie", "Laine et nylon", "Mélange", "Acrylique"], "marque": ["We Are Knitters"], "famille": ["Mailles de base", "Augmentations", "Diminutions", "Torsades et croisements", "Points", "Montages et rabats", "Techniques", "Finitions"], "categorie": ["Hiver", "Animaux", "Symboles", "Nature", "Frises", "Alphabet"], "outil": ["Aiguilles circulaires", "Aiguilles droites", "Aiguilles double pointe", "Pointes interchangeables", "Câble interchangeable", "Crochet", "Aiguille à torsades", "Marqueurs", "Arrête-mailles", "Aiguille à laine", "Compte-rangs", "Bloqueurs / épingles", "Autre"], "niveau": ["Débutant", "Facile", "Intermédiaire", "Avancé"], "adaptation": ["Longueurs", "Largeur et longueur", "À étudier"], "statut": ["Prévu", "En cours", "En pause", "Terminé", "Abandonné"], "point": ["Jersey", "Point mousse", "Côtes", "Point de riz", "Torsades", "Jacquard", "Autre"]};
 const SCHEMA = [
  {
   "id": "Modeles",
@@ -433,6 +444,26 @@ const SCHEMA = [
     "type": "Numeric",
     "label": "Coût de la laine (€)",
     "f": "import math\nt = 0\nfor b in Besoins_laine.lookupRecords(Modele=$id, Taille=$Taille_choisie):\n  l = b.Laine_attribuee\n  if not l or not l.Prix_pelote or not l.Metrage_pelote:\n    return None\n  t += math.ceil(b.Metrage_necessaire / l.Metrage_pelote - 1e-9) * l.Prix_pelote\nreturn round(t, 2) if t else None"
+   },
+   {
+    "id": "Laines_proches",
+    "type": "Text",
+    "label": "Classement des laines (technique)",
+    "d": "Lu par l'appli. Le résultat lisible est dans « Idée de laine ».",
+    "f": "import json, math\nbes = [b for b in Besoins_laine.lookupRecords(Modele=$id, Taille=$Taille_choisie) if b.Metrage_necessaire]\nif not bes:\n  return ''\no = bes[0].Laine_origine or $Laine_origine\nmetres, poids = o.Metrage_pelote or bes[0].Metrage_pelote or $Metrage_pelote, o.Poids_pelote or $Poids_pelote\nif not metres or not poids:\n  return ''\nbrins = max(1, bes[0].Brins or 1)\ncible = metres * 100.0 / poids / brins\ndef famille(f):\n  f = (f or '').lower()\n  return 'laine' if 'laine' in f or 'mérinos' in f else f\nfibre = famille(o.Fibre or $Fibre)\nlaines = {}\nfor l in Laines.all:\n  if not l.Pelotes_dispo or not l.Metrage_pelote or not l.Poids_pelote:\n    continue\n  c = laines.setdefault(l.Cle_laine, {}).setdefault(l.Cle, [l, 0])\n  c[1] += l.Pelotes_dispo\nr = []\nfor cle, couleurs in laines.items():\n  couleurs = sorted(couleurs.values(), key=lambda c: (-c[1], c[0].id))\n  l = couleurs[0][0]\n  # 1, 2 ou 3 fils ensemble : on n'en ajoute un que si la grosseur s'approche vraiment.\n  fils, ecart = 1, None\n  for f in (1, 2, 3):\n    e = abs(math.log(l.Metrage_pelote * 100.0 / l.Poids_pelote / f / cible))\n    if ecart is None or e < ecart - 0.1:\n      fils, ecart = f, e\n  origine = bool(o) and cle == o.Cle_laine\n  if origine:\n    fils, ecart = brins, 0\n  k = float(fils) / brins\n  if not origine:\n    k *= 1.1  # marge de 10 %\n    if $Echantillon_mailles and $Echantillon_rangs:\n      e = [x for x in Echantillons.lookupRecords(Cle_laine=cle) if (x.Fils or 1) == fils and x.Mailles_10 and x.Rangs_10]\n      if e:\n        e = min(e, key=lambda x: (abs(x.Mailles_10 - $Echantillon_mailles), x.id))\n        k *= math.sqrt(e.Mailles_10 * e.Rangs_10 / float($Echantillon_mailles * $Echantillon_rangs))\n  choix = [dict(fil=b.Fil or '', pel=int(math.ceil(b.Metrage_necessaire * k / l.Metrage_pelote - 1e-6))) for b in bes]\n  pris = set()\n  for c in sorted(choix, key=lambda c: -c['pel']):\n    p = next((x for x in reversed(couleurs) if x[0].id not in pris and x[1] >= c['pel']), None)\n    if p:\n      pris.add(p[0].id)\n      c.update(laine=p[0].id, couleur=p[0].Couleur or '', dispo=p[1])\n  r.append(dict(laine=l.id, nom=l.Nom or l.Couleur or 'Laine', marque=l.Marque or '', matiere=l.Composition or l.Fibre or '', fils=fils,\n    metres=int(round(l.Metrage_pelote * 100.0 / l.Poids_pelote / fils)), cible=int(round(cible)), origine=origine, rang=0 if ecart < 0.1 else 1 if ecart < 0.26 else 2,\n    meme=famille(l.Fibre) == fibre, ok=len(pris) == len(choix), pelotes=sum(c['pel'] for c in choix), total=sum(c[1] for c in couleurs), maxi=couleurs[0][1], choix=choix,\n    assez=[dict(laine=c[0].id, couleur=c[0].Couleur or '', dispo=c[1]) for c in couleurs if c[1] >= choix[0]['pel']] if len(choix) == 1 else [], ecart=round(ecart, 3)))\nr.sort(key=lambda x: (not x['origine'], x['rang'], not x['ok'], not x['meme'], x['ecart'], x['laine']))\nreturn json.dumps(r, ensure_ascii=False)"
+   },
+   {
+    "id": "Idee_etat",
+    "type": "Text",
+    "label": "Laine dans mon stock",
+    "f": "import json\nif not $Laines_proches:\n  return 'À compléter'\nr = json.loads($Laines_proches)\np = next((x for x in r if x['ok'] and x['rang'] < 2), None)\nif not p:\n  return \"Rien d'assez proche\"\nreturn \"Laine d'origine\" if p['origine'] else 'Autre laine possible'"
+   },
+   {
+    "id": "Idee_laine",
+    "type": "Text",
+    "label": "Idée de laine",
+    "d": "La laine de ton stock la plus proche de celle du patron, avec assez de pelotes. Tricote un échantillon avant de te lancer.",
+    "f": "import json\nif not $Laines_proches:\n  return ''\nr = json.loads($Laines_proches)\np = next((x for x in r if x['ok'] and x['rang'] < 2), None)\nif not p:\n  return ''\nq = ', '.join('%d sur %g en %s%s' % (c['pel'], c['dispo'], c['couleur'] or 'couleur à noter', ' pour ' + c['fil'] if len(p['choix']) > 1 else '') for c in p['choix'])\nreturn '%s%s : %s' % (p['nom'], ', %d fils ensemble' % p['fils'] if p['fils'] > 1 else '', q)"
    }
   ]
  },
@@ -611,6 +642,19 @@ const SCHEMA = [
     "label": "Modèles possibles en plusieurs couleurs",
     "v": "Nom",
     "f": "if not $Epaisseur or not $Metrage_tous_bains:\n  return []\ntotal = sum(l.Metrage_dispo for l in Laines.lookupRecords(Epaisseur=$Epaisseur))\nreturn [m for m in Modeles.lookupRecords(Epaisseur=$Epaisseur) if m.Metrage_total and $Metrage_tous_bains < m.Metrage_total <= total]"
+   },
+   {
+    "id": "Cle_laine",
+    "type": "Text",
+    "label": "Clé (marque et nom)",
+    "f": "return '|'.join((x or '').strip().lower() for x in [$Marque, $Nom])"
+   },
+   {
+    "id": "Metres_100g",
+    "type": "Numeric",
+    "label": "Mètres pour 100 g",
+    "d": "Indique la grosseur du fil : plus il y a de mètres, plus il est fin.",
+    "f": "return round($Metrage_pelote * 100.0 / $Poids_pelote) if $Metrage_pelote and $Poids_pelote else None"
    }
   ]
  },
@@ -1657,6 +1701,277 @@ const SCHEMA = [
     "f": "return round($A_acheter * $Metres_etiquette - $Metres_necessaires) if $A_acheter and $Metres_etiquette and $Metres_necessaires else None"
    }
   ]
+ },
+ {
+  "id": "Echantillons",
+  "page": "📐 Échantillons",
+  "cols": [
+   {
+    "id": "Laine",
+    "type": "Ref:Laines",
+    "label": "Laine",
+    "v": "Libelle",
+    "d": "Une couleur suffit : l'échantillon vaut pour toutes les couleurs de cette laine."
+   },
+   {
+    "id": "Aiguilles_mm",
+    "type": "Numeric",
+    "label": "Aiguilles (mm)"
+   },
+   {
+    "id": "Point",
+    "type": "Choice",
+    "label": "Point",
+    "ch": "point"
+   },
+   {
+    "id": "Fils",
+    "type": "Int",
+    "label": "Fils tenus ensemble",
+    "d": "Vide : 1."
+   },
+   {
+    "id": "Mailles_comptees",
+    "type": "Numeric",
+    "label": "Mailles comptées"
+   },
+   {
+    "id": "Rangs_comptes",
+    "type": "Numeric",
+    "label": "Rangs comptés"
+   },
+   {
+    "id": "Sur_cm",
+    "type": "Numeric",
+    "label": "Sur combien de cm",
+    "d": "Vide : 10."
+   },
+   {
+    "id": "Lave",
+    "type": "Bool",
+    "label": "Lavé et séché"
+   },
+   {
+    "id": "Du_patron",
+    "type": "Bool",
+    "label": "Repris d'un patron"
+   },
+   {
+    "id": "Notes",
+    "type": "Text",
+    "label": "Notes"
+   },
+   {
+    "id": "Cle_laine",
+    "type": "Text",
+    "label": "Clé (marque et nom)",
+    "f": "return $Laine.Cle_laine if $Laine else ''"
+   },
+   {
+    "id": "Mailles_10",
+    "type": "Numeric",
+    "label": "Mailles pour 10 cm",
+    "f": "return round($Mailles_comptees * 10.0 / ($Sur_cm or 10), 1) if $Mailles_comptees else None"
+   },
+   {
+    "id": "Rangs_10",
+    "type": "Numeric",
+    "label": "Rangs pour 10 cm",
+    "f": "return round($Rangs_comptes * 10.0 / ($Sur_cm or 10), 1) if $Rangs_comptes else None"
+   },
+   {
+    "id": "Libelle",
+    "type": "Text",
+    "label": "Libellé",
+    "f": "def x(v):\n  return ('%g' % (v or 0)).replace('.', ',')\np = []\nif ($Fils or 1) > 1:\n  p.append('%d fils' % $Fils)\nif $Aiguilles_mm:\n  p.append(x($Aiguilles_mm) + ' mm')\np.append('%s mailles × %s rangs' % (x($Mailles_10), x($Rangs_10)))\nif $Point:\n  p.append($Point.lower())\nreturn ', '.join(p)"
+   }
+  ]
+ },
+ {
+  "id": "Reglette",
+  "page": "🧮 Réglette",
+  "cols": [
+   {
+    "id": "Mailles",
+    "type": "Numeric",
+    "label": "Mailles comptées"
+   },
+   {
+    "id": "Rangs",
+    "type": "Numeric",
+    "label": "Rangs comptés"
+   },
+   {
+    "id": "Sur_cm",
+    "type": "Numeric",
+    "label": "Sur combien de cm",
+    "d": "Vide : 10."
+   },
+   {
+    "id": "Largeur",
+    "type": "Numeric",
+    "label": "Largeur voulue (cm)"
+   },
+   {
+    "id": "Hauteur",
+    "type": "Numeric",
+    "label": "Hauteur voulue (cm)"
+   },
+   {
+    "id": "Nombre_mailles",
+    "type": "Numeric",
+    "label": "Nombre de mailles"
+   },
+   {
+    "id": "Nombre_rangs",
+    "type": "Numeric",
+    "label": "Nombre de rangs"
+   },
+   {
+    "id": "Brouillon",
+    "type": "Bool",
+    "label": "Essai de l'appli"
+   },
+   {
+    "id": "Mailles_voulues",
+    "type": "Int",
+    "label": "Mailles pour cette largeur",
+    "f": "return int($Largeur * $Mailles / float($Sur_cm or 10) + 0.5) if $Mailles and $Largeur else None"
+   },
+   {
+    "id": "Rangs_voulus",
+    "type": "Int",
+    "label": "Rangs pour cette hauteur",
+    "f": "return int($Hauteur * $Rangs / float($Sur_cm or 10) + 0.5) if $Rangs and $Hauteur else None"
+   },
+   {
+    "id": "Largeur_obtenue",
+    "type": "Numeric",
+    "label": "Largeur de ces mailles (cm)",
+    "f": "return round($Nombre_mailles * ($Sur_cm or 10) / float($Mailles), 1) if $Mailles and $Nombre_mailles else None"
+   },
+   {
+    "id": "Hauteur_obtenue",
+    "type": "Numeric",
+    "label": "Hauteur de ces rangs (cm)",
+    "f": "return round($Nombre_rangs * ($Sur_cm or 10) / float($Rangs), 1) if $Rangs and $Nombre_rangs else None"
+   }
+  ]
+ },
+ {
+  "id": "Conversions",
+  "page": "🔁 Changer de laine",
+  "cols": [
+   {
+    "id": "Modele",
+    "type": "Ref:Modeles",
+    "label": "Modèle",
+    "v": "Nom"
+   },
+   {
+    "id": "Laine",
+    "type": "Ref:Laines",
+    "label": "Ma laine",
+    "v": "Libelle"
+   },
+   {
+    "id": "Fils",
+    "type": "Int",
+    "label": "Fils tenus ensemble",
+    "d": "Vide : 1."
+   },
+   {
+    "id": "Echantillon",
+    "type": "Ref:Echantillons",
+    "label": "Échantillon choisi",
+    "v": "Libelle",
+    "d": "Vide : le plus proche de celui du modèle."
+   },
+   {
+    "id": "Nombre",
+    "type": "Numeric",
+    "label": "Nombre du patron à convertir"
+   },
+   {
+    "id": "En_rangs",
+    "type": "Bool",
+    "label": "Ce sont des rangs"
+   },
+   {
+    "id": "Multiple",
+    "type": "Int",
+    "label": "Multiple de",
+    "d": "Vide : 1."
+   },
+   {
+    "id": "Brouillon",
+    "type": "Bool",
+    "label": "Essai de l'appli"
+   },
+   {
+    "id": "Echantillon_utile",
+    "type": "Ref:Echantillons",
+    "label": "Échantillon utilisé",
+    "v": "Libelle",
+    "f": "f = $Fils or 1\ne = [x for x in Echantillons.lookupRecords(Cle_laine=$Laine.Cle_laine) if (x.Fils or 1) == f and x.Mailles_10 and x.Rangs_10] if $Laine else []\nif $Echantillon and $Echantillon.id in [x.id for x in e]:\n  return $Echantillon\nreturn min(e, key=lambda x: (abs(x.Mailles_10 - ($Modele.Echantillon_mailles or 0)), x.id)) if e else None"
+   },
+   {
+    "id": "Rapport_mailles",
+    "type": "Numeric",
+    "label": "Mailles : ma laine / le patron",
+    "f": "return $Echantillon_utile.Mailles_10 / float($Modele.Echantillon_mailles) if $Echantillon_utile and $Modele.Echantillon_mailles else None"
+   },
+   {
+    "id": "Rapport_rangs",
+    "type": "Numeric",
+    "label": "Rangs : ma laine / le patron",
+    "f": "return $Echantillon_utile.Rangs_10 / float($Modele.Echantillon_rangs) if $Echantillon_utile and $Modele.Echantillon_rangs else None"
+   },
+   {
+    "id": "Verdict",
+    "type": "Text",
+    "label": "Verdict",
+    "f": "if not $Modele or not $Laine:\n  return 'Choisis un modèle et une laine.'\nif not $Modele.Echantillon_mailles or not $Modele.Echantillon_rangs:\n  return \"Il manque l'échantillon sur la fiche du modèle.\"\nif not $Echantillon_utile:\n  return \"Il manque l'échantillon de ta laine%s.\" % (' avec %d fils' % $Fils if ($Fils or 1) > 1 else '')\ne = max(abs($Rapport_mailles - 1), abs($Rapport_rangs - 1))\nif e < 0.03:\n  return 'Même échantillon : suis le patron tel quel.'\nreturn 'Possible en changeant les nombres.' if e <= 0.25 else 'Échantillons très différents : le tissu ne tombera pas pareil.'"
+   },
+   {
+    "id": "Metres",
+    "type": "Numeric",
+    "label": "Mètres nécessaires, estimation",
+    "d": "Sans la marge.",
+    "f": "import math\nb = [x for x in Besoins_laine.lookupRecords(Modele=$Modele, Taille=$Modele.Taille_choisie) if x.Metrage_necessaire] if $Modele else []\nif not b or not $Laine:\n  return None\no = b[0].Laine_origine or $Modele.Laine_origine\nk = float($Fils or 1) / max(1, b[0].Brins or 1)\nif $Rapport_mailles and $Rapport_rangs and not (o and o.Cle_laine == $Laine.Cle_laine and k == 1 and $Echantillon_utile.Du_patron):\n  k *= math.sqrt($Rapport_mailles * $Rapport_rangs)\nreturn round(sum(x.Metrage_necessaire for x in b) * k)"
+   },
+   {
+    "id": "Pelotes",
+    "type": "Int",
+    "label": "Pelotes à prévoir",
+    "d": "Avec 10 % de marge, couleur par couleur.",
+    "f": "import math\nb = [x for x in Besoins_laine.lookupRecords(Modele=$Modele, Taille=$Modele.Taille_choisie) if x.Metrage_necessaire] if $Modele else []\nif not $Metres or not $Laine.Metrage_pelote:\n  return None\no = b[0].Laine_origine or $Modele.Laine_origine\nt = sum(x.Metrage_necessaire for x in b)\n# 10 % de marge, sauf avec la laine du patron\nk = $Metres / float(t) * (1 if o and o.Cle_laine == $Laine.Cle_laine and abs($Metres - t) < 1 else 1.1)\nreturn sum(int(math.ceil(x.Metrage_necessaire * k / $Laine.Metrage_pelote - 1e-6)) for x in b)"
+   },
+   {
+    "id": "Pelotes_dispo",
+    "type": "Numeric",
+    "label": "Pelotes que j'ai dans cette couleur",
+    "f": "return sum(l.Pelotes_dispo or 0 for l in Laines.lookupRecords(Cle=$Laine.Cle)) if $Laine else None"
+   },
+   {
+    "id": "Nombres",
+    "type": "Text",
+    "label": "Nombres convertis (étape | unité | patron | moi)",
+    "f": "import re, math\nif not $Rapport_mailles or not $Rapport_rangs:\n  return ''\ndef arrondi(v, pas):\n  return int(max(pas, math.floor(v / pas + 0.5) * pas))\nr = []\nfor i in sorted(Instructions.lookupRecords(Modele=$Modele, Taille=$Modele.Taille_choisie), key=lambda i: (i.Ordre or 0, i.id)):\n  if re.match(r'avant|mat[ée]riel|échantillon', (i.Partie or '').strip().lower()):\n    continue\n  vus = set()\n  for ligne in [i.Titre or ''] + (i.Texte or '').split('\\n'):\n    if re.search(r'10 cm|échantillon|^\\s*(contrôle|à savoir|à vérifier)', ligne.lower()):\n      continue\n    t = [('mailles', int(x)) for x in re.findall(r'(\\d+)\\s*(?:m|mailles?)\\b', ligne) if int(x) >= 10]\n    t += [('rangs', int(x)) for x in re.findall(r'[Rr]angs?\\s+\\d+\\s+à\\s+(\\d+)', ligne) if int(x) >= 4]\n    for u, v in t:\n      if (u, v) in vus:\n        continue\n      vus.add((u, v))\n      # un nombre pair reste pair : côtes 1x1, motifs centrés, retour sur l'endroit\n      k = $Rapport_mailles if u == 'mailles' else $Rapport_rangs\n      titre = re.sub(r'\\s*\\|\\s*', ' ', ' : '.join(x for x in [i.Partie, i.Titre] if x))\n      r.append('%s | %s | %d | %d' % (titre, u, v, arrondi(v * k, 2 if v % 2 == 0 else 1)))\nreturn '\\n'.join(r)"
+   },
+   {
+    "id": "Conseil",
+    "type": "Text",
+    "label": "Conseils",
+    "f": "import re\nif not $Rapport_mailles:\n  return ''\nr = []\ndef x(v):\n  return ('%.1f' % v).rstrip('0').rstrip('.').replace('.', ',')\nb = [y for y in Besoins_laine.lookupRecords(Modele=$Modele) if y.Mailles_piece]\nmoi = next((y for y in b if y.Taille == $Modele.Taille_choisie), None)\nif moi and abs($Rapport_mailles - 1) >= 0.03:\n  but, m = moi.Mailles_piece * 10.0 / $Modele.Echantillon_mailles, $Echantillon_utile.Mailles_10\n  r.append('Sans rien changer, tes %d mailles feraient %s cm de large au lieu de %s.' % (moi.Mailles_piece, x(moi.Mailles_piece * 10.0 / m), x(but)))\n  p = [y for y in b if y.Taille != moi.Taille and abs(y.Mailles_piece * 10.0 / m - but) <= 1.5]\n  if p:\n    p = min(p, key=lambda y: (abs(y.Mailles_piece * 10.0 / m - but), y.id))\n    r.append('Autre piste : les %d mailles de la taille %s donnent presque ta largeur (%s cm). Il reste à convertir les rangs.' % (p.Mailles_piece, p.Taille, x(p.Mailles_piece * 10.0 / m)))\nt = ' '.join('%s %s' % (i.Titre or '', i.Texte or '') for i in Instructions.lookupRecords(Modele=$Modele, Taille=$Modele.Taille_choisie)).lower()\nif abs($Rapport_mailles - 1) >= 0.03 or abs(($Rapport_rangs or 1) - 1) >= 0.03:\n  if re.search(r'augment|diminu', t):\n    r.append('Augmentations et diminutions : répartis-les à nouveau sur ton nombre de rangs.')\n  if re.search(r'raglan|torsade|jacquard|grille|empiècement', t):\n    r.append('Ce modèle a un raglan ou des motifs : garde les nombres entiers du motif et vérifie chaque étape.')\nif $Echantillon_utile.Du_patron:\n  r.append(\"L'échantillon de cette laine vient d'un patron : vérifie-le avec tes propres mailles.\")\nreturn '\\n'.join(r)"
+   },
+   {
+    "id": "Resultat",
+    "type": "Int",
+    "label": "Nombre converti",
+    "f": "import math\nk = $Rapport_rangs if $En_rangs else $Rapport_mailles\nif not k or not $Nombre:\n  return None\np = max(1, $Multiple or 1)\nreturn int(max(p, math.floor($Nombre * k / p + 0.5) * p))"
+   }
+  ]
  }
 ];
 const DESSINS_BASE = [["Flocon", "Hiver", "......#......\n...#..#..#...\n..##.###.##..\n.###..#..###.\n...##.#.##...\n..#..###..#..\n#############\n..#..###..#..\n...##.#.##...\n.###..#..###.\n..##.###.##..\n...#..#..#...\n......#......"], ["Petit flocon", "Hiver", "....#....\n.#.###.#.\n..#.#.#..\n.#.###.#.\n#########\n.#.###.#.\n..#.#.#..\n.#.###.#.\n....#...."], ["Étoile nordique", "Hiver", "....#.......#....\n....##.....##....\n....###...###....\n....####.####....\n####.###.###.####\n.####.##.##.####.\n..####.#.#.####..\n...####...####...\n.................\n...####...####...\n..####.#.#.####..\n.####.##.##.####.\n####.###.###.####\n....####.####....\n....###...###....\n....##.....##....\n....#.......#...."], ["Sapin", "Hiver", ".....#.....\n....###....\n...#####...\n....###....\n...#####...\n..#######..\n...#####...\n..#######..\n.#########.\n###########\n....###....\n....###...."], ["Bonhomme de neige", "Hiver", "....#####....\n....#####....\n..#########..\n....#####....\n...#######...\n...#.###.#...\n...#######...\n....##.##....\n..#########..\n.###########.\n.#####.#####.\n.###########.\n.#####.#####.\n.###########.\n..#########..\n...#######..."], ["Moufle", "Hiver", "....####...\n...######..\n...######..\n...######..\n...######..\n##.######..\n#########..\n.########..\n..#######..\n...######..\n...........\n...######..\n...######.."], ["Renne", "Animaux", "#.#...#.#....\n#.#...#.#....\n###...###....\n..#...#......\n..#####......\n..#.#.#......\n..#####......\n...####......\n....########.\n....#########\n....########.\n....#######..\n....##...##..\n....#.....#..\n....#.....#.."], ["Chat", "Animaux", "##.......##\n###.....###\n###########\n###########\n##.#####.##\n##.#####.##\n###########\n####...####\n.####.####.\n..###.###..\n...#####...\n....###...."], ["Lapin", "Animaux", ".##.....##.\n.##.....##.\n.##.....##.\n.##.....##.\n.##.....##.\n.#########.\n###########\n##.#####.##\n###########\n#####.#####\n.#########.\n..#######.."], ["Renard", "Animaux", "##.........##\n###.......###\n####..#..####\n#############\n#############\n##..#####..##\n#############\n.###########.\n..#########..\n...#######...\n....#...#....\n.....###.....\n......#......"], ["Mouton", "Animaux", "....######....\n..#########...\n.###########..\n.#############\n##########.###\n##############\n.###########..\n.###########..\n..#########...\n...#.....#....\n...#.....#....\n...#.....#...."], ["Oiseau", "Animaux", "....###......\n...#####.....\n...#.###.....\n.#######....#\n...######..##\n...##########\n...#########.\n....#######..\n.....#####...\n......#.#....\n......#.#....\n.....##.##..."], ["Poisson", "Animaux", ".....####......\n...########..##\n..##########.##\n.#.############\n###############\n.##############\n..##########.##\n...########..##\n.....####......"], ["Cœur", "Symboles", "..##...##..\n.####.####.\n###########\n###########\n.#########.\n..#######..\n...#####...\n....###....\n.....#....."], ["Petit cœur", "Symboles", ".##.##.\n#######\n#######\n.#####.\n..###..\n...#..."], ["Étoile", "Symboles", "......#......\n......#......\n.....###.....\n.....###.....\n#############\n.###########.\n..#########..\n...#######...\n..#########..\n..#########..\n.####...####.\n.##.......##.\n#...........#"], ["Ancre", "Symboles", ".....###.....\n....#...#....\n....#...#....\n.....###.....\n..#########..\n......#......\n......#......\n......#......\n#.....#.....#\n##....#....##\n###...#...###\n.##...#...##.\n..#########..\n....#####...."], ["Tulipe", "Nature", "#..#.#.#..#\n##.#####.##\n###########\n###########\n###########\n.#########.\n..#######..\n.....#.....\n##...#...##\n.##..#..##.\n..##.#.##..\n...#####...\n.....#.....\n.....#....."], ["Marguerite", "Nature", ".....###.....\n..#..###..#..\n.###.###.###.\n.####.#.####.\n..####.####..\n....#####....\n######.######\n....#####....\n..####.####..\n.####.#.####.\n.###.###.###.\n..#..###..#..\n.....###....."], ["Champignon", "Nature", "....#####....\n..#########..\n.###.###.###.\n###..###..###\n####.###.####\n#############\n#############\n.....###.....\n.....###.....\n.....###.....\n....#####....\n....#####...."], ["Feuille", "Nature", ".....#.....\n....###....\n...#####...\n..###.###..\n.##.#.#.##.\n.###...###.\n##.##.##.##\n###.#.#.###\n####...####\n.##.#.#.##.\n.####.####.\n..###.###..\n...##.##...\n.....#.....\n.....#.....\n.....#....."], ["Losanges", "Frises", "....#.......#...\n...#.#.....#.#..\n..#...#...#...#.\n.#..#..#.#..#..#\n#..###..#..###..\n.#..#..#.#..#..#\n..#...#...#...#.\n...#.#.....#.#..\n....#.......#..."], ["Vagues", "Frises", "##......##......\n###....####....#\n..##..##..##..##\n...####....####.\n....##......##..\n................"], ["Chevrons", "Frises", "##..#..###..#..#\n#..###..#..###..\n..##.##...##.##.\n.##...##.##...##\n##..#..###..#..#\n#..###..#..###..\n..##.##...##.##.\n.##...##.##...##"], ["Damier", "Frises", "##..##..##..##..\n##..##..##..##..\n..##..##..##..##\n..##..##..##..##\n##..##..##..##..\n##..##..##..##..\n..##..##..##..##\n..##..##..##..##"], ["Frise de cœurs", "Frises", "................\n.##.##...##.##..\n#######.#######.\n#######.#######.\n.#####...#####..\n..###.....###...\n...#.......#....\n................"], ["Frise islandaise", "Frises", "#.#.#.#.#.#.#.#.\n................\n....#.......#...\n#..#.#..#..#.#..\n#.#...#.#.#...#.\n.#..#..#.#..#..#\n#..###..#..###..\n.#..#..#.#..#..#\n#.#...#.#.#...#.\n#..#.#..#..#.#..\n....#.......#...\n................\n#.#.#.#.#.#.#.#."], ["A", "Alphabet", ".....\n.....\n.....\n.###.\n#...#\n#...#\n#####\n#...#\n#...#\n#...#\n.....\n....."], ["À", "Alphabet", ".#...\n..#..\n.....\n.###.\n#...#\n#...#\n#####\n#...#\n#...#\n#...#\n.....\n....."], ["Â", "Alphabet", "..#..\n.#.#.\n.....\n.###.\n#...#\n#...#\n#####\n#...#\n#...#\n#...#\n.....\n....."], ["Æ", "Alphabet", ".......\n.......\n.......\n.######\n#..#...\n#..#...\n######.\n#..#...\n#..#...\n#..####\n.......\n......."], ["B", "Alphabet", ".....\n.....\n.....\n####.\n#...#\n#...#\n####.\n#...#\n#...#\n####.\n.....\n....."], ["C", "Alphabet", ".....\n.....\n.....\n.####\n#....\n#....\n#....\n#....\n#....\n.####\n.....\n....."], ["Ç", "Alphabet", ".....\n.....\n.....\n.####\n#....\n#....\n#....\n#....\n#....\n.####\n..#..\n.##.."], ["D", "Alphabet", ".....\n.....\n.....\n####.\n#...#\n#...#\n#...#\n#...#\n#...#\n####.\n.....\n....."], ["E", "Alphabet", ".....\n.....\n.....\n#####\n#....\n#....\n####.\n#....\n#....\n#####\n.....\n....."], ["É", "Alphabet", "...#.\n..#..\n.....\n#####\n#....\n#....\n####.\n#....\n#....\n#####\n.....\n....."], ["È", "Alphabet", ".#...\n..#..\n.....\n#####\n#....\n#....\n####.\n#....\n#....\n#####\n.....\n....."], ["Ê", "Alphabet", "..#..\n.#.#.\n.....\n#####\n#....\n#....\n####.\n#....\n#....\n#####\n.....\n....."], ["Ë", "Alphabet", ".#.#.\n.....\n.....\n#####\n#....\n#....\n####.\n#....\n#....\n#####\n.....\n....."], ["F", "Alphabet", ".....\n.....\n.....\n#####\n#....\n#....\n####.\n#....\n#....\n#....\n.....\n....."], ["G", "Alphabet", ".....\n.....\n.....\n.####\n#....\n#....\n#.###\n#...#\n#...#\n.####\n.....\n....."], ["H", "Alphabet", ".....\n.....\n.....\n#...#\n#...#\n#...#\n#####\n#...#\n#...#\n#...#\n.....\n....."], ["I", "Alphabet", "...\n...\n...\n###\n.#.\n.#.\n.#.\n.#.\n.#.\n###\n...\n..."], ["Î", "Alphabet", ".#.\n#.#\n...\n###\n.#.\n.#.\n.#.\n.#.\n.#.\n###\n...\n..."], ["Ï", "Alphabet", "#.#\n...\n...\n###\n.#.\n.#.\n.#.\n.#.\n.#.\n###\n...\n..."], ["J", "Alphabet", ".....\n.....\n.....\n..###\n....#\n....#\n....#\n#...#\n#...#\n.###.\n.....\n....."], ["K", "Alphabet", ".....\n.....\n.....\n#...#\n#..#.\n#.#..\n##...\n#.#..\n#..#.\n#...#\n.....\n....."], ["L", "Alphabet", ".....\n.....\n.....\n#....\n#....\n#....\n#....\n#....\n#....\n#####\n.....\n....."], ["M", "Alphabet", ".....\n.....\n.....\n#...#\n##.##\n#.#.#\n#.#.#\n#...#\n#...#\n#...#\n.....\n....."], ["N", "Alphabet", ".....\n.....\n.....\n#...#\n##..#\n##..#\n#.#.#\n#..##\n#..##\n#...#\n.....\n....."], ["O", "Alphabet", ".....\n.....\n.....\n.###.\n#...#\n#...#\n#...#\n#...#\n#...#\n.###.\n.....\n....."], ["Ô", "Alphabet", "..#..\n.#.#.\n.....\n.###.\n#...#\n#...#\n#...#\n#...#\n#...#\n.###.\n.....\n....."], ["Œ", "Alphabet", ".......\n.......\n.......\n.######\n#..#...\n#..#...\n#..###.\n#..#...\n#..#...\n.######\n.......\n......."], ["P", "Alphabet", ".....\n.....\n.....\n####.\n#...#\n#...#\n####.\n#....\n#....\n#....\n.....\n....."], ["Q", "Alphabet", ".....\n.....\n.....\n.###.\n#...#\n#...#\n#...#\n#.#.#\n#..#.\n.##.#\n.....\n....."], ["R", "Alphabet", ".....\n.....\n.....\n####.\n#...#\n#...#\n####.\n#.#..\n#..#.\n#...#\n.....\n....."], ["S", "Alphabet", ".....\n.....\n.....\n.####\n#....\n#....\n.###.\n....#\n....#\n####.\n.....\n....."], ["T", "Alphabet", ".....\n.....\n.....\n#####\n..#..\n..#..\n..#..\n..#..\n..#..\n..#..\n.....\n....."], ["U", "Alphabet", ".....\n.....\n.....\n#...#\n#...#\n#...#\n#...#\n#...#\n#...#\n.###.\n.....\n....."], ["Ù", "Alphabet", ".#...\n..#..\n.....\n#...#\n#...#\n#...#\n#...#\n#...#\n#...#\n.###.\n.....\n....."], ["Û", "Alphabet", "..#..\n.#.#.\n.....\n#...#\n#...#\n#...#\n#...#\n#...#\n#...#\n.###.\n.....\n....."], ["Ü", "Alphabet", ".#.#.\n.....\n.....\n#...#\n#...#\n#...#\n#...#\n#...#\n#...#\n.###.\n.....\n....."], ["V", "Alphabet", ".....\n.....\n.....\n#...#\n#...#\n#...#\n#...#\n#...#\n.#.#.\n..#..\n.....\n....."], ["W", "Alphabet", ".....\n.....\n.....\n#...#\n#...#\n#...#\n#.#.#\n#.#.#\n##.##\n#...#\n.....\n....."], ["X", "Alphabet", ".....\n.....\n.....\n#...#\n#...#\n.#.#.\n..#..\n.#.#.\n#...#\n#...#\n.....\n....."], ["Y", "Alphabet", ".....\n.....\n.....\n#...#\n#...#\n.#.#.\n..#..\n..#..\n..#..\n..#..\n.....\n....."], ["Ÿ", "Alphabet", ".#.#.\n.....\n.....\n#...#\n#...#\n.#.#.\n..#..\n..#..\n..#..\n..#..\n.....\n....."], ["Z", "Alphabet", ".....\n.....\n.....\n#####\n....#\n...#.\n..#..\n.#...\n#....\n#####\n.....\n....."], ["0", "Alphabet", ".....\n.....\n.....\n.###.\n#...#\n#..##\n#.#.#\n##..#\n#...#\n.###.\n.....\n....."], ["1", "Alphabet", "...\n...\n...\n.#.\n##.\n.#.\n.#.\n.#.\n.#.\n###\n...\n..."], ["2", "Alphabet", ".....\n.....\n.....\n.###.\n#...#\n....#\n...#.\n..#..\n.#...\n#####\n.....\n....."], ["3", "Alphabet", ".....\n.....\n.....\n####.\n....#\n....#\n.###.\n....#\n....#\n####.\n.....\n....."], ["4", "Alphabet", ".....\n.....\n.....\n...#.\n..##.\n.#.#.\n#..#.\n#####\n...#.\n...#.\n.....\n....."], ["5", "Alphabet", ".....\n.....\n.....\n#####\n#....\n####.\n....#\n....#\n#...#\n.###.\n.....\n....."], ["6", "Alphabet", ".....\n.....\n.....\n.###.\n#....\n#....\n####.\n#...#\n#...#\n.###.\n.....\n....."], ["7", "Alphabet", ".....\n.....\n.....\n#####\n....#\n...#.\n..#..\n.#...\n.#...\n.#...\n.....\n....."], ["8", "Alphabet", ".....\n.....\n.....\n.###.\n#...#\n#...#\n.###.\n#...#\n#...#\n.###.\n.....\n....."], ["9", "Alphabet", ".....\n.....\n.....\n.###.\n#...#\n#...#\n.####\n....#\n....#\n.###.\n.....\n....."], ["-", "Alphabet", "...\n...\n...\n...\n...\n...\n###\n...\n...\n...\n...\n..."], ["'", "Alphabet", ".\n.\n.\n#\n#\n.\n.\n.\n.\n.\n.\n."], ["!", "Alphabet", ".\n.\n.\n#\n#\n#\n#\n#\n.\n#\n.\n."], ["&", "Alphabet", ".....\n.....\n.....\n.##..\n#..#.\n#..#.\n.##..\n#.#.#\n#..#.\n.##.#\n.....\n....."], ["♥", "Alphabet", ".....\n.....\n.....\n.....\n.#.#.\n#####\n#####\n.###.\n..#..\n.....\n.....\n....."]];
@@ -1747,9 +2062,9 @@ const uniques = l => [...new Set(l.filter(Boolean))].sort((a,b) => String(a).loc
 const par = (t, id) => D[t].find(r => r.id === id);
 const TABLES = SCHEMA.map(t => t.id);
 const PROTEGES = {epaisseur:CHOIX.epaisseur, outil:CHOIX.outil.slice(0,7), categorie:['Alphabet'], adaptation:CHOIX.adaptation, statut:CHOIX.statut};
-const LISTES = [['type','Types de tricot'],['taille','Tailles'],['epaisseur','Épaisseurs de laine'],['fibre','Matières'],['marque','Marques de laine'],['categorie','Catégories de dessins'],['famille','Familles du glossaire'],['outil','Types de matériel'],['niveau','Niveaux']];
+const LISTES = [['type','Types de tricot'],['taille','Tailles'],['epaisseur','Épaisseurs de laine'],['fibre','Matières'],['marque','Marques de laine'],['categorie','Catégories de dessins'],['famille','Familles du glossaire'],['outil','Types de matériel'],['niveau','Niveaux'],['point','Points des échantillons']];
 // Une page Grist peut n'afficher qu'une vue : …/cezitricot/?vue=laines
-const VUES = ['accueil','modeles','compteur','magique','laines','magasin','glossaire','dessins','calcul','mesure','mensurations','materiel','projets','instructions','reglages'], PAGE = VUES.find(v => v === new URLSearchParams(location.search).get('vue')) || '';
+const VUES = ['accueil','modeles','compteur','magique','laines','magasin','glossaire','dessins','calcul','mesure','mensurations','materiel','projets','instructions','convertir','reglages'], PAGE = VUES.find(v => v === new URLSearchParams(location.search).get('vue')) || '';
 const etat = {ouvert:{}, lecture:null, vue:PAGE || 'accueil', q:'', f:{}, fl:{}, tri:'type', laine:null, magie:'tous', fiche:null, dessin:null, mm:null, cat:'', tricot:null, morceau:null, famille:''};
 let D = {}, V = {}, jeton = null, groupes = [], fichiers = new Map(), meta = null;
 
@@ -1929,7 +2244,7 @@ const deLaine = (l, m = {}) => Object.fromEntries(Object.entries(DE_LAINE).map((
 const suiteLaine = l => [...D.Modeles.filter(m => m.Laine_origine === l.id).map(m => ['UpdateRecord','Modeles',m.id,deLaine(l,m)]), ...D.Besoins_laine.filter(b => b.Laine_origine === l.id).map(b => ['UpdateRecord','Besoins_laine',b.id,{Metrage_pelote:l.Metrage_pelote || b.Metrage_pelote, Epaisseur:l.Epaisseur || b.Epaisseur}])];
 const pourModeles = l => uniques(D.Besoins_laine.filter(b => b.Laine_origine === l.id).map(b => par('Modeles',b.Modele)?.Nom));
 const typeLaine = l => [l.Epaisseur, l.Composition || l.Fibre, l.Metrage_pelote ? `${nb(l.Metrage_pelote)} m${l.Poids_pelote ? ' pour ' + nb(l.Poids_pelote) + ' g' : ''}` : '', l.Aiguilles_conseillees && 'aiguilles ' + l.Aiguilles_conseillees].filter(Boolean).join(' · ');
-const ouvrirLaine = (r = {}) => fiche('Laines', 'une laine', C_LAINE, r, {suite:suiteLaine, controle:v => !v.Nom && !v.Couleur && !v.Marque ? 'Indique au moins un nom, une marque ou une couleur.' : '', suppr: r => D.Laine_des_projets.some(x => x.Laine === r.id) ? refuser('Laine utilisée', "Cette laine sert dans un projet. Retire-la d'abord du projet.") : pourModeles(r).length ? refuser('Laine utilisée', `C'est la laine prévue pour ${pourModeles(r).join(', ')}. Garde-la, même à 0 pelote, ou choisis une autre laine sur le modèle.`) : confirmer('Supprimer cette laine ?', r.Libelle, [['RemoveRecord','Laines',r.id]])});
+const ouvrirLaine = (r = {}) => fiche('Laines', 'une laine', C_LAINE, r, {suite:suiteLaine, controle:v => !v.Nom && !v.Couleur && !v.Marque ? 'Indique au moins un nom, une marque ou une couleur.' : '', suppr: r => D.Laine_des_projets.some(x => x.Laine === r.id) ? refuser('Laine utilisée', "Cette laine sert dans un projet. Retire-la d'abord du projet.") : pourModeles(r).length ? refuser('Laine utilisée', `C'est la laine prévue pour ${pourModeles(r).join(', ')}. Garde-la, même à 0 pelote, ou choisis une autre laine sur le modèle.`) : confirmer('Supprimer cette laine ?', r.Libelle, [...echSuivent(r), ['RemoveRecord','Laines',r.id]])});
 // longueurs courantes du commerce, proposées à la saisie ; celles déjà notées s'y ajoutent
 const LONGUEURS = {'Aiguilles droites':[20,25,30,33,35,40], 'Aiguilles circulaires':[23,30,40,50,60,80,100,120,150], 'Aiguilles double pointe':[10,13,15,20], 'Pointes interchangeables':[8,10,13], 'Câble interchangeable':[40,50,60,80,100,120,150]};
 const longueursDe = t => [...new Set([...(LONGUEURS[t] || Object.values(LONGUEURS).flat()), ...D.Materiel.filter(o => !t || o.Type === t).map(o => o.Longueur_cm).filter(Boolean)])].sort((a,b) => a-b);
@@ -2028,7 +2343,7 @@ async function enregistrerModele(m, form, champs){
 }
 function supprimerModele(m){
   if (D.Projets.some(p => p.Modele === m.id)) return refuser('Modèle utilisé', "Ce modèle a un projet. Supprime d'abord le projet depuis sa fiche.");
-  const a = ['Besoins_laine','Besoins_materiel','Instructions','Placements','Sur_mesure','Calculs_prix'].map(t => [t, D[t].filter(x => x.Modele === m.id).map(x => x.id)]).filter(x => x[1].length).map(([t,i]) => ['BulkRemoveRecord',t,i]);
+  const a = ['Besoins_laine','Besoins_materiel','Instructions','Placements','Sur_mesure','Calculs_prix','Conversions'].map(t => [t, D[t].filter(x => x.Modele === m.id).map(x => x.id)]).filter(x => x[1].length).map(([t,i]) => ['BulkRemoveRecord',t,i]);
   confirmer(`Supprimer ${m.Nom} ?`, 'Le modèle part avec ses tailles, son matériel et ses instructions.', [...a, ['RemoveRecord','Modeles',m.id]], () => { etat.vue = 'modeles'; });
 }
 const copie = (t, r, plus) => { const o = {}; for (const c of SCHEMA.find(x => x.id === t).cols) if (!c.f || c.decl) o[c.id] = r[c.id]; return ['AddRecord', t, null, {...o, ...plus}]; };
@@ -2084,12 +2399,131 @@ async function vider(){
   for (const t in lots) { const r = essai(t); if (r) await agir([['UpdateRecord', t, r.id, lots[t]]]); else await agir([['AddRecord', t, null, {...lots[t], Brouillon:true}]]); await relire(t); }
 }
 
+/* ========== convertir : changer de laine, réglette, échantillons ========== */
+// Grist fait les calculs (Modeles.Laines_proches, Conversions, Reglette, Echantillons) ; ici, on saisit et on affiche.
+const ONGLETS = [['idees','Idées de mon stock'],['laine','Changer de laine'],['reglette','Ma réglette'],['ech','Mes échantillons']];
+const lireJson = t => { try { return JSON.parse(t || '[]'); } catch { return []; } };
+const nomLaine = l => [l.Marque, l.Nom].filter(Boolean).join(' · ') || l.Couleur || 'Laine';
+const PROCHE = [['ok','Très proche'],['att','Assez proche'],['neutre','Éloignée']];
+const IDEES = [['Autre laine possible','Une autre laine convient'],["Laine d'origine","J'ai la laine d'origine"],["Rien d'assez proche","Rien d'assez proche"],['À compléter','À compléter']];
+const pastille = id => { const l = par('Laines', id); return `<i class="pastille" style="background:${couleur(l)}"></i>`; };
+const coloris = c => `<span>${pastille(c.laine)}${esc(c.couleur || 'couleur à noter')} (${nb(c.dispo)})</span>`;
+function vueConvertir(){
+  const o = etat.onglet ||= 'idees';
+  return `<div class="titre"><h2>Convertir</h2></div><div class="onglets" role="group" aria-label="Outils">${ONGLETS.map(([k,l]) => `<button data-onglet="${k}" aria-pressed="${o === k}">${l}</button>`).join('')}</div>${({idees:ongletIdees, laine:ongletLaine, reglette:ongletReglette, ech:ongletEch})[o]()}`;
+}
+/* ----- idées : une laine du stock pour chaque modèle ----- */
+function besoinEtStock(x){ // « 7 pelotes, tu en as 8 en Bleu »
+  if (x.choix.length > 1) return `<ul class="fils">${x.choix.map(c => `<li>${esc(c.fil || 'Laine')} : ${pluriel(c.pel,'pelote')}${c.laine ? `, en <span class="coul">${coloris(c)}</span>` : `, <strong>pas assez dans une même couleur</strong>`}</li>`).join('')}</ul>`;
+  const p = x.choix[0].pel; return x.assez.length ? `<div>Il faut environ ${pluriel(p,'pelote')}. Tu en as assez en :</div><div class="coul">${x.assez.map(coloris).join('')}</div>` : `<div>Il faut environ ${pluriel(p,'pelote')}. Tu en as ${nb(x.maxi)} au plus dans une même couleur${x.total >= p && x.total > x.maxi ? `, mais ${nb(x.total)} en mélangeant les couleurs` : ''}.</div>`;
+}
+function carteLaine(m, x, actuelle){
+  return `<div class="proche ${actuelle ? 'oui' : ''}">${x.origine ? puce('ok',"laine d'origine") : puce(...PROCHE[x.rang])}<strong>${esc(x.nom)}${x.fils > 1 ? `, ${x.fils} fils ensemble` : ''}</strong><div class="sous">${esc(x.marque)}${x.marque ? '. ' : ''}${x.origine ? '' : `${x.fils > 1 ? 'Équivaut à ' : ''}${nb(x.metres)} m pour 100 g, le modèle demande ${nb(x.cible)}. `}${esc(x.matiere)}${x.origine || x.meme ? '' : ' : autre matière, le tricot tombera autrement'}</div>${besoinEtStock(x)}<button class="btn" data-essayerlaine="${x.choix.find(c => c.laine)?.laine || x.laine}" data-fils="${x.fils}" data-m="${m.id}">${actuelle ? 'Laine choisie' : 'Voir la conversion'}</button></div>`;
+}
+function ongletIdees(){
+  const base = D.Modeles.filter(m => cherche(m.Nom, m.Createur, m.Type_ouvrage, m.Laine_conseillee) && (!etat.typeIdee || m.Type_ouvrage === etat.typeIdee)), n = k => base.filter(m => m.Idee_etat === k).length;
+  const f = etat.idee && n(etat.idee) ? etat.idee : IDEES.find(([k]) => n(k))?.[0], vus = base.filter(m => m.Idee_etat === f).sort((a,b) => String(a.Nom).localeCompare(String(b.Nom),'fr'));
+  const mot = {"Rien d'assez proche":"Aucune laine de ton stock n'a la bonne grosseur avec assez de pelotes, même en tenant plusieurs fils ensemble.", 'À compléter':"Il manque les mètres et le poids d'une pelote de la laine du modèle, ou le nombre de pelotes."}[f] || 'Pour chaque modèle, dans ta taille, la laine de ton stock qui se rapproche le plus de celle du patron : grosseur du fil, quantité, puis matière.';
+  return `<div class="panneau"><div class="filtres">${IDEES.filter(([k]) => n(k)).map(([k,l]) => `<button class="filtre" data-idee="${esc(k)}" aria-pressed="${f === k}">${l} (${n(k)})</button>`).join('')}</div><div class="barre"><label class="sel">Type<select data-typeidee><option value="">Tous</option>${V.type.filter(t => D.Modeles.some(m => m.Type_ouvrage === t)).map(t => `<option ${t === etat.typeIdee ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select></label></div></div><p class="sous intro">${mot}</p>
+    ${vus.length ? `<div class="grille idees">${vus.map(m => { const l = lireJson(m.Laines_proches), x = l.find(y => y.ok && y.rang < 2), autres = l.filter(y => y !== x && y.rang < 2 && y.ok).length;
+      return `<article class="carte idee"><button class="mini" data-fiche="${m.id}" aria-label="Ouvrir ${esc(m.Nom)}">${visuel(m)}</button><div class="corps"><h2>${esc(m.Nom)}</h2><div class="sous">${esc([m.Tailles && taillesDe(m).length > 1 ? 'Taille ' + m.Taille_choisie : '', m.Laine_conseillee && 'prévu en ' + m.Laine_conseillee].filter(Boolean).join(', '))}</div>${x ? carteLaine(m, x) : `<div class="actions">${f === 'À compléter' ? `<button class="btn" data-fiche="${m.id}">Ouvrir le modèle</button>` : `<button class="btn" data-convertir="${m.id}">Voir les plus proches</button>`}</div>`}${autres ? `<button class="lien" data-convertir="${m.id}">Voir ${autres > 1 ? `les ${autres} autres idées` : "l'autre idée"}</button>` : ''}</div></article>`; }).join('')}</div>` : `<p class="vide">${D.Modeles.length ? 'Aucun modèle ne correspond.' : 'Ajoute ton premier modèle.'}</p>`}`;
+}
+/* ----- changer de laine ----- */
+const lignesNombres = t => String(t || '').split('\n').filter(Boolean).map(l => l.split(' | '));
+function tableNombres(c){
+  const g = []; for (const [e,u,a,b] of lignesNombres(c.Nombres)) { if (g.at(-1)?.e !== e) g.push({e, l:[]}); g.at(-1).l.push([u,a,b]); }
+  return g.length ? `<div class="defile"><table class="conv"><thead><tr><th>Étape</th><th>Patron</th><th>Toi</th></tr></thead>${g.map(x => `<tbody><tr class="p"><th colspan="3">${esc(x.e)}</th></tr>${x.l.map(([u,a,b]) => `<tr><td>${u === 'rangs' ? 'Rangs' : 'Mailles'}</td><td>${esc(a)}</td><td><strong>${esc(b)}</strong></td></tr>`).join('')}</tbody>`).join('')}</table></div>` : '';
+}
+function ongletLaine(){
+  const t = 'Conversions', c = essai(t) || {}, m = par('Modeles', c.Modele), l = par('Laines', c.Laine), f = c.Fils || 1, proches = m ? lireJson(m.Laines_proches) : [], pres = proches.filter(x => x.rang < 2), loin = proches.filter(x => x.rang === 2);
+  const stock = groupes.filter(g => g.lots.some(x => x.Pelotes_dispo) || g.lots.some(x => x.id === c.Laine)).sort((a,b) => a.nom.localeCompare(b.nom,'fr')), es = l ? D.Echantillons.filter(e => e.Cle_laine === l.Cle_laine && (e.Fils || 1) === f) : [], ici = x => l && x.fils === f && par('Laines', x.laine)?.Cle_laine === l.Cle_laine;
+  const r = c.Verdict && m && l && c.Echantillon_utile && c.Rapport_mailles, bon = /^(Même|Possible)/.test(c.Verdict || ''), man = c.Pelotes - (c.Pelotes_dispo || 0), table = r ? tableNombres(c) : '';
+  return `<div class="magasin conversion"><article class="carte"><div class="corps"><h2>Mon modèle</h2><label class="champ">Modèle<select data-essaisel="${t}" data-k="Modele" data-remise="1"><option value="0">Choisis un modèle</option>${optM(c.Modele)}</select></label>${m ? `<p class="sous">${esc([m.Laine_conseillee && 'Prévu en ' + m.Laine_conseillee, taillesDe(m).length > 1 && 'taille ' + m.Taille_choisie, m.Echantillon_mailles && `${nb(m.Echantillon_mailles)} mailles${m.Echantillon_rangs ? ` × ${nb(m.Echantillon_rangs)} rangs` : ''} pour 10 cm`, m.Metrage_total && nb(m.Metrage_total) + ' m de laine'].filter(Boolean).join(', '))}.</p>` : ''}
+    <h2 class="suite">Ma laine</h2><label class="champ">Laine<select data-essaisel="${t}" data-k="Laine"><option value="0">Choisis une laine</option>${stock.map(g => { const x = g.lots.find(y => y.id === c.Laine) || g.lots[0]; return `<option value="${x.id}" ${x.id === c.Laine ? 'selected' : ''}>${esc(g.nom)} (${pluriel(g.lots.reduce((s,y) => s + (y.Pelotes_dispo || 0),0),'pelote')})</option>`; }).join('')}</select></label>
+    <label class="champ">Fils tenus ensemble<select data-essaisel="${t}" data-k="Fils">${[1,2,3].map(x => `<option value="${x}" ${x === f ? 'selected' : ''}>${x === 1 ? 'Un seul fil' : x + ' fils'}</option>`).join('')}</select></label>
+    ${l ? `<label class="champ">Mon échantillon<select data-essaisel="${t}" data-k="Echantillon"><option value="0">${es.length ? 'Le plus proche du modèle' : 'Pas encore noté'}</option>${es.map(e => `<option value="${e.id}" ${e.id === c.Echantillon ? 'selected' : ''}>${esc(e.Libelle)}</option>`).join('')}</select></label><div class="actions"><button class="btn" data-ajoutech="${l.id}" data-fils="${f}">Noter un échantillon</button></div>` : ''}
+    ${m ? `<div class="actions"><button class="btn" data-fiche="${m.id}">Ouvrir le modèle</button></div>` : ''}</div></article>
+    <article class="carte"><div class="corps"><h2>Le résultat</h2><p>${puce(bon ? 'ok' : 'att', c.Verdict || 'Choisis un modèle et une laine.').replace('class="puce','style="white-space:normal" class="puce')}</p>${m && l && c.Pelotes ? `<div class="resultat"><div class="gros">${pluriel(c.Pelotes,'pelote')} à prévoir</div><div>Environ ${nb(c.Metres)} m, estimation${c.Metres !== m.Metrage_total || ici(proches.find(x => x.origine) || {}) === false ? ', avec 10 % de marge sur les pelotes' : ''}. ${man > 0 ? `Tu en as ${nb(c.Pelotes_dispo)} dans cette couleur, il en manque ${nb(man)}.` : `Tu en as ${nb(c.Pelotes_dispo)} dans cette couleur, c'est bon.`}</div></div>` : ''}
+    ${c.Conseil && r ? `<ul class="conseils">${c.Conseil.split('\n').map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}${m && l && !c.Echantillon_utile ? '<p>Tricote un carré avec cette laine, compte tes mailles et tes rangs, puis note-les : les nombres du patron seront convertis.</p>' : ''}
+    ${r ? `<h3>Un nombre du patron</h3><div class="barre">${num(t,'Nombre','Nombre écrit',c.Nombre || null)}<label class="sel">Ce sont des<select data-essaisel="${t}" data-k="En_rangs" data-bool="1"><option value="">mailles</option><option value="1" ${c.En_rangs ? 'selected' : ''}>rangs</option></select></label>${num(t,'Multiple','Multiple de',c.Multiple || null,'1')}</div>${c.Resultat ? `<div class="resultat"><div class="gros">${nb(c.Resultat)} ${c.En_rangs ? 'rangs' : 'mailles'}</div><div>au lieu de ${nb(c.Nombre)}</div></div>` : ''}` : ''}</div></article></div>
+    ${table ? `<section class="carte"><div class="corps"><h2>Les nombres de ton patron, convertis</h2><p class="sous">Relevés automatiquement dans les étapes de ta taille. Relis-les avec le patron : un nombre sorti de sa phrase peut tromper.</p>${table}</div></section>` : r && !/^Même/.test(c.Verdict) ? '<p class="sous">Aucun nombre à convertir dans les étapes de ce modèle. Utilise la case ci-dessus.</p>' : ''}
+    ${m ? `<section><div class="titre"><h2>Mes laines les plus proches</h2></div>${pres.length ? `<div class="proches">${pres.map(x => carteLaine(m, x, ici(x))).join('')}</div>` : `<p class="vide">${m.Laines_proches ? "Aucune laine de la bonne grosseur dans ton stock." : "Il manque les mètres et le poids d'une pelote, ou la quantité de laine, sur la fiche du modèle."}</p>`}${loin.length ? `<details data-partie="loin" ${etat.ouvert.loin ? 'open' : ''}><summary>Voir les ${loin.length} plus éloignées</summary><div class="proches">${loin.map(x => carteLaine(m, x, ici(x))).join('')}</div></details>` : ''}</section>` : ''}`;
+}
+const convertir = (m, laine, fils) => { etat.onglet = 'laine'; aller('convertir'); const x = lireJson(m.Laines_proches), p = x.find(y => y.ok && y.rang < 2 && !y.origine) || x.find(y => y.rang < 2); return essayer('Conversions', {Modele:m.id, Laine:laine || p?.choix.find(c => c.laine)?.laine || p?.laine || 0, Fils:fils || p?.fils || 1, Echantillon:0, Nombre:null, Multiple:null}); };
+/* ----- réglette en éventail ----- */
+const GRADUATIONS = [100,90,80,70,60,50,40,30,20,10,9,8,7,6,5,4,3,2,1];
+let tourne = null; // glisser en cours : {x, n, v}
+const unite = () => etat.unite === 'r' ? 'Rangs' : 'Mailles';
+const surDix = () => { const c = essai('Reglette') || {}; return c[unite()] ? c[unite()] * 10 / (c.Sur_cm || 10) : 0; };
+const borne = v => Math.min(50, Math.max(4, Math.round(v * 2) / 2));
+function eventail(v){
+  const n = v || 20, px = 280, py = 640, rr = i => 598 - i*21.5, ang = 8, s = [], pt = (r,a) => [px + r*Math.sin(a*Math.PI/180), py - r*Math.cos(a*Math.PI/180)].map(x => x.toFixed(1));
+  const a0 = Math.max(-60, (3-n)*ang), a1 = Math.min(60, (51-n)*ang), [x0,y0] = pt(630,a0), [x1,y1] = pt(630,a1), [x2,y2] = pt(190,a1), [x3,y3] = pt(190,a0);
+  s.push(`<path d="M${x0} ${y0}A630 630 0 0 1 ${x1} ${y1}L${x2} ${y2}A190 190 0 0 0 ${x3} ${y3}Z" fill="#fff" stroke="var(--s3)" stroke-width="2"/>`);
+  for (let k = Math.max(4, Math.ceil(n-7)); k <= Math.min(50, n+7); k++) { const a = (k-n)*ang; if (Math.abs(a) < 5) continue; GRADUATIONS.forEach((c,i) => { const [x,y] = pt(rr(i),a); if (x < -20 || x > 580 || y > 505 || Math.abs(x-px) < 74) return; s.push(`<text x="${x}" y="${y}" transform="rotate(${a.toFixed(2)} ${x} ${y})" font-size="13" fill="#4F616B">${Math.round(k*c/10)}</text>`); }); }
+  s.push(`<rect x="${px-60}" y="2" width="120" height="520" rx="16" fill="#8E1B2C"/><rect x="${px+2}" y="30" width="50" height="412" rx="6" fill="#fff"/><text x="${px-28}" y="17" font-size="13" font-weight="600" fill="#fff">cm</text><text x="${px+27}" y="17" font-size="13" font-weight="600" fill="#fff">${unite().toLowerCase()}</text>`);
+  GRADUATIONS.forEach((c,i) => { const y = py - rr(i); s.push(`<text x="${px-28}" y="${y}" font-size="15" fill="#fff" font-weight="${c === 10 ? 700 : 400}">${c}</text><text x="${px+27}" y="${y}" font-size="16" font-weight="700" fill="${c === 10 ? '#8E1B2C' : '#212C33'}">${v ? Math.round(v*c/10) : ''}</text>`); });
+  s.push(`<text x="${px}" y="470" font-size="14" font-weight="600" fill="#fff">${v ? nb(v) + ' sur 10 cm' : 'à régler'}</text>`); return s.join('');
+}
+function tournerA(v){ v = borne(v); $('eventail').innerHTML = eventail(v); $('eventail').setAttribute('aria-label', `Réglette sur ${nb(v)} ${unite().toLowerCase()} pour 10 cm`); $('curseur').value = v; return v; }
+const regler = v => essayer('Reglette', {[unite()]: Math.round(borne(v) * ((essai('Reglette') || {}).Sur_cm || 10) * 10) / 100});
+function ongletReglette(){
+  const t = 'Reglette', c = essai(t) || {}, v = surDix(), ok = D.Echantillons.filter(e => e.Mailles_10 && e.Rangs_10), a = [c.Mailles_voulues && pluriel(c.Mailles_voulues,'maille'), c.Rangs_voulus && pluriel(c.Rangs_voulus,'rang')].filter(Boolean), b = [c.Largeur_obtenue && cm(c.Largeur_obtenue) + ' de large', c.Hauteur_obtenue && cm(c.Hauteur_obtenue) + ' de haut'].filter(Boolean);
+  return `<div class="reg"><article class="carte"><div class="corps"><div class="bascule" role="group" aria-label="Lire">${[['m','Mailles'],['r','Rangs']].map(([k,l]) => `<button class="btn" data-unite="${k}" aria-pressed="${(etat.unite || 'm') === k}">${l}</button>`).join('')}</div><svg class="eventail" id="eventail" viewBox="0 0 560 524" role="img" aria-label="Réglette ${v ? `sur ${nb(v)} ${unite().toLowerCase()} pour 10 cm` : 'à régler'}">${eventail(v)}</svg><div class="regle"><button class="btn" data-cran="-0.5" aria-label="Une demi-graduation de moins">−</button><input type="range" id="curseur" min="4" max="50" step="0.5" value="${v || 20}" aria-label="${unite()} pour 10 cm"><button class="btn" data-cran="0.5" aria-label="Une demi-graduation de plus">+</button></div><p class="sous">Fais tourner l'éventail avec le doigt, ou avec le curseur. À gauche les centimètres, à droite le nombre de ${unite().toLowerCase()}.</p></div></article>
+    <div class="magasin"><article class="carte"><div class="corps"><h2>Mon échantillon</h2>${ok.length ? `<label class="champ">Partir d'une laine<select data-reprendre><option value="">Je tape mes nombres</option>${ok.map(e => `<option value="${e.id}">${esc(nomLaine(par('Laines',e.Laine) || {}))}, ${esc(e.Libelle)}</option>`).join('')}</select></label>` : ''}<div class="barre">${num(t,'Mailles','Mailles comptées',c.Mailles || null)}${num(t,'Rangs','Rangs comptés',c.Rangs || null)}${num(t,'Sur_cm','Sur combien de cm',c.Sur_cm || null,'10')}</div></div></article>
+    <article class="carte"><div class="corps"><h2>Combien de mailles et de rangs ?</h2><div class="barre">${num(t,'Largeur','Largeur voulue (cm)',c.Largeur || null)}${num(t,'Hauteur','Hauteur voulue (cm)',c.Hauteur || null)}</div>${a.length ? `<div class="resultat"><div class="gros">${a.join(' × ')}</div></div>` : '<p class="sous">Indique ton échantillon et une longueur.</p>'}</div></article>
+    <article class="carte"><div class="corps"><h2>Quelle taille ça fera ?</h2><div class="barre">${num(t,'Nombre_mailles','Nombre de mailles',c.Nombre_mailles || null)}${num(t,'Nombre_rangs','Nombre de rangs',c.Nombre_rangs || null)}</div>${b.length ? `<div class="resultat"><div class="gros">${b.join(' × ')}</div></div>` : '<p class="sous">Indique ton échantillon et un nombre.</p>'}</div></article></div></div>`;
+}
+/* ----- échantillons ----- */
+function carreTricote(e, teinte){ const m = e.Mailles_10, r = e.Rangs_10; if (!m || !r) return ''; const w = 150/m, h = 150/r, i = 'pe' + e.id; return `<svg class="carre" viewBox="0 0 230 192" role="img" aria-label="${nb(m)} mailles sur ${nb(r)} rangs"><defs><pattern id="${i}" x="8" y="8" width="${w}" height="${h}" patternUnits="userSpaceOnUse"><path d="M${w*.18} ${h*.05}L${w/2} ${h*.95}L${w*.82} ${h*.05}" fill="none" stroke="#fff" stroke-width="${w*.3}" stroke-linecap="round" stroke-linejoin="round"/></pattern></defs><rect x="8" y="8" width="150" height="150" rx="4" fill="${teinte}"/><rect x="8" y="8" width="150" height="150" rx="4" fill="url(#${i})" opacity=".62"/><path d="M8 166H158M8 162v8M158 162v8M166 8V158M162 8h8M162 158h8" stroke="var(--ink)" fill="none"/><text x="83" y="182" text-anchor="middle">${nb(m)} mailles</text><text x="173" y="86">${nb(r)} rangs</text></svg>`; }
+// échantillons écrits sur les patrons, pour la laine du patron : le plus fréquent par laine, aiguille et nombre de fils
+function deMesPatrons(){
+  const g = new Map(); for (const m of D.Modeles) { const l = par('Laines', m.Laine_origine), mm = Math.max(0,...numsDe(m).map(nombre)); if (!l?.Cle_laine || l.Cle_laine === '|' || !mm || !m.Echantillon_mailles || !m.Echantillon_rangs) continue;
+    if (!D.Besoins_materiel.some(o => o.Modele === m.id && estAiguille(o))) continue; // au crochet, l'échantillon ne se compare pas
+    const f = D.Besoins_laine.find(b => b.Modele === m.id && b.Laine_origine === l.id)?.Brins || 1; if (D.Echantillons.some(e => e.Cle_laine === l.Cle_laine && e.Aiguilles_mm === mm && (e.Fils || 1) === f)) continue;
+    const k = [l.Cle_laine,mm,f].join('|'), v = m.Echantillon_mailles + 'x' + m.Echantillon_rangs, x = g.get(k) || g.set(k, {l, mm, f, n:new Map()}).get(k), y = x.n.get(v) || x.n.set(v, []).get(v); y.push(m); }
+  return [...g.values()].map(x => { const ms = [...x.n.values()].sort((a,b) => b.length - a.length)[0]; return {Laine:x.l.id, Aiguilles_mm:x.mm, Fils:x.f, Mailles_comptees:ms[0].Echantillon_mailles, Rangs_comptes:ms[0].Echantillon_rangs, Sur_cm:10, Du_patron:true, Notes:'Repris de : ' + ms.map(m => m.Nom).join(', ')}; });
+}
+const uneLaineParNom = () => { const m = new Map(); for (const l of D.Laines) if (l.Nom && (!m.has(l.Cle_laine) || !m.get(l.Cle_laine).Pelotes_dispo && l.Pelotes_dispo)) m.set(l.Cle_laine, l); return [...m.values()].sort((a,b) => nomLaine(a).localeCompare(nomLaine(b),'fr')); };
+function ouvrirEch(r){ // r : la ligne, ou {Laine, Fils} pour une nouvelle
+  const champs = [{k:'Aiguilles_mm',l:'Aiguilles (mm)',t:'nb',auto:1},{k:'Point',l:'Point',t:'choix',ch:'point'},{k:'Mailles_comptees',l:'Mailles comptées, en largeur',t:'nb'},{k:'Rangs_comptes',l:'Rangs comptés, en hauteur',t:'nb'},{k:'Sur_cm',l:'Sur combien de cm',t:'nb'},{k:'Fils',l:'Fils tenus ensemble',t:'nb'},{k:'Lave',l:'Mesuré après lavage et séchage',t:'case'},{k:'Notes',l:'Notes',t:'texte',large:1}], l = par('Laines', r.Laine);
+  fiche('Echantillons', 'un échantillon', champs, {Sur_cm:10, Fils:1, Point:r.id ? r.Point : 'Jersey', ...r}, {defaut:{Laine:r.Laine, Du_patron:false},
+    pret:() => $('dlgForm').insertAdjacentHTML('afterbegin', `<p class="sous">${esc(nomLaine(l || {}))}. Compte au milieu du carré, sans les bords. L'échantillon vaut pour toutes les couleurs de cette laine.</p>`),
+    controle:v => !v.Mailles_comptees || !v.Rangs_comptes ? 'Indique les mailles et les rangs comptés.' : v.Sur_cm !== null && v.Sur_cm <= 0 ? 'Indique sur combien de centimètres tu as compté.' : v.Mailles_comptees / (v.Sur_cm || 10) > 7 || v.Rangs_comptes / (v.Sur_cm || 10) > 10 ? 'Ces nombres sont inhabituels pour cette longueur, vérifie ton comptage.' : v.Fils && ![1,2,3,4].includes(v.Fils) ? 'Le nombre de fils va de 1 à 4.' : ''});
+}
+function ongletEch(){
+  const p = deMesPatrons(), tout = uneLaineParNom().filter(l => cherche(l.Marque, l.Nom)).map(l => [l, D.Echantillons.filter(e => e.Cle_laine === l.Cle_laine)]).filter(([l,e]) => e.length || D.Laines.some(x => x.Cle_laine === l.Cle_laine && x.Pelotes_dispo)).sort((a,b) => !!b[1].length - !!a[1].length);
+  return `${p.length ? `<div class="bandeau"><span>${pluriel(p.length,'échantillon')} ${p.length > 1 ? 'sont écrits' : 'est écrit'} sur tes patrons, pour leur laine d'origine. Je peux ${p.length > 1 ? 'les' : 'le'} recopier ici, tu corrigeras avec tes mailles.</span><button class="btn" data-act="echPatrons">Recopier</button></div>` : ''}
+    <p class="sous intro">Une fois par laine et par taille d'aiguilles, tricote un carré et note ce que tu comptes.</p>${tout.length ? `<div class="grille echs">${tout.map(([l,es]) => `<article class="carte"><div class="corps"><h2>${esc(l.Nom)}</h2><div class="sous">${esc([l.Marque, l.Metres_100g && nb(l.Metres_100g) + ' m pour 100 g'].filter(Boolean).join(' · '))}</div>${es.map(e => `<div class="ech">${carreTricote(e, couleur(l))}<div class="ligne"><span>${esc([e.Fils > 1 && e.Fils + ' fils', e.Aiguilles_mm && nb(e.Aiguilles_mm) + ' mm', e.Point && e.Point.toLowerCase()].filter(Boolean).join(', ') || 'aiguilles à noter')}</span>${puce(e.Du_patron ? 'att' : 'ok', e.Du_patron ? 'du patron' : e.Lave ? 'mesuré, lavé' : 'mesuré')}</div><button class="btn" data-modifech="${e.id}">${e.Du_patron ? 'Corriger avec mes mailles' : 'Modifier'}</button></div>`).join('') || '<div class="manque">Échantillon à mesurer</div>'}<button class="btn" data-ajoutech="${l.id}">${es.length ? 'Ajouter un autre' : 'Noter mes mailles et rangs'}</button></div></article>`).join('')}</div>` : '<p class="vide">Ajoute d\'abord tes laines.</p>'}`;
+}
+// une laine supprimée passe ses échantillons à une autre couleur de la même laine
+const echSuivent = r => { const e = D.Echantillons.filter(x => x.Laine === r.id).map(x => x.id), a = D.Laines.find(l => l.id !== r.id && l.Cle_laine === r.Cle_laine); return !e.length ? [] : [a ? ['BulkUpdateRecord','Echantillons',e,{Laine:e.map(() => a.id)}] : ['BulkRemoveRecord','Echantillons',e]]; };
+function clicConvertir(s){ // vrai si le bouton est à nous
+  if (s.onglet) { etat.onglet = s.onglet; rendre(); } else if (s.idee) { etat.idee = s.idee; rendre(); } else if (s.unite) { etat.unite = s.unite; rendre(); }
+  else if (s.convertir) void convertir(par('Modeles', Number(s.convertir)));
+  else if (s.essayerlaine) { void convertir(par('Modeles', Number(s.m)), Number(s.essayerlaine), Number(s.fils)); scrollTo({top:0, behavior:'smooth'}); }
+  else if (s.cran) void regler(tournerA((surDix() || 20) + Number(s.cran)));
+  else if (s.ajoutech) ouvrirEch({Laine:Number(s.ajoutech), Fils:Number(s.fils) || 1}); else if (s.modifech) ouvrirEch(par('Echantillons', Number(s.modifech))); else return false;
+  return true;
+}
+function changeConvertir(t){
+  const s = t.dataset; if (t.id === 'curseur') void regler(+t.value);
+  else if (s.typeidee !== undefined) { etat.typeIdee = t.value; rendre(); }
+  else if (s.reprendre !== undefined) { const e = par('Echantillons', Number(t.value)); if (e) void essayer('Reglette', {Mailles:e.Mailles_10, Rangs:e.Rangs_10, Sur_cm:10}); }
+  else return false; return true;
+}
+document.addEventListener('input', e => { if (e.target.id === 'curseur') tournerA(+e.target.value); });
+document.addEventListener('pointerdown', e => { const v = e.target.closest?.('#eventail'); if (!v) return; tourne = {x:e.clientX, n:surDix() || 20, v:null, k:560/v.clientWidth/62}; v.setPointerCapture(e.pointerId); });
+document.addEventListener('pointermove', e => { if (tourne && $('eventail')) tourne.v = tournerA(tourne.n - (e.clientX - tourne.x) * tourne.k); });
+document.addEventListener('pointerup', () => { if (tourne?.v) void regler(tourne.v); tourne = null; });
+document.addEventListener('pointercancel', () => { if (tourne?.v) void regler(tourne.v); tourne = null; });
+
 /* ========== vues ========== */
 function rendre(q){
   const a = document.activeElement, surBouton = a?.id === 'rangFini', s = a?.id && $('main').contains(a) && a.matches('input:not([type=checkbox])') ? {id:a.id, v:a.value, d:a.selectionStart} : null;
   document.querySelectorAll('nav button').forEach(b => b.setAttribute('aria-pressed', b.dataset.vue === (etat.vue === 'fiche' ? 'modeles' : etat.vue)));
-  document.querySelector('nav').hidden = etat.vue === 'creer'; $('q').hidden = ['creer','accueil','instructions','calcul','mesure','magasin','magique','reglages','fiche','compteur'].includes(etat.vue);
-  $('main').innerHTML = ({creer:() => vueCreer(q), modeles:vueModeles, laines:vueLaines, materiel:vueMateriel, fiche:vueFiche, magique:vueMagique, dessins:vueDessins, reglages:vueReglages, magasin:vueMagasin, mesure:vueMesure, compteur:vueCompteur, glossaire:vueGlossaire, accueil:vueAccueil, projets:vueProjets, instructions:vueInstructions, mensurations:vueMensurations, calcul:() => vueDessins(true)})[etat.vue]() + '';
+  document.querySelector('nav').hidden = etat.vue === 'creer'; $('q').hidden = ['creer','accueil','instructions','calcul','mesure','magasin','magique','reglages','fiche','compteur'].includes(etat.vue) || etat.vue === 'convertir' && !['idees','ech',undefined].includes(etat.onglet);
+  $('main').innerHTML = ({creer:() => vueCreer(q), modeles:vueModeles, laines:vueLaines, materiel:vueMateriel, fiche:vueFiche, magique:vueMagique, dessins:vueDessins, reglages:vueReglages, magasin:vueMagasin, mesure:vueMesure, compteur:vueCompteur, glossaire:vueGlossaire, accueil:vueAccueil, projets:vueProjets, instructions:vueInstructions, mensurations:vueMensurations, convertir:vueConvertir, calcul:() => vueDessins(true)})[etat.vue]() + '';
   if (PAGE && etat.vue !== PAGE && etat.vue !== 'creer') $('main').insertAdjacentHTML('afterbegin', `<button class="btn retour" data-vue="${PAGE}">Revenir à la page</button>`);
   if (PAGE) document.querySelector('nav').hidden = true;
   if (surBouton && $('rangFini')) $('rangFini').focus({preventScroll:true});
@@ -2201,7 +2635,7 @@ function vueFiche(){
     <div class="actions"><button class="btn" data-act="modifier">Modifier</button><button class="lien" data-act="dupliquer">Dupliquer</button><button class="lien danger" data-act="supprimer">Supprimer</button></div>
     ${ts.length > 1 ? `<h3>Ma taille</h3><div class="tailles" role="group" aria-label="Taille">${ts.map(x => `<button data-taille="${esc(x)}" aria-pressed="${x===t}">${esc(x)}</button>`).join('')}</div>` : ''}
     ${vis.length ? `<h3>Photos et schémas</h3><div class="vignettes">${vis.map(i => zoom(i,'la photo')).join('')}</div>` : ''}${docs.length ? `<h3>Patron</h3><ul>${docs.map(lienFichier).join('')}</ul>` : ''}
-    <h3>Laine${ts.length>1?' en '+esc(t):''}</h3>${laineDuPatron(m)}<ul>${bes.map(b => ligneLaine(b, actif)).join('') || '<li>À compléter.</li>'}</ul><h3>Aiguilles et matériel</h3><ul>${out.map(ligneOutil).join('') || '<li>À compléter.</li>'}</ul><button class="lien" data-act="aiguille">${out.some(estAiguille) ? '+ Ajouter une aiguille ou du matériel' : '+ Ajouter les aiguilles'}</button>
+    <h3>Laine${ts.length>1?' en '+esc(t):''}</h3>${laineDuPatron(m)}<ul>${bes.map(b => ligneLaine(b, actif)).join('') || '<li>À compléter.</li>'}</ul>${m.Idee_etat === 'Autre laine possible' ? `<div class="resultat"><strong>Dans ton stock, à la place</strong><div>${esc(m.Idee_laine)}</div></div>` : ''}<button class="lien" data-convertir="${m.id}">Tricoter avec une autre laine</button><h3>Aiguilles et matériel</h3><ul>${out.map(ligneOutil).join('') || '<li>À compléter.</li>'}</ul><button class="lien" data-act="aiguille">${out.some(estAiguille) ? '+ Ajouter une aiguille ou du matériel' : '+ Ajouter les aiguilles'}</button>
     <h3>Prix</h3><ul><li class="ligne"><span>Patron</span><span>${m.Prix_patron ? euros(m.Prix_patron) : 'à renseigner'}</span></li><li class="ligne"><span>Laine de mon stock</span><span>${m.Cout_laine ? euros(m.Cout_laine) : 'pas encore estimé'}</span></li></ul>
     ${projets.length ? `<h3>Projets</h3><ul>${projets.map(p => `<li class="ligne"><span>${esc(p.Nom)} <span class="sous">${esc(p.Statut)}</span></span><button class="lien" data-projet="${p.id}">Modifier</button></li>`).join('')}</ul>` : ''}
     ${sm.length ? `<h3>Sur mesure</h3><ul>${sm.map(x => `<li><div class="ligne"><span>${esc(par('Mensurations',x.Personne)?.Nom || '')}${x.Taille ? ', partir de ' + esc(x.Taille) : ''}</span><button class="lien danger" data-ote="Sur_mesure" data-id="${x.id}">Retirer</button></div><div class="sous">${x.Mailles_a_monter ? `${nb(x.Mailles_a_monter)} mailles, ${nb(x.Rangs_a_tricoter)} rangs` : `Corps ${signe(x.Rangs_corps)}, manches ${signe(x.Rangs_manche)}`}</div></li>`).join('')}</ul>` : ''}
@@ -2451,7 +2885,7 @@ function ouvrirLancer(m){
 }
 function retirerExemples(){
   const ids = t => D[t].filter(r => r.Exemple).map(r => r.id), mo = ids('Modeles'), la = ids('Laines'), ma = ids('Materiel'), pr = ids('Projets'), lies = (t,f) => D[t].filter(f).map(r => r.id);
-  const a = [['Morceaux', lies('Morceaux', r => pr.includes(r.Projet))], ['Laine_des_projets', lies('Laine_des_projets', r => pr.includes(r.Projet) || la.includes(r.Laine))], ...['Besoins_laine','Besoins_materiel','Instructions','Placements','Sur_mesure','Calculs_prix'].map(t => [t, lies(t, r => mo.includes(r.Modele))]), ['Projets',pr], ['Modeles',mo], ['Laines',la], ['Materiel',ma]].filter(x => x[1].length).map(([t,i]) => ['BulkRemoveRecord',t,i]);
+  const a = [['Morceaux', lies('Morceaux', r => pr.includes(r.Projet))], ['Laine_des_projets', lies('Laine_des_projets', r => pr.includes(r.Projet) || la.includes(r.Laine))], ...['Besoins_laine','Besoins_materiel','Instructions','Placements','Sur_mesure','Calculs_prix','Conversions'].map(t => [t, lies(t, r => mo.includes(r.Modele))]), ['Projets',pr], ['Modeles',mo], ['Laines',la], ['Materiel',ma]].filter(x => x[1].length).map(([t,i]) => ['BulkRemoveRecord',t,i]);
   confirmer('Retirer les exemples ?', `Seules les lignes cochées « Ligne d'exemple » partent : ${pluriel(mo.length,'modèle')}, ${pluriel(la.length,'laine')}, ${pluriel(ma.length,'outil')}, ${pluriel(pr.length,'projet')}.`, a);
 }
 
@@ -2460,6 +2894,7 @@ function signaler(e){ console.log('CéZiTricot', e); const d = document.createEl
 async function faire(b, f){ b?.classList.add('occupe'); try { await f(); } catch (e) { signaler(e); } finally { b?.classList.remove('occupe'); } }
 const ACTES = {
   installer: async () => { try { await installer(); } catch (e) { $('errCreer').textContent = 'La création a échoué : ' + (e.message || e); throw e; } await charger(); },
+  echPatrons: async () => { const l = deMesPatrons(), k = Object.keys(l[0] || {}); if (l.length) await agir([['BulkAddRecord','Echantillons',l.map(() => null),Object.fromEntries(k.map(x => [x, l.map(y => y[x])]))]]); await charger(); },
   exemples: retirerExemples, modifier:() => ouvrirModele(par('Modeles',etat.fiche)), aiguille:() => ajouterAiguille(par('Modeles',etat.fiche)), dupliquer:() => dupliquer(par('Modeles',etat.fiche)), supprimer:() => { nouveauF(); supprimerModele(par('Modeles',etat.fiche)); },
   lancer:() => ouvrirLancer(par('Modeles',etat.fiche)), etape:() => ouvrirEtape(null, par('Modeles',etat.fiche)), modeleRepere:() => ouvrirModele({}, essai('Calculs_prix') || {}),
   garderDessin: async () => { const c = essai('Placements'), m = c.Modele; await agir([['UpdateRecord','Placements',c.id,{Brouillon:false}], copie('Placements', c, {Brouillon:true})]); etat.fiche = m; etat.vue = 'fiche'; await charger(); },
@@ -2475,6 +2910,7 @@ document.addEventListener('click', e => {
   }
   if (s.plus) return void b.closest('nav').classList.toggle('plus'); document.querySelector('nav').classList.remove('plus');
   if (s.act) return void faire(b, async () => ACTES[s.act]());
+  if (clicConvertir(s)) return;
   if (s.vue) return aller(s.vue);
   if (s.ajout) return void {modele:() => ouvrirModele(), laine:() => ouvrirLaine(), dessin:() => ouvrirDessin(), outil:() => ouvrirOutil(), personne:() => ouvrirPersonne(), terme:() => ouvrirTerme()}[s.ajout]();
   if (s.fiche) { etat.fiche = id('fiche'); return aller('fiche'); }
@@ -2517,6 +2953,8 @@ document.addEventListener('change', e => {
   if (s.ajoutfichier) { const k = s.ajoutfichier, n = [...t.files]; F.fichiers[k].neufs.push(...n); t.value = ''; dessinerFichiers(k); const c = $('dlgForm').elements.Teinte; if (c && n[0]) teinteDe(n[0]).then(v => { if (v) c.value = v; }); return; }
   if (s.dim) return changerDim(t); if (t.id === 'miroir') { G.miroir = t.checked; return; }
   if (s.longueur) { const id = Number(s.longueur); if (t.value === '+') { t.value = ''; return ouvrirOutil(par('Materiel',id)); } if (t.value) void faire(t, async () => { await agir([['UpdateRecord','Materiel',id,{Longueur_cm:Number(t.value)}]]); await charger(); }); return; }
+  if (changeConvertir(t)) return;
+  if (s.remise) return void essayer('Conversions', {Modele:Number(t.value), Echantillon:0, Nombre:null, Multiple:null});
   if (s.essaicase) return void essayer(s.essaicase, {[s.k]:t.checked});
   if (s.essaisel) { const v = {[s.k]: s.bool ? !!t.value : s.k === 'Taille' ? t.value : Number(t.value)}; if (s.k === 'Modele') { if (s.essaisel !== 'Sur_mesure') v.Taille = ''; if (s.essaisel === 'Placements') Object.assign(v, {Mailles_piece:null, Mon_echantillon_mailles:null, Mon_echantillon_rangs:null}); } return void essayer(s.essaisel, v); }
   if (s.modiflettre !== undefined) { if (t.value) ouvrirDessin(par('Dessins',Number(t.value))); return; }
