@@ -124,6 +124,8 @@ nav button,.btn{border-radius:18px;padding:7px 16px}
 .magasin .champ{display:block;font-size:12px;font-weight:600;color:var(--ink2);margin-top:10px}.magasin input,.magasin .champ select{display:block;width:100%;font-size:16px;padding:10px 12px;border:1px solid var(--s3);border-radius:12px;background:var(--bg);color:var(--ink);margin-top:3px}
 .resultat{background:var(--accent-l);border-radius:14px;padding:12px 14px;margin-top:12px}
 .editeur{display:grid;gap:1px;background:var(--s3);border:1px solid var(--s3);touch-action:none;max-width:340px;user-select:none}.editeur button{border:0;padding:0;aspect-ratio:1/1;background:#F7F1E6;min-width:0}.editeur button.p{background:var(--accent)}
+.palette{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.palette button{display:flex;align-items:center;gap:7px;min-height:40px;padding:4px 12px 4px 6px;border:2px solid var(--s3);border-radius:14px;background:var(--s);font-size:13px;font-weight:600}.palette button[aria-pressed=true]{border-color:var(--accent);background:var(--accent-l)}.palette i{width:26px;height:26px;border-radius:8px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.22)}.palette .hors,.editeur .hors{background:repeating-linear-gradient(45deg,var(--s3) 0 2px,var(--s) 2px 6px)!important}
+.reglageCouleur{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;align-items:end;max-width:340px}.reglageCouleur input[type=color]{height:42px;padding:3px}.cadreEditeur{overflow:auto;max-width:340px;max-height:60vh}.cadreEditeur.grand{max-width:none;grid-column:1/-1}.editeur.deplacer{touch-action:auto;cursor:grab}
 .edit2{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:16px;margin-top:10px}.edit2 .apercu{min-height:0;padding:10px;border-radius:12px}
 .case{display:flex!important;gap:8px;align-items:center}.case input{width:auto;margin:0}
 .origine{border:1px solid var(--s3);border-radius:16px;margin:16px 0 0;padding:6px 14px 14px}.origine legend{font-weight:600;padding:0 6px}
@@ -1210,6 +1212,12 @@ const SCHEMA = [
     "mono": 1
    },
    {
+    "id": "Couleurs",
+    "type": "Text",
+    "label": "Couleurs de la grille",
+    "d": "Une ligne par signe : le signe, le code couleur, le nom. Exemple : r = #DB9EA4 rose. Le point est le fond, le tiret est hors du tricot."
+   },
+   {
     "id": "Image",
     "type": "Attachments",
     "label": "Photo ou PDF de la grille"
@@ -1235,7 +1243,7 @@ const SCHEMA = [
     "id": "Apercu",
     "type": "Text",
     "label": "Aperçu",
-    "f": "return '\\n'.join(''.join('🟦' if c == '#' else '⬜' for c in l) for l in ($Grille or '').split('\\n')) if $Grille else ''"
+    "f": "l = ($Grille or '').split('\\n')\nif not $Grille:\n  return ''\nc = {'.': '⬜', '#': '🟦', '-': '▫️'}\nfor x in sorted(set(''.join(l)) - set(c)):\n  c[x] = '🟥🟨🟩🟧🟪🟫⬛'[(len(c) - 3) % 7]\nreturn '\\n'.join(''.join(c[x] for x in y) for y in l)"
    }
   ]
  },
@@ -1410,7 +1418,7 @@ const SCHEMA = [
     "id": "Flotte",
     "type": "Int",
     "label": "Plus long fil au dos (mailles)",
-    "f": "m = 0\nfor l in ($Grille or '').split('\\n'):\n  if '#' not in l:\n    continue\n  if $Repete:\n    l = (l + '.' * ($Ecart or 0)) * 2\n  l = l.strip('.')\n  n, p = 0, ''\n  for c in l:\n    n = n + 1 if c == p else 1\n    p = c\n    m = max(m, n)\nreturn m"
+    "f": "m = 0\nfor l in ($Grille or '').split('\\n'):\n  if not l.strip('.-'):\n    continue\n  if $Repete:\n    l = (l + '.' * ($Ecart or 0)) * 2\n  l = l.strip('.-')\n  n, p = 0, ''\n  for c in l:\n    n = n + 1 if c == p else 1\n    p = c\n    m = max(m, n)\nreturn m"
    },
    {
     "id": "Largeur_max",
@@ -1434,7 +1442,7 @@ const SCHEMA = [
     "id": "Apercu",
     "type": "Text",
     "label": "Aperçu",
-    "f": "return '\\n'.join(''.join('🟦' if c == '#' else '⬜' for c in l) for l in ($Grille or '').split('\\n')) if $Grille else ''"
+    "f": "l = ($Grille or '').split('\\n')\nif not $Grille:\n  return ''\nc = {'.': '⬜', '#': '🟦', '-': '▫️'}\nfor x in sorted(set(''.join(l)) - set(c)):\n  c[x] = '🟥🟨🟩🟧🟪🟫⬛'[(len(c) - 3) % 7]\nreturn '\\n'.join(''.join(c[x] for x in y) for y in l)"
    }
   ]
  },
@@ -2033,21 +2041,36 @@ async function dupliquer(m){
 let G = null, trait = null;
 function ouvrirDessin(r = {}){
   nouveauF(); const l = r.Grille ? r.Grille.split('\n') : null, w = l ? Math.max(...l.map(x => x.length)) : 11, h = l ? l.length : 11;
-  G = {w, h, miroir:!l, p:new Set()}; l?.forEach((t,y) => [...t].forEach((c,x) => { if (c === '#') G.p.add(y*w+x); }));
-  ouvrir(r.id ? 'Modifier ' + r.Nom : 'Ajouter un dessin', `<div class="deux">${champ({k:'Nom',l:'Nom',auto:1}, r.Nom)}${champ({k:'Categorie',l:'Catégorie',t:'choix',ch:'categorie'}, r.Categorie)}<label>Mailles<input data-dim="w" type="number" min="1" max="80" value="${w}"></label><label>Rangs<input data-dim="h" type="number" min="1" max="80" value="${h}"></label></div>
-    <label class="case"><input type="checkbox" id="miroir" ${G.miroir?'checked':''}> Dessiner en miroir</label><div class="edit2"><div class="editeur" id="editeur"></div><div><div class="sous">Aperçu répété</div><div class="apercu" id="apercuD" style="background:#F7F1E6"></div>${champ({k:'Image',l:'Photo ou PDF de la grille',t:'fichiers',accept:'image/*,.pdf'}, r.Image)}</div></div>${pied('Enregistrer', !!r.id)}`,
+  G = {w, h, miroir:!l, p:new Map(), pal:lireCouleurs(r), signe:'#', noms:r.Couleurs || ''}; l?.forEach((t,y) => [...t].forEach((c,x) => { if (c !== '.') G.p.set(y*w+x, c); }));
+  { const p = palette(r); for (const c of new Set(['.','#',...signes(r.Grille)])) if (c !== '-' && !G.pal.has(c)) G.pal.set(c, {c:p[c], nom:c === '.' ? 'fond' : c === '#' ? 'motif' : ''}); }
+  if (w > 34 || h > 60) G.signe = 'main'; // grande grille : on la parcourt d'abord, sans rien peindre
+  ouvrir(r.id ? 'Modifier ' + r.Nom : 'Ajouter un dessin', `<div class="deux">${champ({k:'Nom',l:'Nom',auto:1}, r.Nom)}${champ({k:'Categorie',l:'Catégorie',t:'choix',ch:'categorie'}, r.Categorie)}<label>Mailles<input data-dim="w" type="number" min="1" max="150" value="${w}"></label><label>Rangs<input data-dim="h" type="number" min="1" max="150" value="${h}"></label></div>
+    <label class="case"><input type="checkbox" id="miroir" ${G.miroir?'checked':''}> Dessiner en miroir</label><div class="palette" id="palette" role="group" aria-label="Couleur à poser"></div><div class="reglageCouleur" id="reglageCouleur"></div><div class="edit2"><div class="cadreEditeur ${w > 34 ? 'grand' : ''}"><div class="editeur" id="editeur"></div></div><div><div class="sous">Aperçu répété</div><div class="apercu" id="apercuD"></div>${champ({k:'Image',l:'Photo ou PDF de la grille',t:'fichiers',accept:'image/*,.pdf'}, r.Image)}</div></div>${pied('Enregistrer', !!r.id)}`,
     {pret:dessinerEditeur, suppr:() => { const n = D.Placements.filter(x => x.Dessin === r.id && !x.Brouillon).length; confirmer(`Supprimer ${r.Nom} ?`, n ? `Ce dessin est utilisé sur ${pluriel(n,'modèle')}.` : 'La grille sera supprimée.', [['RemoveRecord','Dessins',r.id]]); },
-     ok: async form => { const v = lireChamps([{k:'Nom'},{k:'Categorie',t:'choix'}], form); if (!v.Nom) throw new Error('Donne un nom au dessin.'); await poserListes(); Object.assign(v, await envoyerFichiers(), {Grille:G.p.size ? texteGrille() : ''}); if (!v.Grille && v.Image.length < 2) throw new Error('Dessine au moins une maille ou ajoute une photo.');
+     ok: async form => { const v = lireChamps([{k:'Nom'},{k:'Categorie',t:'choix'}], form); if (!v.Nom) throw new Error('Donne un nom au dessin.'); await poserListes(); Object.assign(v, await envoyerFichiers(), {Grille:G.p.size ? texteGrille() : '', Couleurs:texteCouleurs()}); if (!v.Grille && v.Image.length < 2) throw new Error('Dessine au moins une maille ou ajoute une photo.');
        const x = await agir([r.id ? ['UpdateRecord','Dessins',r.id,v] : ['AddRecord','Dessins',null,v]]); if (!r.id) { etat.cat = v.Categorie || ''; if (v.Grille) await essayer('Placements', {Dessin:x.retValues[0], Texte:''}); } }});
 }
-const texteGrille = () => Array.from({length:G.h},(_,y) => Array.from({length:G.w},(_,x) => G.p.has(y*G.w+x)?'#':'.').join('')).join('\n');
-function dessinerEditeur(){
-  $('editeur').style.gridTemplateColumns = `repeat(${G.w},1fr)`;
-  $('editeur').innerHTML = Array.from({length:G.w*G.h},(_,i) => `<button type="button" data-c="${i}" class="${G.p.has(i)?'p':''}" aria-pressed="${G.p.has(i)}" aria-label="Rang ${G.h-Math.floor(i/G.w)}, maille ${i%G.w+1}"></button>`).join(''); apercuEditeur();
+const texteGrille = () => Array.from({length:G.h},(_,y) => Array.from({length:G.w},(_,x) => G.p.get(y*G.w+x) || '.').join('')).join('\n');
+// les couleurs ne sont notées que si le dessin en a plusieurs, ou si elles ont été choisies
+const texteCouleurs = () => { const t = texteGrille(); return G.touche || G.noms || plusieursCouleurs(t) ? [...new Set(['.',...signes(t)])].filter(c => c !== '-').map(c => `${c} = ${G.pal.get(c)?.c || '#A83E30'} ${G.pal.get(c)?.nom || ''}`.trim()).join('\n') : ''; };
+const paletteG = () => Object.fromEntries([...G.pal].map(([c,x]) => [c, x.c]));
+function dessinerPalette(){
+  const hors = [...G.p.values()].includes('-') || G.signe === '-', b = (c, nom, i) => `<button type="button" data-signe="${c}" aria-pressed="${G.signe === c}">${i}${esc(nom)}</button>`;
+  $('palette').innerHTML = [...G.pal].map(([c,x]) => b(c, x.nom || 'couleur ' + c, `<i style="background:${x.c}"></i>`)).join('') + (hors ? b('-', 'hors du tricot', '<i class="hors"></i>') : '') + '<button type="button" data-signe="+">+ Couleur</button>' + (G.w > 34 || G.h > 60 ? b('main', 'Déplacer', '<span aria-hidden="true">✋</span>') : '');
+  const x = G.pal.get(G.signe); $('reglageCouleur').innerHTML = x ? `<label>Teinte<input type="color" data-teinte value="${x.c}"></label><label>Nom de cette couleur<input data-nomcouleur autocomplete="off" value="${esc(x.nom)}"></label>` : ''; $('editeur').classList.toggle('deplacer', G.signe === 'main');
 }
-const apercuEditeur = () => { $('apercuD').innerHTML = grille(texteGrille(),'#F7F1E6','#2F5D75','aperçu').repeat(3); };
-function peindre(i, on){ const x = i%G.w, l = [i]; if (G.miroir) l.push(i-x+G.w-1-x); for (const k of l) { on ? G.p.add(k) : G.p.delete(k); const b = $('editeur').children[k]; b.classList.toggle('p',on); b.setAttribute('aria-pressed',on); } apercuEditeur(); }
-function changerDim(e){ const v = Math.max(1, Math.min(80, Number(e.value) || 11)), o = G.w, q = new Set(); if (e.dataset.dim === 'w') { for (const i of G.p) { const x = i%o; if (x < v) q.add(Math.floor(i/o)*v+x); } G.p = q; G.w = v; } else { G.h = v; G.p = new Set([...G.p].filter(i => i < v*G.w)); } dessinerEditeur(); }
+function choisirSigne(c){ if (c === '+') { c = [...'abcdefghijklmnopqrstuvwxyz'].find(x => !G.pal.has(x)); if (!c) return; G.pal.set(c, {c:SECOURS[(G.pal.size-2) % SECOURS.length], nom:''}); } G.signe = c; dessinerPalette(); }
+const fondCase = c => c === '-' ? '' : G.pal.get(c || '.')?.c || '#A83E30';
+function dessinerEditeur(){
+  const pas = G.w > 34 ? 14 : 0; $('editeur').style.gridTemplateColumns = pas ? `repeat(${G.w},${pas}px)` : `repeat(${G.w},1fr)`; $('editeur').style.width = pas ? 'max-content' : ''; $('editeur').style.maxWidth = pas ? 'none' : '';
+  $('editeur').innerHTML = Array.from({length:G.w*G.h},(_,i) => { const c = G.p.get(i); return `<button type="button" data-c="${i}" ${G.w*G.h > 2500 ? 'tabindex="-1"' : ''} class="${c === '-' ? 'hors' : ''}" style="background:${fondCase(c)}" aria-pressed="${!!c}" aria-label="Rang ${G.h-Math.floor(i/G.w)}, maille ${i%G.w+1}"></button>`; }).join(''); dessinerPalette(); apercuEditeur();
+}
+let apercuPrevu = 0;
+const apercuEditeur = () => { cancelAnimationFrame(apercuPrevu); apercuPrevu = requestAnimationFrame(() => { if (!$('apercuD')) return; $('apercuD').style.background = fondCase('.'); $('apercuD').innerHTML = grille(texteGrille(),paletteG(),'aperçu').repeat(G.w > 34 ? 1 : 3); }); };
+// poser la couleur choisie ; reposer la même l'enlève
+const aPoser = i => { const s = G.signe === '.' ? undefined : G.signe; return G.p.get(i) === s ? undefined : s; };
+function peindre(i, c){ const x = i%G.w, l = [i]; if (G.miroir) l.push(i-x+G.w-1-x); for (const k of l) { c ? G.p.set(k,c) : G.p.delete(k); const b = $('editeur').children[k]; b.style.background = fondCase(c); b.classList.toggle('hors', c === '-'); b.setAttribute('aria-pressed',!!c); } apercuEditeur(); }
+function changerDim(e){ const v = Math.max(1, Math.min(150, Number(e.value) || 11)), o = G.w, q = new Map(); if (e.dataset.dim === 'w') { for (const [i,c] of G.p) { const x = i%o; if (x < v) q.set(Math.floor(i/o)*v+x, c); } G.p = q; G.w = v; } else { G.h = v; G.p = new Map([...G.p].filter(([i]) => i < v*G.w)); } dessinerEditeur(); }
 
 /* ========== essais : la saisie part dans Grist, les résultats reviennent des formules ========== */
 const essai = t => D[t].find(r => r.Brouillon);
@@ -2182,7 +2205,7 @@ function vueFiche(){
     <h3>Prix</h3><ul><li class="ligne"><span>Patron</span><span>${m.Prix_patron ? euros(m.Prix_patron) : 'à renseigner'}</span></li><li class="ligne"><span>Laine de mon stock</span><span>${m.Cout_laine ? euros(m.Cout_laine) : 'pas encore estimé'}</span></li></ul>
     ${projets.length ? `<h3>Projets</h3><ul>${projets.map(p => `<li class="ligne"><span>${esc(p.Nom)} <span class="sous">${esc(p.Statut)}</span></span><button class="lien" data-projet="${p.id}">Modifier</button></li>`).join('')}</ul>` : ''}
     ${sm.length ? `<h3>Sur mesure</h3><ul>${sm.map(x => `<li><div class="ligne"><span>${esc(par('Mensurations',x.Personne)?.Nom || '')}${x.Taille ? ', partir de ' + esc(x.Taille) : ''}</span><button class="lien danger" data-ote="Sur_mesure" data-id="${x.id}">Retirer</button></div><div class="sous">${x.Mailles_a_monter ? `${nb(x.Mailles_a_monter)} mailles, ${nb(x.Rangs_a_tricoter)} rangs` : `Corps ${signe(x.Rangs_corps)}, manches ${signe(x.Rangs_manche)}`}</div></li>`).join('')}</ul>` : ''}
-    <h3>Dessins</h3>${pose.length ? `<ul>${pose.map(p => `<li><div class="ligne"><span>${esc(p.Texte || par('Dessins',p.Dessin)?.Nom || 'Dessin')}, ${p.Mailles} × ${p.Rangs}</span><button class="lien danger" data-ote="Placements" data-id="${p.id}">Retirer</button></div><div class="sous">${esc(p.Conseil)}</div>${p.Grille ? grille(p.Grille, couleur(par('Laines',p.Fond)), couleurMotif(p), p.Texte || 'dessin', p.M10 && p.R10 ? p.M10/p.R10 : 1) : ''}</li>`).join('')}</ul>` : '<div class="sous">Aucun dessin associé.</div>'}
+    <h3>Dessins</h3>${pose.length ? `<ul>${pose.map(p => `<li><div class="ligne"><span>${esc(p.Texte || par('Dessins',p.Dessin)?.Nom || 'Dessin')}, ${p.Mailles} × ${p.Rangs}</span><button class="lien danger" data-ote="Placements" data-id="${p.id}">Retirer</button></div><div class="sous">${esc(p.Conseil)}</div>${p.Grille ? grille(p.Grille, palettePose(p), p.Texte || 'dessin', p.M10 && p.R10 ? p.M10/p.R10 : 1) : ''}</li>`).join('')}</ul>` : '<div class="sous">Aucun dessin associé.</div>'}
     ${m.Notes ? `<h3>Notes</h3><p style="white-space:pre-line;margin:0">${esc(m.Notes)}</p>` : ''}${m.Lien ? `<h3>Lien</h3><p style="margin:0;overflow-wrap:anywhere">${esc(m.Lien)}</p>` : ''}
     <div class="actions"><button class="btn" data-dessiner="${m.id}">Ajouter un dessin</button>${actif ? `<button class="btn plein" data-compter="${actif.id}">Compter mes rangs</button>` : `<button class="btn" data-tricoter="${m.id}">Tricoter et compter</button>`}${!actif && m.Etat_laine === 'En stock' ? '<button class="btn plein" data-act="lancer">Réserver et lancer</button>' : ''}</div></div></aside>
     ${sectionInstructions(m)}</div>`;
@@ -2303,25 +2326,39 @@ function vueMesure(){
 }
 
 /* ----- dessins : tables Dessins et Placements ----- */
-function grille(t, fond, motif, nom = '', ratio = 1){
-  const l = String(t||'').split('\n'), w = Math.max(1,...l.map(x => x.length)), h = 10*ratio, H = l.length*h; let p = '';
-  l.forEach((r,y) => { for (const m of r.matchAll(/#+/g)) p += `M${m.index*10} ${y*h}h${m[0].length*10}v${h}h-${m[0].length*10}z`; });
-  return `<svg class="motif" viewBox="0 0 ${w*10} ${H}" role="img" aria-label="Grille ${esc(nom)}"><rect width="100%" height="100%" fill="${fond}"/><path d="${p}" fill="${motif}"/><path d="${Array.from({length:w+1},(_,x)=>`M${x*10} 0V${H}`).join('')}${Array.from({length:l.length+1},(_,y)=>`M0 ${y*h}H${w*10}`).join('')}" stroke="#000" stroke-opacity=".18" stroke-width=".6" fill="none"/></svg>`;
+// Une grille : « . » le fond, « # » le motif, une lettre par autre couleur, « - » hors du tricot.
+const SECOURS = ['#C4704F','#D2A24C','#5E7F6B','#B5677A','#7B8FA8','#8A7A9B','#A9B08C','#4F6D8C'];
+const signes = t => [...new Set(String(t || '').replace(/\n/g,''))].sort();
+function lireCouleurs(d){ // « r = #DB9EA4 rose », une ligne par signe
+  const m = new Map(); for (const l of String(d?.Couleurs || '').split('\n')) { const x = l.match(/^(\S)\s*=\s*(#[0-9a-f]{6})\s*(.*)$/i); if (x) m.set(x[1], {c:x[2], nom:x[3].trim()}); } return m;
+}
+const plusieursCouleurs = t => signes(t).some(c => !'.#'.includes(c));
+function palette(d, t = d?.Grille, fond = '#F7F1E6', motif = '#A83E30'){ // couleur de chaque signe, une teinte de secours si elle n'est pas notée
+  const m = lireCouleurs(d), p = {'.':m.get('.')?.c || fond, '#':m.get('#')?.c || motif}; let n = 0; for (const c of signes(t)) if (!'.#-'.includes(c)) p[c] = m.get(c)?.c || SECOURS[n++ % SECOURS.length]; return p;
+}
+// sur un essai, les laines choisies remplacent le fond et le motif du dessin
+function palettePose(p){ const d = p.Texte ? null : par('Dessins',p.Dessin), f = par('Laines',p.Fond), m = par('Laines',p.Motif); if (!lireCouleurs(d).size) return palette(null, p.Grille, couleur(f), couleurMotif(p)); const x = palette(d, p.Grille); if (f) x['.'] = couleur(f); if (m) x['#'] = couleurMotif(p); return x; }
+function traces(l, h, dx = 0, dy = 0){ const p = {}; l.forEach((r,y) => { for (const m of r.matchAll(/([^.])\1*/g)) p[m[1]] = (p[m[1]] || '') + `M${(dx+m.index)*10} ${(y+dy)*h}h${m[0].length*10}v${h}h-${m[0].length*10}z`; }); return p; }
+const peints = (p, pal) => Object.entries(p).map(([c,d]) => `<path d="${d}" fill="${c === '-' ? 'var(--s2)' : pal[c] || '#A83E30'}"/>`).join('');
+const legende = (d, t) => { const m = lireCouleurs(d), pal = palette(d, t); return plusieursCouleurs(t) ? `<div class="nuancier">${signes(t).filter(c => c !== '-').map(c => `<span><i style="background:${pal[c]}"></i>${esc(m.get(c)?.nom || (c === '.' ? 'fond' : 'couleur ' + c))}</span>`).join('')}</div>` : ''; };
+function grille(t, pal, nom = '', ratio = 1){
+  const l = String(t||'').split('\n'), w = Math.max(1,...l.map(x => x.length)), h = 10*ratio, H = l.length*h;
+  return `<svg class="motif" viewBox="0 0 ${w*10} ${H}" role="img" aria-label="Grille ${esc(nom)}"><rect width="100%" height="100%" fill="${pal['.']}"/>${peints(traces(l, h), pal)}${w > 40 ? '' : `<path d="${Array.from({length:w+1},(_,x)=>`M${x*10} 0V${H}`).join('')}${Array.from({length:l.length+1},(_,y)=>`M0 ${y*h}H${w*10}`).join('')}" stroke="#000" stroke-opacity=".18" stroke-width=".6" fill="none"/>`}</svg>`;
 }
 const rogner = t => { const l = String(t).split('\n'); while (l.length > 1 && !l[0].includes('#')) l.shift(); while (l.length > 1 && !l.at(-1).includes('#')) l.pop(); return l.join('\n'); };
 const couleurMotif = p => { const l = par('Laines',p.Motif); return l && couleur(l) !== couleur(par('Laines',p.Fond)) ? couleur(l) : '#A83E30'; };
-function surPiece(c, fond, motif){
+function surPiece(c, pal){
   const h = 10 * (c.M10 && c.R10 ? c.M10/c.R10 : 1), l = c.Grille.split('\n'), H = (l.length+8)*h, g = c.Ecart || 0; let p = '';
-  for (let i = 0; i < c.Fois; i++) { const d = (c.Avant || 0) + i*(c.Mailles+g); l.forEach((r,y) => { for (const m of r.matchAll(/#+/g)) p += `M${(d+m.index)*10} ${(y+4)*h}h${m[0].length*10}v${h}h-${m[0].length*10}z`; }); }
-  return `<svg class="piece" viewBox="0 0 ${c.Piece*10} ${H}" role="img" aria-label="Le dessin placé sur la largeur de la pièce"><rect width="100%" height="100%" fill="${fond}"/><path d="${p}" fill="${motif}"/><path d="M${c.Piece*5} 0V${H}" stroke="#fff" stroke-opacity=".7" stroke-width="3" stroke-dasharray="14 10"/></svg>`;
+  for (let i = 0; i < c.Fois; i++) p += peints(traces(l.map(r => r.replace(/-/g,'.')), h, (c.Avant || 0) + i*(c.Mailles+g), 4), pal);
+  return `<svg class="piece" viewBox="0 0 ${c.Piece*10} ${H}" role="img" aria-label="Le dessin placé sur la largeur de la pièce"><rect width="100%" height="100%" fill="${pal['.']}"/>${p}<path d="M${c.Piece*5} 0V${H}" stroke="#fff" stroke-opacity=".7" stroke-width="3" stroke-dasharray="14 10"/></svg>`;
 }
 function posesParModele(){
   const l = D.Placements.filter(p => !p.Brouillon && par('Modeles',p.Modele));
-  return `<section><div class="titre"><h2>Déjà posés sur mes modèles</h2></div>${l.length ? `<div class="grille cat">${l.map(p => `<article class="carte"><div class="cadre">${p.Grille ? grille(p.Grille, couleur(par('Laines',p.Fond)), couleurMotif(p), p.Texte || 'dessin') : ''}</div><div class="corps"><div class="type">${esc(par('Modeles',p.Modele).Nom)}</div><h2>${esc(p.Texte || par('Dessins',p.Dessin)?.Nom || 'Dessin')}</h2><div class="sous">${p.Mailles} mailles × ${p.Rangs} rangs</div><p style="margin:6px 0 0">${esc(p.Conseil)}</p><div class="actions"><button class="btn" data-fiche="${p.Modele}">Voir le modèle</button><button class="lien danger" data-ote="Placements" data-id="${p.id}">Retirer</button></div></div></article>`).join('')}</div>` : '<p class="vide">Aucun dessin posé pour le moment.</p>'}</section>`;
+  return `<section><div class="titre"><h2>Déjà posés sur mes modèles</h2></div>${l.length ? `<div class="grille cat">${l.map(p => `<article class="carte"><div class="cadre">${p.Grille ? grille(p.Grille, palettePose(p), p.Texte || 'dessin') : ''}</div><div class="corps"><div class="type">${esc(par('Modeles',p.Modele).Nom)}</div><h2>${esc(p.Texte || par('Dessins',p.Dessin)?.Nom || 'Dessin')}</h2><div class="sous">${p.Mailles} mailles × ${p.Rangs} rangs</div><p style="margin:6px 0 0">${esc(p.Conseil)}</p><div class="actions"><button class="btn" data-fiche="${p.Modele}">Voir le modèle</button><button class="lien danger" data-ote="Placements" data-id="${p.id}">Retirer</button></div></div></article>`).join('')}</div>` : '<p class="vide">Aucun dessin posé pour le moment.</p>'}</section>`;
 }
 function vueDessins(seul){
   const T = 'Placements', alpha = etat.cat === 'Alphabet', c = essai(T) || {}, d = par('Dessins', c.Dessin), m = par('Modeles', c.Modele), vus = D.Dessins.filter(x => (etat.cat ? x.Categorie === etat.cat : x.Categorie !== 'Alphabet') && cherche(x.Nom, x.Categorie));
-  const fond = couleur(par('Laines',c.Fond)), motif = couleurMotif(c), cote = m ? D.Laines.filter(l => l.Epaisseur === m.Epaisseur) : [], laines = cote.length ? cote : D.Laines;
+  const pal = palettePose(c), fond = pal['.'], cote = m ? D.Laines.filter(l => l.Epaisseur === m.Epaisseur) : [], laines = cote.length ? cote : D.Laines;
   const lai = (k,l) => `<label class="sel">${l}<select data-essaisel="${T}" data-k="${k}"><option value="0"></option>${laines.concat(par('Laines',c[k]) && !laines.some(x => x.id === c[k]) ? [par('Laines',c[k])] : []).map(x => `<option value="${x.id}" ${x.id===c[k]?'selected':''}>${esc(x.Libelle)} (${nb(x.Metrage_dispo)} m)</option>`).join('')}</select></label>`;
   const oui = (k,l,a,b) => `<label class="sel">${l}<select data-essaisel="${T}" data-k="${k}" data-bool="1"><option value="">${a}</option><option value="1" ${c[k]?'selected':''}>${b}</option></select></label>`, res = [];
   if (c.Grille) {
@@ -2330,13 +2367,13 @@ function vueDessins(seul){
     if (c.Grille !== c.Grille_depart) res.push(['Grille adaptée', "Le nombre de mailles ou de rangs a changé. Vérifie les détails dans l'aperçu."]);
   }
   return `<div class="titre"><h2>${seul ? 'Calculer un dessin' : 'Mes dessins'}</h2>${seul ? '<button class="btn" data-vue="dessins">Voir tous mes dessins</button>' : '<button class="btn plein" data-ajout="dessin">+ Ajouter un dessin</button>'}</div><div class="essai carte"><div class="corps">${alpha || c.Texte ? `<h2>Écrire un prénom ou un mot</h2><div class="barre mot"><label class="sel">Ton texte<input id="mot" data-essai="${T}" data-k="Texte" data-txt="1" maxlength="24" autocomplete="off" value="${esc(c.Texte)}"></label>${oui('Grandes_lettres','Hauteur','Petites lettres','Grandes lettres')}</div>${c.Lettres_absentes ? `<p style="margin:8px 0">${puce('att','Pas de grille pour : '+c.Lettres_absentes)}</p>` : ''}` : `<h2>${d ? `Essayer « ${esc(d.Nom)} »` : 'Choisis un dessin à essayer'}</h2>`}
-      <div class="barre" style="margin:8px 0">${seul ? `<label class="sel">Dessin<select data-essaisel="${T}" data-k="Dessin"><option value="0"></option>${D.Dessins.filter(x => x.Grille && x.Categorie !== 'Alphabet').map(x => `<option value="${x.id}" ${x.id===c.Dessin?'selected':''}>${esc(x.Nom)}</option>`).join('')}</select></label>` : ''}<label class="sel">Modèle<select data-essaisel="${T}" data-k="Modele"><option value="0"></option>${optM(c.Modele)}</select></label>${lai('Fond','Laine du fond')}${lai('Motif','Laine du dessin')}</div>${c.Grille ? `<div class="gros" style="margin-top:12px">${c.Largeur_cm && c.Hauteur_cm ? `${cm(c.Largeur_cm)} × ${cm(c.Hauteur_cm)}` : 'Échantillon à renseigner'}</div><div>${c.Mailles} mailles sur ${c.Rangs} rangs ${c.Piece ? puce(c.Fois?'ok':'non', c.Fois?'il tient':'trop large') : ''}</div>` : ''}
-      ${m && c.Grille ? `<div class="actions"><button class="btn plein" data-act="garderDessin">Ajouter à ${esc(m.Nom)}</button></div>` : ''}</div><div class="apercu ${c.Texte ? 'texte' : ''}" style="background:${fond}">${c.Grille ? grille(c.Grille, fond, motif, c.Texte || d?.Nom, c.M10 && c.R10 ? c.M10/c.R10 : 1) : '<span class="attente">L\'aperçu du dessin s\'affichera ici.</span>'}</div>
+      <div class="barre" style="margin:8px 0">${seul ? `<label class="sel">Dessin<select data-essaisel="${T}" data-k="Dessin"><option value="0"></option>${D.Dessins.filter(x => x.Grille && x.Categorie !== 'Alphabet').map(x => `<option value="${x.id}" ${x.id===c.Dessin?'selected':''}>${esc(x.Nom)}</option>`).join('')}</select></label>` : ''}<label class="sel">Modèle<select data-essaisel="${T}" data-k="Modele"><option value="0"></option>${optM(c.Modele)}</select></label>${lai('Fond','Laine du fond')}${lai('Motif','Laine du dessin')}</div>${c.Grille ? `<div class="gros" style="margin-top:12px">${c.Largeur_cm && c.Hauteur_cm ? `${cm(c.Largeur_cm)} × ${cm(c.Hauteur_cm)}` : 'Échantillon à renseigner'}</div><div>${c.Mailles} mailles sur ${c.Rangs} rangs ${c.Piece ? puce(c.Fois?'ok':'non', c.Fois?'il tient':'trop large') : ''}</div>${c.Texte ? '' : legende(d, c.Grille)}` : ''}
+      ${m && c.Grille ? `<div class="actions"><button class="btn plein" data-act="garderDessin">Ajouter à ${esc(m.Nom)}</button></div>` : ''}</div><div class="apercu ${c.Texte ? 'texte' : ''}" style="background:${fond}">${c.Grille ? grille(c.Grille, pal, c.Texte || d?.Nom, c.M10 && c.R10 ? c.M10/c.R10 : 1) : '<span class="attente">L\'aperçu du dessin s\'affichera ici.</span>'}</div>
       <div class="super"><h2>Super calculateur</h2><div class="barre">${m && taillesDe(m).length>1 ? `<label class="sel">Taille<select data-essaisel="${T}" data-k="Taille">${taillesDe(m).map(x => `<option ${x===(c.Taille||m.Taille_choisie)?'selected':''}>${esc(x)}</option>`).join('')}</select></label>` : ''}${num(T,'Mailles_piece','Mailles de la pièce',c.Mailles_piece, c.Piece || '')}${num(T,'Mon_echantillon_mailles','Mailles pour 10 cm',c.Mon_echantillon_mailles, m?.Echantillon_mailles || '')}${num(T,'Mon_echantillon_rangs','Rangs pour 10 cm',c.Mon_echantillon_rangs, m?.Echantillon_rangs || '')}${num(T,'Largeur_voulue','Largeur voulue (cm)',c.Largeur_voulue,"taille d'origine")}${oui('Repete','Placement','Un seul, centré','Répété')}${oui('En_rond','Tricoté','À plat','En rond')}${c.Repete ? num(T,'Ecart','Mailles entre les motifs',c.Ecart || 0) : ''}</div>
-        <label class="case"><input type="checkbox" id="garder" data-essaicase="${T}" data-k="Garder_proportions" ${c.Garder_proportions?'checked':''}> Ajouter des rangs pour que le dessin ne soit pas écrasé</label>${c.Grille && c.Fois && c.Piece ? surPiece(c, fond, motif) : ''}<dl>${res.map(([t,v]) => `<div><dt>${t}</dt><dd>${v}</dd></div>`).join('')}</dl></div></div>
+        <label class="case"><input type="checkbox" id="garder" data-essaicase="${T}" data-k="Garder_proportions" ${c.Garder_proportions?'checked':''}> Ajouter des rangs pour que le dessin ne soit pas écrasé</label>${c.Grille && c.Fois && c.Piece ? surPiece(c, pal) : ''}<dl>${res.map(([t,v]) => `<div><dt>${t}</dt><dd>${v}</dd></div>`).join('')}</dl></div></div>
     ${seul ? posesParModele() : `<div class="filtres"><button class="filtre" data-cat="" aria-pressed="${!etat.cat}">Tous (${D.Dessins.filter(x => x.Categorie !== 'Alphabet').length})</button>${V.categorie.filter(k => D.Dessins.some(x => x.Categorie===k)).map(k => `<button class="filtre" data-cat="${esc(k)}" aria-pressed="${etat.cat===k}">${esc(k)} (${D.Dessins.filter(x => x.Categorie===k).length})</button>`).join('')}</div>
-    ${alpha ? `<div class="lettres">${vus.map(x => `<button class="carte" data-lettre="${esc(x.Nom)}" aria-label="Ajouter ${esc(x.Nom)} au texte">${grille(rogner(x.Grille),'#F7F1E6','#A83E30',x.Nom)}<span class="sous">${esc(x.Nom)} · ${x.Mailles} m.</span></button>`).join('')}</div><p class="sous">Clique une lettre pour l'ajouter à ton texte. Pour en changer la grille, choisis-la ici : <select data-modiflettre aria-label="Modifier une lettre"><option value=""></option>${vus.map(x => `<option value="${x.id}">${esc(x.Nom)}</option>`).join('')}</select></p>`
-      : `<div class="grille cat">${vus.map(x => { const i = liste(x.Image), im = i.find(estImage); return `<article class="carte ${x.id===c.Dessin && !c.Texte?'choisi':''}"><div class="cadre">${x.Grille ? grille(x.Grille,'#F7F1E6','#A83E30',x.Nom) : im ? zoom(im, x.Nom) : '📄'}</div><div class="corps"><h2>${esc(x.Nom)}</h2><div class="sous">${esc(x.Categorie)}${x.Grille ? ` · ${x.Mailles} × ${x.Rangs}` : ''}</div>${i.some(k => !estImage(k)) ? `<ul>${i.filter(k => !estImage(k)).map(lienFichier).join('')}</ul>` : ''}<div class="actions">${x.Grille ? `<button class="btn" data-dessin="${x.id}">Essayer</button>` : ''}<button class="lien" data-modifdessin="${x.id}">Modifier</button></div></div></article>`; }).join('')}</div>`}`}`;
+    ${alpha ? `<div class="lettres">${vus.map(x => `<button class="carte" data-lettre="${esc(x.Nom)}" aria-label="Ajouter ${esc(x.Nom)} au texte">${grille(rogner(x.Grille),palette(x),x.Nom)}<span class="sous">${esc(x.Nom)} · ${x.Mailles} m.</span></button>`).join('')}</div><p class="sous">Clique une lettre pour l'ajouter à ton texte. Pour en changer la grille, choisis-la ici : <select data-modiflettre aria-label="Modifier une lettre"><option value=""></option>${vus.map(x => `<option value="${x.id}">${esc(x.Nom)}</option>`).join('')}</select></p>`
+      : `<div class="grille cat">${vus.map(x => { const i = liste(x.Image), im = i.find(estImage); return `<article class="carte ${x.id===c.Dessin && !c.Texte?'choisi':''}"><div class="cadre">${x.Grille ? grille(x.Grille,palette(x),x.Nom) : im ? zoom(im, x.Nom) : '📄'}</div><div class="corps"><h2>${esc(x.Nom)}</h2><div class="sous">${esc(x.Categorie)}${x.Grille ? ` · ${x.Mailles} × ${x.Rangs}` : ''}</div>${i.some(k => !estImage(k)) ? `<ul>${i.filter(k => !estImage(k)).map(lienFichier).join('')}</ul>` : ''}<div class="actions">${x.Grille ? `<button class="btn" data-dessin="${x.id}">Essayer</button>` : ''}<button class="lien" data-modifdessin="${x.id}">Modifier</button></div></div></article>`; }).join('')}</div>`}`}`;
 }
 
 /* ----- laines, matériel, réglages ----- */
@@ -2431,6 +2468,7 @@ const ACTES = {
 document.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return; const s = b.dataset, id = k => Number(s[k]);
   if (b.closest('#dlgForm')) {
+    if (s.signe) return choisirSigne(s.signe);
     if (s.m) boutonModele(b);
     if (s.otef) { const x = F.fichiers[s.otef]; if (s.id) x.ids = x.ids.filter(i => i !== Number(s.id)); else x.neufs.splice(Number(s.i),1); dessinerFichiers(s.otef); }
     return;
@@ -2468,6 +2506,9 @@ document.addEventListener('input', e => {
   if (s.essai && !e.isComposing) essayer(s.essai, {[s.k]: s.txt ? t.value : nombre(t.value)}, false);
 });
 document.addEventListener('toggle', e => { const k = e.target.dataset?.partie; if (k) etat.ouvert[k] = e.target.open; }, {capture:true});
+document.addEventListener('input', e => { const s = e.target.dataset, x = G?.pal.get(G.signe); if (!x || !(s.teinte !== undefined || s.nomcouleur !== undefined)) return; G.touche = true; const b = document.querySelector(`#palette [data-signe="${G.signe}"]`);
+  if (s.teinte !== undefined) { x.c = e.target.value; b.querySelector('i').style.background = x.c; const v = G.signe === '.' ? undefined : G.signe; for (let i = 0; i < G.w*G.h; i++) if (G.p.get(i) === v) $('editeur').children[i].style.background = x.c; apercuEditeur(); }
+  else { x.nom = e.target.value.trim(); b.lastChild.textContent = x.nom || 'couleur ' + G.signe; } });
 document.addEventListener('compositionend', e => { const s = e.target.dataset; if (s.essai) essayer(s.essai, {[s.k]: s.txt ? e.target.value : nombre(e.target.value)}, false); });
 document.addEventListener('change', e => {
   const t = e.target, s = t.dataset;
@@ -2491,9 +2532,9 @@ document.addEventListener('submit', async e => {
   const moi = F; f.classList.add('occupe'); $('err').textContent = '';
   try { await moi.ok(f); if (F === moi) $('dlg').close(); await charger(); } catch (x) { console.log('CéZiTricot', x); if ($('err')) $('err').textContent = x.message || String(x); } finally { f.classList.remove('occupe'); }
 });
-document.addEventListener('keydown', e => { const c = e.target.closest?.('[data-c]'); if (c && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); peindre(+c.dataset.c, !G.p.has(+c.dataset.c)); } else if (e.key === 'Enter' && e.target.matches('#dlgForm input:not([type=file])')) { e.preventDefault(); $('dlgForm').querySelector('[value=ok]')?.click(); } });
-document.addEventListener('pointerdown', e => { const b = e.target.closest?.('[data-c]'); if (!b) return; trait = !G.p.has(+b.dataset.c); b.releasePointerCapture?.(e.pointerId); peindre(+b.dataset.c, trait); });
-document.addEventListener('pointermove', e => { if (trait === null) return; const b = document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-c]'); if (b && G.p.has(+b.dataset.c) !== trait) peindre(+b.dataset.c, trait); });
+document.addEventListener('keydown', e => { const c = e.target.closest?.('[data-c]'); if (c && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); if (G.signe !== 'main') peindre(+c.dataset.c, aPoser(+c.dataset.c)); } else if (e.key === 'Enter' && e.target.matches('#dlgForm input:not([type=file])')) { e.preventDefault(); $('dlgForm').querySelector('[value=ok]')?.click(); } });
+document.addEventListener('pointerdown', e => { const b = e.target.closest?.('[data-c]'); if (!b || G.signe === 'main') return; trait = {c:aPoser(+b.dataset.c)}; b.releasePointerCapture?.(e.pointerId); peindre(+b.dataset.c, trait.c); });
+document.addEventListener('pointermove', e => { if (trait === null) return; const b = document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-c]'); if (b && G.p.get(+b.dataset.c) !== trait.c) peindre(+b.dataset.c, trait.c); });
 for (const x of ['pointerup','pointercancel']) document.addEventListener(x, () => { trait = null; });
 
 grist.ready({requiredAccess:'full'});
