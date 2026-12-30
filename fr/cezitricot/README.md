@@ -3,10 +3,10 @@
 Carnet de tricot pour Grist, en français (madeXcé) : laines, modèles, matériel, dessins et calculs.
 
 - Accueil : le tricot en cours et son avancement, des idées à tricoter, le panier de laines et le geste du jour.
-- Modèles : catalogue avec filtres et tri, photos, patrons PDF, instructions par taille, laine d'origine et besoins par taille.
+- Modèles : catalogue avec filtres (taille, aiguilles, épaisseur, matière) et tri, photos, patrons PDF, instructions par taille, laine d'origine et besoins par taille.
 - Je tricote : un gros bouton compte les rangs, morceau par morceau (dos, manche 1, manche 2…), avec l'étape d'instructions en face.
 - Glossaire : 47 termes de départ, à compléter et corriger. Les mots connus des instructions ouvrent leur définition.
-- Laines : marque, composition, bain, métrage et prix par pelote, photo, mètres disponibles une fois les projets réservés. La laine prévue par un modèle a aussi sa fiche ici, même à 0 pelote : ses caractéristiques remplissent le modèle.
+- Laines : marque, composition, bain, métrage et prix par pelote, photo, mètres disponibles une fois les projets réservés. La laine prévue par un modèle a aussi sa fiche ici, même à 0 pelote : ses caractéristiques remplissent le modèle. Filtres cumulables par couleur, épaisseur, matière, marque et stock.
 - Magique : ce qu'une laine du stock permet de tricoter, en une ou plusieurs couleurs.
 - En magasin : « ai-je cette aiguille ? » et le coût d'un modèle avant de l'enregistrer.
 - Dessins : 27 grilles de base, un alphabet, un éditeur, et le calcul en centimètres sur un modèle.
