@@ -213,6 +213,10 @@ nav[hidden],#origine[hidden]{display:none!important}
 .bilanFiltre{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:12px;min-height:36px;font-size:13px;font-weight:600;color:var(--ink2)}.bilanFiltre .sel{margin-left:auto;display:flex;align-items:center;gap:8px}.bilanFiltre .jeton{border:1px solid var(--accent);background:var(--accent-l);color:var(--ink);border-radius:16px;padding:4px 10px;min-height:32px;font-size:12px;font-weight:600}.replier,.fermerVolet,.voileVolet{display:none}
 @media(max-width:860px){.avecVolet{grid-template-columns:minmax(0,1fr)}.replier{display:inline-flex;align-items:center}.volet{display:none}.volet.ouvert{display:block;position:fixed;inset:0 auto 0 0;width:min(330px,88vw);max-height:none;z-index:20;border-radius:0 20px 20px 0;padding:14px 16px calc(80px + env(safe-area-inset-bottom))}.voileVolet.ouvert{display:block;position:fixed;inset:0;z-index:19;border:0;border-radius:0;background:rgba(20,30,36,.5)}.fermerVolet{display:block;position:sticky;bottom:-64px;width:100%;margin-top:12px}.choixVolet .filtre,.volet summary,.choixVolet .lien,.bilanFiltre .jeton{min-height:44px}.bilanFiltre .sel select{width:auto}
 .volet.ouvert{animation:volet .2s ease-out}.volet.ouvert .teteVolet{top:-14px;margin-top:-14px;padding-top:14px}}
+/* recherche : en haut de la colonne des filtres, ou à côté du titre quand la page n'en a pas */
+.teteVolet{flex-wrap:wrap}.teteVolet #q{order:3;width:100%;margin:0 0 4px;padding:8px 12px;font-size:14px}.titre #q{width:220px;margin-left:auto}
+/* tri : dans le même panneau, sous la recherche */
+.triVolet{padding:4px 0 12px}.triVolet .sel{display:grid;gap:4px;font-size:13px;font-weight:700;color:var(--ink)}.triVolet select{width:100%;min-width:0;min-height:36px;font-weight:500}@media(max-width:860px){.triVolet select{min-height:44px;font-size:16px}}
 /* un filtre actif se retire toujours sans remonter la page */
 .teteVolet{position:sticky;top:-12px;z-index:1;background:var(--s);margin-top:-12px;padding-top:12px;padding-bottom:4px}
 .teteVolet .lien{min-height:36px;font-weight:700}
@@ -2664,8 +2668,19 @@ document.addEventListener('pointerup', () => { if (tourne?.v) void regler(tourne
 document.addEventListener('pointercancel', () => { if (tourne?.v) void regler(tourne.v); tourne = null; });
 
 /* ========== vues ========== */
+// sur grand écran, la recherche rejoint la colonne des filtres ; en dessous, la colonne est repliée et la recherche reste en haut
+const LARGE = matchMedia('(min-width:861px)');
+const rechercheEnHaut = () => { const q = $('q'); if (q.parentNode.localName !== 'header') document.querySelector('nav').after(q); }; // la déplacer couperait la frappe en cours
+function placerRecherche(){
+  const q = $('q'), ou = LARGE.matches && !q.hidden && ($('main').querySelector('.teteVolet') || $('main').querySelector('.titre'));
+  if (q.value !== etat.q) q.value = etat.q;
+  if (!ou) rechercheEnHaut(); else if (ou.matches('.titre')) ou.querySelector('h2').after(q); else ou.append(q);
+  document.documentElement.style.setProperty('--sousTete', document.querySelector('header').offsetHeight + 12 + 'px');
+}
+LARGE.addEventListener('change', placerRecherche);
+document.addEventListener('compositionend', e => { if (e.target.id === 'q') { etat.q = e.target.value; rendre(); } }); // accents tapés en deux touches
 function rendre(q){
-  const a = document.activeElement, surBouton = a?.id === 'rangFini', s = a?.id && $('main').contains(a) && a.matches('input:not([type=checkbox])') ? {id:a.id, v:a.value, d:a.selectionStart} : null;
+  const a = document.activeElement, surBouton = a?.id === 'rangFini', s = a?.id && $('main').contains(a) && a.matches('input:not([type=checkbox])') ? {id:a.id, v:a.value, d:a.selectionStart} : null; rechercheEnHaut(); // à l'abri pendant que la page se redessine
   const volet = document.querySelector('.volet'), hautVolet = volet?.scrollTop, ici = volet?.contains(a) && a.matches('button') ? {...a.dataset} : null; // on garde la place dans les filtres
   document.querySelectorAll('nav button').forEach(b => b.setAttribute('aria-pressed', b.dataset.vue === (etat.vue === 'fiche' ? 'modeles' : etat.vue)));
   document.querySelector('nav').hidden = etat.vue === 'creer'; $('q').hidden = ['creer','accueil','instructions','calcul','mesure','magasin','magique','reglages','fiche','compteur'].includes(etat.vue) || etat.vue === 'convertir' && !['idees','ech',undefined].includes(etat.onglet);
@@ -2674,7 +2689,7 @@ function rendre(q){
   if (PAGE) document.querySelector('nav').hidden = true;
   document.documentElement.style.setProperty('--sousTete', document.querySelector('header').offsetHeight + 12 + 'px');
   { const v = document.querySelector('.volet'); if (v && hautVolet) v.scrollTop = hautVolet; if (v && ici) [...v.querySelectorAll('button')].find(b => Object.keys(ici).length && Object.keys(ici).every(k => b.dataset[k] === ici[k]))?.focus({preventScroll:true}); }
-  majBandes(); placerGuide();
+  placerRecherche(); majBandes(); placerGuide();
   if (surBouton && $('rangFini')) $('rangFini').focus({preventScroll:true});
   if (s && $(s.id)) { const n = $(s.id); n.value = s.v; n.focus(); try { n.setSelectionRange(s.d, s.d); } catch {} }
 }
@@ -3007,7 +3022,7 @@ const filtresDe = p => (etat.filtrage ||= {})[p] ||= {};
 const valeursDe = (p, k, x) => [FILTRES[p][k][1](x)].flat().filter(Boolean);
 const passe = (p, x, sauf) => Object.entries(filtresDe(p)).every(([k,l]) => k === sauf || !l.length || valeursDe(p, k, x).some(v => l.includes(v)));
 const actifs = p => Object.entries(filtresDe(p)).flatMap(([k,l]) => l.map(v => [k,v]));
-function basculer(p, k, v){ const f = filtresDe(p); if (k === 'vider') etat.filtrage[p] = {}; else f[k] = f[k]?.includes(v) ? f[k].filter(x => x !== v) : [...f[k] || [], v]; }
+function basculer(p, k, v){ const f = filtresDe(p); if (k === 'vider') { etat.filtrage[p] = {}; etat.q = ''; } else f[k] = f[k]?.includes(v) ? f[k].filter(x => x !== v) : [...f[k] || [], v]; }
 const groupeVolet = (cle, titre, dedans, un, n = 0) => `<details data-partie="${cle}" ${etat.ouvert[cle] ?? true ? 'open' : ''}><summary>${titre}${n ? ` (${n})` : ''}</summary><div class="choixVolet ${un ? 'un' : ''}" role="group" aria-label="${titre}">${dedans}</div></details>`;
 function groupesVolet(p, base, cle1 = x => x){ // les longues listes montrent d'abord six valeurs
   const f = filtresDe(p); return Object.entries(FILTRES[p]).map(([k,[titre,,ordre]]) => { const l = base.filter(x => passe(p, x, k)), q = new Map(); for (const x of l) for (const v of valeursDe(p, k, x)) (q.get(v) || q.set(v, new Set()).get(v)).add(cle1(x)); const n = new Map([...q].map(([v,x]) => [v, x.size]));
@@ -3016,8 +3031,8 @@ function groupesVolet(p, base, cle1 = x => x){ // les longues listes montrent d'
 }
 // La page à droite, ses filtres à gauche ; sur téléphone, le volet glisse depuis la gauche.
 function avecVolet(p, groupesHtml, bilan, corps, droite = ''){
-  const a = p ? actifs(p) : [], o = etat.filtres ? 'ouvert' : '', vider = a.length ? `<button class="lien" data-fx="${p}" data-k="vider">Tout effacer</button>` : '';
-  return `<div class="avecVolet"><button class="voileVolet ${o}" data-plier="0" aria-label="Fermer les filtres" tabindex="-1"></button><aside class="volet ${o}" aria-label="Filtres"><div class="teteVolet"><h2>Filtres</h2>${vider}</div>${groupesHtml}<button class="btn plein fermerVolet" data-plier="0">Voir : ${bilan}</button></aside><div class="droite"><div class="bilanFiltre ${a.length ? 'actif' : ''}"><button class="btn replier" data-plier="1" aria-expanded="${!!o}">Filtrer${a.length ? ` (${a.length})` : ''}</button><span role="status">${bilan}</span>${a.map(([k,v]) => `<button class="jeton" data-fx="${p}" data-k="${k}" data-v="${esc(v)}" aria-label="Retirer le filtre ${esc(v)}">${esc(v)} ×</button>`).join('')}${vider}${droite}</div>${corps}</div></div>`;
+  const a = p ? actifs(p) : [], o = etat.filtres ? 'ouvert' : '', vider = p && (a.length || etat.q) ? `<button class="lien" data-fx="${p}" data-k="vider">Tout effacer</button>` : '';
+  return `<div class="avecVolet"><button class="voileVolet ${o}" data-plier="0" aria-label="Fermer les filtres" tabindex="-1"></button><aside class="volet ${o}" aria-label="Filtres"><div class="teteVolet"><h2>Filtres</h2>${vider}</div>${droite ? `<div class="triVolet">${droite}</div>` : ''}${groupesHtml}<button class="btn plein fermerVolet" data-plier="0">Voir : ${bilan}</button></aside><div class="droite"><div class="bilanFiltre ${vider ? 'actif' : ''}"><button class="btn replier" data-plier="1" aria-expanded="${!!o}">Filtrer${a.length ? ` (${a.length})` : ''}</button><span role="status">${bilan}</span>${a.map(([k,v]) => `<button class="jeton" data-fx="${p}" data-k="${k}" data-v="${esc(v)}" aria-label="Retirer le filtre ${esc(v)}">${esc(v)} ×</button>`).join('')}${vider}</div>${corps}</div></div>`;
 }
 // après un filtre, la liste repart de son début si on l'avait déjà fait défiler
 function hautDeListe(){ const l = document.querySelector('.avecVolet'), haut = document.querySelector('header').offsetHeight + 12; if (l && l.getBoundingClientRect().top < haut) scrollTo(0, Math.max(0, scrollY + l.getBoundingClientRect().top - haut)); }
@@ -3162,7 +3177,7 @@ document.addEventListener('click', e => {
   if (s.renomme) return renommer(s.renomme, s.v); if (s.otev) return void faire(b, async () => { await oterValeur(s.otev, s.v); await charger(); });
 });
 document.addEventListener('input', e => {
-  const t = e.target, s = t.dataset; if (t.id === 'q') { etat.q = t.value; return rendre(); }
+  const t = e.target, s = t.dataset; if (t.id === 'q') { etat.q = t.value; return e.isComposing ? undefined : rendre(); }
   if (s.g && t.tagName === 'INPUT') return saisieModele(t);
   if (s.essai && !e.isComposing) essayer(s.essai, {[s.k]: s.txt ? t.value : nombre(t.value)}, false);
 });
