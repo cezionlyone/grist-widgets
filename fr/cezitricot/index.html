@@ -135,16 +135,14 @@ nav button,.btn{border-radius:18px;padding:7px 16px}
 .super{grid-column:1/-1;border-top:1px solid var(--s3);padding:16px}.super h2{margin:0 0 8px}.super .sel input{display:block;font:inherit;width:130px;padding:8px 10px;border:1px solid var(--s3);border-radius:12px;background:var(--bg);color:var(--ink)}.super .case{margin:12px 0;font-size:14px}.piece{display:block;width:100%;height:auto;max-height:260px;border-radius:12px}.super dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px 18px;margin:12px 0 0}.super dt{font-size:12px;font-weight:600;color:var(--ink2)}.super dd{margin:0}
 @media(max-width:700px){.super .barre{display:grid;grid-template-columns:1fr 1fr}.super .sel input{width:100%;font-size:16px}.essai .barre{display:grid;grid-template-columns:1fr 1fr}}
 .magasin .barre{margin-bottom:12px}.magasin .sel{min-width:130px}
-#plusMenu{display:none}
 @media(max-width:700px){
   body{padding-bottom:74px}header{flex-wrap:nowrap;padding:8px 12px 16px}#q{width:auto;flex:1;margin-left:auto;font-size:16px;padding:6px 12px}
   header nav{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--s);border-top:1px solid var(--s3);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
   header nav button{font-size:11px;padding:4px 0;min-height:52px;border-radius:14px}header nav .ico{display:block;font-size:18px;line-height:1.2}
-  header nav .extra{display:none}nav.plus .extra{display:block}#plusMenu{display:block}
   .grille.cat{grid-template-columns:1fr 1fr;gap:10px}.grille.cat .corps{padding:10px}.grille.cat .carte>img{height:120px}.grille.cat .cadre .motif{height:110px}
   .btn{min-height:44px}.filtres{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.filtre{white-space:nowrap;min-height:40px}.panneau .barre{display:grid;grid-template-columns:1fr 1fr}.sel select{min-width:0;width:100%;font-size:16px}
   .edit2{grid-template-columns:1fr}
-  .long{display:none}.mag{display:inline-block}.mag::first-letter{text-transform:uppercase}.grille.cat .tete{flex-direction:column;align-items:flex-start;gap:4px}.grille.cat .tete h2{overflow-wrap:break-word;hyphens:auto}.grille.cat .btn{padding-inline:10px}dialog input,dialog select{font-size:16px}
+  .long{display:none}.grille.cat .tete{flex-direction:column;align-items:flex-start;gap:4px}.grille.cat .tete h2{overflow-wrap:break-word;hyphens:auto}.grille.cat .btn{padding-inline:10px}dialog input,dialog select{font-size:16px}
 }
 @media(min-width:701px){header nav .ico{display:none}}
 
@@ -194,7 +192,9 @@ header h1 button{all:unset;cursor:pointer}header h1 button:focus-visible{outline
 .fiche section>.titre,.lecture section>.titre{margin-top:2px}.lecture{max-width:860px}.teinte{display:flex;align-items:center;gap:7px;font-weight:600;margin-bottom:4px}.teinte i{width:14px;height:14px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}.tete{align-items:center}
 .projet>img,.projet>.ouvrage{height:200px}.projet .suivi{margin-top:12px}.projet .anneau progress{width:76px;height:76px;--e:8px}.projet .anneau>div{font-size:15px}.retour{margin-bottom:14px}
 @media(min-width:1000px){.heros~section .grille.cat{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(min-width:701px){header nav button.roue{padding-inline:7px}.roue .ico{display:inline!important}.roue .mot2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+.roue{flex:none;margin-left:auto;width:40px;height:40px;padding:0;border:0;border-radius:50%;background:none;font-size:18px;line-height:1}#q:not([hidden])+.roue{margin-left:0}.roue:hover{background:var(--s2)}.roue[aria-pressed=true]{background:var(--s2);box-shadow:inset 0 0 0 2px var(--accent)}
+.ongletsMenu{display:flex;gap:4px 20px;flex-wrap:wrap;margin:-4px 0 14px;border-bottom:1px solid var(--s3)}.ongletsMenu button{border:0;background:none;padding:8px 2px;min-height:40px;font-weight:600;color:var(--ink2);border-bottom:3px solid transparent;margin-bottom:-1px}.ongletsMenu button[aria-pressed=true]{color:var(--ink);border-color:var(--accent)}
+@media(max-width:700px){.ongletsMenu{flex-wrap:nowrap;overflow-x:auto;gap:18px}.ongletsMenu button{white-space:nowrap;min-height:44px}.roue{width:44px;height:44px;margin-right:-8px}header{gap:8px}.marque{gap:8px}}
 nav[hidden],#origine[hidden]{display:none!important}
 .outilD{display:block;width:100%;height:104px}.attente{color:#3A3026;font-size:14px}.creer>.ouvrage{height:230px}
 
@@ -253,21 +253,14 @@ summary{cursor:pointer}[data-partie=loin] summary{min-height:44px;padding:12px 0
   </div>
   <nav aria-label="Vues">
     <button class="mob" data-vue="accueil"><span class="ico">🏠</span>Accueil</button>
-    <button data-vue="modeles"><span class="ico">📖</span>Modèles</button>
     <button data-vue="compteur"><span class="ico">🔢</span><span class="long">Je tricote</span><span class="court">Tricoter</span></button>
-    <button class="extra" data-vue="magique"><span class="ico">✨</span>Magique</button>
-    <button data-vue="laines"><span class="ico">🧶</span>Laines</button>
-    <button data-vue="magasin"><span class="ico">🛍️</span><span class="long">En </span><span class="mag">magasin</span></button>
-    <button id="plusMenu" data-plus="1"><span class="ico">☰</span>Plus</button>
-    <button class="extra" data-vue="convertir"><span class="ico">🔁</span>Convertir</button>
-    <button class="extra" data-vue="glossaire"><span class="ico">📚</span>Glossaire</button>
-    <button class="extra" data-vue="projets"><span class="ico">🚧</span>Projets</button>
-    <button class="extra" data-vue="dessins"><span class="ico">❄️</span>Dessins</button>
-    <button class="extra" data-vue="mesure"><span class="ico">📏</span>Sur mesure</button>
-    <button class="extra" data-vue="materiel"><span class="ico">🪡</span>Matériel</button>
-    <button class="extra roue" data-vue="reglages" title="Réglages"><span class="ico">⚙️</span><span class="mot2">Réglages</span></button>
+    <button data-vue="modeles"><span class="ico">📖</span>Modèles</button>
+    <button data-vue="laines"><span class="ico">🧶</span><span class="long">Mon stock</span><span class="court">Stock</span></button>
+    <button data-vue="magasin"><span class="ico">🛍️</span><span class="long">En magasin</span><span class="court">Magasin</span></button>
+    <button data-vue="mesure"><span class="ico">✂️</span>Atelier</button>
   </nav>
   <input id="q" type="search" placeholder="Rechercher" aria-label="Rechercher">
+  <button class="roue" data-vue="reglages" title="Réglages" aria-label="Réglages">⚙️</button>
 </header>
 <main id="main"><p class="vide">Chargement…</p></main>
 <dialog id="dlg" aria-labelledby="dlgTitre"><h1 id="dlgTitre"></h1><form method="dialog" id="dlgForm"></form></dialog>
@@ -2137,6 +2130,10 @@ const PROTEGES = {epaisseur:CHOIX.epaisseur, outil:CHOIX.outil.slice(0,7), categ
 const LISTES = [['type','Types de tricot'],['taille','Tailles'],['epaisseur','Épaisseurs de laine'],['fibre','Matières'],['marque','Marques de laine'],['categorie','Catégories de dessins'],['famille','Familles du glossaire'],['outil','Types de matériel'],['niveau','Niveaux'],['point','Points des échantillons']];
 // Une page Grist peut n'afficher qu'une vue : …/cezitricot/?vue=laines
 const VUES = ['accueil','modeles','compteur','magique','laines','magasin','glossaire','dessins','calcul','mesure','mensurations','materiel','projets','instructions','convertir','reglages'], PAGE = VUES.find(v => v === new URLSearchParams(location.search).get('vue')) || '';
+// menu : chaque entrée ouvre sa première vue, les autres sont des onglets ; DANS = vues ouvertes depuis un onglet
+const SOUS = {compteur:[['compteur','Compteur et guide'],['projets','Mes projets']], modeles:[['modeles','Mes modèles'],['magique',"Partir d'une laine"]], laines:[['laines','Laines'],['materiel','Matériel']], mesure:[['mesure','Sur mesure'],['dessins','Dessins'],['convertir','Convertir'],['glossaire','Glossaire']]};
+const DANS = {fiche:'modeles', instructions:'modeles', calcul:'dessins', mensurations:'mesure'};
+const entree = v => Object.keys(SOUS).find(k => SOUS[k].some(x => x[0] === v)) || v;
 const etat = {ouvert:{}, lecture:null, vue:PAGE || 'accueil', q:'', f:{}, fl:{}, tri:'type', laine:null, magie:'tous', fiche:null, dessin:null, mm:null, cat:'', tricot:null, morceau:null, famille:''};
 let D = {}, V = {}, jeton = null, groupes = [], fichiers = new Map(), meta = null;
 
@@ -2682,11 +2679,13 @@ document.addEventListener('compositionend', e => { if (e.target.id === 'q') { et
 function rendre(q){
   const a = document.activeElement, surBouton = a?.id === 'rangFini', s = a?.id && $('main').contains(a) && a.matches('input:not([type=checkbox])') ? {id:a.id, v:a.value, d:a.selectionStart} : null; rechercheEnHaut(); // à l'abri pendant que la page se redessine
   const volet = document.querySelector('.volet'), hautVolet = volet?.scrollTop, ici = volet?.contains(a) && a.matches('button') ? {...a.dataset} : null; // on garde la place dans les filtres
-  document.querySelectorAll('nav button').forEach(b => b.setAttribute('aria-pressed', b.dataset.vue === (etat.vue === 'fiche' ? 'modeles' : etat.vue)));
-  document.querySelector('nav').hidden = etat.vue === 'creer'; $('q').hidden = ['creer','accueil','instructions','calcul','mesure','magasin','magique','reglages','fiche','compteur'].includes(etat.vue) || etat.vue === 'convertir' && !['idees','ech',undefined].includes(etat.onglet);
+  const onglet = DANS[etat.vue] || etat.vue, sous = !PAGE && !['fiche','instructions'].includes(etat.vue) && SOUS[entree(onglet)];
+  document.querySelectorAll('nav button, .roue').forEach(b => b.setAttribute('aria-pressed', b.dataset.vue === entree(onglet)));
+  document.querySelector('nav').hidden = document.querySelector('.roue').hidden = etat.vue === 'creer'; $('q').hidden = ['creer','accueil','instructions','calcul','mesure','magasin','magique','reglages','fiche','compteur'].includes(etat.vue) || etat.vue === 'convertir' && !['idees','ech',undefined].includes(etat.onglet);
   $('main').innerHTML = ({creer:() => vueCreer(q), modeles:vueModeles, laines:vueLaines, materiel:vueMateriel, fiche:vueFiche, magique:vueMagique, dessins:vueDessins, reglages:vueReglages, magasin:vueMagasin, mesure:vueMesure, compteur:vueCompteur, glossaire:vueGlossaire, accueil:vueAccueil, projets:vueProjets, instructions:vueInstructions, mensurations:vueMensurations, convertir:vueConvertir, calcul:() => vueDessins(true)})[etat.vue]() + '';
   if (PAGE && etat.vue !== PAGE && etat.vue !== 'creer') $('main').insertAdjacentHTML('afterbegin', `<button class="btn retour" data-vue="${PAGE}">Revenir à la page</button>`);
-  if (PAGE) document.querySelector('nav').hidden = true;
+  if (sous) $('main').insertAdjacentHTML('afterbegin', `<div class="ongletsMenu" role="group" aria-label="Onglets">${sous.map(([v,l]) => `<button data-vue="${v}" aria-pressed="${v === onglet}">${l}</button>`).join('')}</div>`);
+  if (PAGE) document.querySelector('nav').hidden = document.querySelector('.roue').hidden = true;
   document.documentElement.style.setProperty('--sousTete', document.querySelector('header').offsetHeight + 12 + 'px');
   { const v = document.querySelector('.volet'); if (v && hautVolet) v.scrollTop = hautVolet; if (v && ici) [...v.querySelectorAll('button')].find(b => Object.keys(ici).length && Object.keys(ici).every(k => b.dataset[k] === ici[k]))?.focus({preventScroll:true}); }
   placerRecherche(); majBandes(); placerGuide();
@@ -3145,7 +3144,6 @@ document.addEventListener('click', e => {
     if (s.otef) { const x = F.fichiers[s.otef]; if (s.id) x.ids = x.ids.filter(i => i !== Number(s.id)); else x.neufs.splice(Number(s.i),1); dessinerFichiers(s.otef); }
     return;
   }
-  if (s.plus) return void b.closest('nav').classList.toggle('plus'); document.querySelector('nav').classList.remove('plus');
   if (s.act) return void faire(b, async () => ACTES[s.act]());
   if (clicConvertir(s)) return;
   if (s.vue) return aller(s.vue);
