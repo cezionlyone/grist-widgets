@@ -85,6 +85,7 @@ li:first-child{border-top:0}
 .btn.plein{background:var(--accent);color:var(--on-accent)}
 .btn:disabled{opacity:.5;cursor:default}
 .actions{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap}
+.bandeau>.err:empty{display:none}
 .bandeau{background:var(--blue-l);color:var(--ink);border-radius:10px;padding:8px 14px;margin-bottom:14px;display:flex;gap:8px 14px;flex-wrap:wrap;align-items:center;justify-content:space-between;font-size:13px}
 .vide{text-align:center;padding:40px 16px;color:var(--ink2)}
 section>h2{font-size:15px;margin:18px 0 8px}
@@ -231,6 +232,8 @@ summary{cursor:pointer}[data-partie=loin] summary{min-height:44px;padding:12px 0
 .laines{display:grid;gap:12px}.rayon+.rayon{margin-top:22px}.rayon>h2{font-size:18px;margin:0 0 10px;padding-bottom:6px;border-bottom:2px solid var(--s3)}.rayon>h2 span{font:500 13px/1 Inter,system-ui,sans-serif;color:var(--ink2);margin-left:6px}.bilanFiltre .sel select{max-width:230px}.laine{display:grid;grid-template-columns:150px 230px minmax(0,1fr)}.laine .faisL{grid-column:1/-1;border-top:1px solid var(--s2);min-width:0;padding-bottom:6px}.faisL ul{list-style:none;margin:0 -14px;padding:3px 14px 10px;display:flex;gap:10px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-padding-inline:14px;scrollbar-width:thin;scrollbar-color:var(--s3) transparent;--g:0px;--d:0px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--g),#000 calc(100% - var(--d)),transparent);mask-image:linear-gradient(90deg,transparent,#000 var(--g),#000 calc(100% - var(--d)),transparent)}.faisL ul.avant{--g:36px}.faisL ul.apres{--d:36px}.faisL li{flex:0 0 132px;scroll-snap-align:start}.teteB{display:flex;align-items:center;gap:8px;min-height:32px;margin-bottom:5px}.teteB .teteC{margin:0;flex:1}.defile{width:32px;height:32px;padding:0;border:1px solid var(--accent);border-radius:50%;background:var(--s);color:var(--accent);font-size:18px;line-height:1}.defile:hover{background:var(--accent-l)}.defile:disabled{opacity:.35;cursor:default}.teteB:not(.long) .defile{display:none}@media(max-width:700px){.teteB .defile{display:none}}.faisL li button{display:flex;flex-direction:column;gap:2px;width:100%;height:100%;padding:0 0 6px;border:1px solid var(--s3);border-radius:14px;overflow:hidden;background:var(--s);color:var(--ink);text-align:left;font-size:13px;font-weight:600;line-height:1.3}.faisL li button:hover{border-color:var(--accent);background:var(--accent-l)}.faisL .mini{display:block;width:100%;aspect-ratio:1/1;overflow:hidden;background:var(--s2);margin-bottom:4px}.faisL .mini>*{display:block;width:100%;height:100%;object-fit:cover}.faisL li button>:not(.mini){padding:0 8px}.faisL .nomC{overflow-wrap:anywhere}.faisL li .sous{font-weight:400;font-size:12px}.faisL .qte{margin-top:auto;font-size:13px;color:var(--accent)}.vueL{position:relative;overflow:hidden;border-radius:20px 0 0;min-height:150px}.vueL>:first-child{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.vueL .numeros{top:auto;bottom:8px;right:8px}.laine .vueL .numero{width:46px;height:46px;font-size:10px}.laine .vueL .numero b{font-size:18px}.laine .vueL .numero.plage b{font-size:12px}.laine .corps{padding:12px 14px}.laine .infoL{padding-right:6px}.infoL h2{font-size:18px;margin:0}.totalL{margin:5px 0;font-size:14px}.totalL strong{font-size:16px}
 .teteC{font-size:12px;font-weight:600;color:var(--ink2);margin-bottom:7px}.coloriss{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:6px}.coloris{display:flex;align-items:center;gap:8px;min-height:36px;padding:4px 10px 4px 6px;border:1px solid var(--s3);border-radius:18px;background:var(--s);color:var(--ink);text-align:left}.coloris:hover{border-color:var(--accent);background:var(--accent-l)}.coloris i{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.2);flex:none}.coloris .nomC{flex:1;min-width:0;overflow-wrap:anywhere;font-size:13px;line-height:1.25}.coloris .sous{display:block;font-size:11px}.coloris strong{font-size:16px;color:var(--accent)}.coloris.vide0 .nomC,.coloris.vide0 strong{color:var(--ink2);font-weight:400}.laine .actions{margin-top:10px;align-items:center}
 .faisL li,.faisL li+li{border:0;margin:0;padding:0}@media(max-width:1180px){.laine{grid-template-columns:104px minmax(0,1fr)}.vueL{border-radius:20px 0 0}.couleursL,.faisL{grid-column:1/-1;border:0;border-top:1px solid var(--s2)}}@media(max-width:700px){.coloriss{grid-template-columns:repeat(auto-fill,minmax(138px,1fr))}.coloris{min-height:44px}}
+.guide{position:relative;list-style:none;margin:0;padding:0;max-height:min(68vh,620px);overflow-y:auto;overscroll-behavior:contain;border:1px solid var(--s3);border-radius:18px;background:var(--s)}.guide li{display:flex;align-items:center;gap:12px;margin:0;padding:9px 14px;border:0;border-top:1px solid var(--s2)}.guide li:first-child{border-top:0}.gn{flex:none;min-width:34px;height:34px;padding:0 6px;border-radius:17px;display:grid;place-items:center;background:var(--s2);font-weight:700;font-variant-numeric:tabular-nums}.gd{flex:1;min-width:0}.guide .fait{color:var(--ink2)}.gf{color:var(--ink2);font-weight:600;white-space:nowrap}.gf b,.gm .autre b{color:#8A4310}.guide .change{background:#FDF3E6}.guide .change .gn{background:#9A4B12;color:#fff}.guide .ici{display:block;background:var(--accent-l);box-shadow:inset 6px 0 0 var(--accent);padding:14px 16px 12px 22px}.ici>.gt>.gn{background:var(--accent);color:var(--on-accent);min-width:46px;height:46px;border-radius:23px;font-size:20px}.gt{display:flex;align-items:center;gap:10px;font-size:17px}.face{margin-left:auto;font-size:13px;font-weight:600;background:var(--s);border-radius:12px;padding:4px 10px;white-space:nowrap}.gc{font-size:19px;line-height:1.45;font-weight:600;margin:12px 0}.gc.multi{font-size:17px}.gc.multi>div{padding:5px 0;border-top:1px dashed color-mix(in srgb,var(--accent) 35%,transparent)}.gc.multi>div:first-child{border-top:0}.gm{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap}.gm div{background:var(--s);border-radius:12px;padding:6px 14px;text-align:center}.gm .autre{background:#FDF3E6}.gm b{display:block;font:600 26px/1.1 Fraunces,Georgia,serif}.gm span{font-size:12px;color:var(--ink2)}.gm i{font-style:normal;font-size:22px;color:var(--accent)}.gm em{font-style:normal;font-weight:600;color:var(--ink2)}.gNote{margin:10px 0 0;font-size:14px}.guide .lien{margin-top:4px}.prochain{margin:10px 2px;font-weight:600;color:var(--ink2)}
+@media(max-width:800px){.avecGuide{gap:12px}.avecGuide>section:first-child{display:contents}.avecGuide>section:nth-child(2){order:1}.avecGuide .jauge{order:2}.avecGuide .etatRang{order:3;margin:0}.avecGuide .deuxBoutons{order:4}.avecGuide>section>.bandeau,.avecGuide .bandeau{order:0}.avecGuide .rang{min-height:96px;grid-template-columns:1fr auto;place-content:center stretch;align-items:center;justify-items:start;padding:12px 24px;border-radius:26px;text-align:left}.avecGuide .rang strong{font-size:54px;grid-column:2;grid-row:1/3}.avecGuide .rang span{grid-column:1}.avecGuide section>h2:first-child{margin-top:0}.guide{max-height:min(58vh,470px)}.gc{font-size:18px}.gc.multi{font-size:16px;margin:8px 0}.gt{font-size:16px}}
 </style>
 </head>
 <body>
@@ -1077,7 +1080,8 @@ const SCHEMA = [
    {
     "id": "Texte",
     "type": "Text",
-    "label": "Texte"
+    "label": "Texte",
+    "d": "Seulement pour une étape rangée seule sur sa ligne. Sinon, tout est dans « Étapes »."
    },
    {
     "id": "Visuels",
@@ -1085,11 +1089,30 @@ const SCHEMA = [
     "label": "Visuels"
    },
    {
+    "id": "Etapes",
+    "type": "Text",
+    "label": "Étapes",
+    "d": "Toutes les étapes de cette taille. Chaque étape commence par une ligne comme : ## 2. Dos | Le dos | rangs 1 à 76"
+   },
+   {
+    "id": "Guide_rangs",
+    "type": "Text",
+    "label": "Rang par rang (technique)",
+    "d": "Les consignes rang par rang, écrites par l'appli."
+   },
+   {
+    "id": "Decoupe",
+    "type": "Text",
+    "label": "Découpe (technique)",
+    "d": "Lu par l'appli et par le compteur : numéro, partie, titre et rangs de chaque étape.",
+    "f": "import re, json\n# Un titre d'étape s'écrit : ## 2. Dos | Le dos | rangs 1 à 76\nr = []\nfor i, t in enumerate(re.findall(r'(?m)^## (\\d+\\. .*)$', $Etapes or '')):\n  o, _, t = t.partition('. ')\n  p = t.split(' | ')\n  if len(p) > 1 and re.match(r'photos [\\d, ]+$', p[-1]):\n    p.pop()\n  m = re.match(r'rangs? (\\d+)(?: à (\\d+))?$', p[-1]) if len(p) > 1 else None\n  if m:\n    p.pop()\n  r.append([i, int(o), p[0].strip(), ' | '.join(p[1:]), int(m.group(1)) if m else 0, int(m.group(2) or 0) if m else 0])\nreturn json.dumps(r)"
+   },
+   {
     "id": "Mots",
     "type": "RefList:Glossaire",
     "label": "Mots du glossaire",
     "v": "Terme",
-    "f": "import re\ntexte = ('%s %s' % ($Titre or '', $Texte or '')).lower().replace('\\u2019', \"'\")\nmots = []\nfor g in Glossaire.all:\n  for m in [g.Terme or ''] + (g.Autres_mots or '').split(','):\n    m = m.strip().lower().replace('\\u2019', \"'\")\n    if len(m) > 2:\n      mots.append((m, g.id))\ntrouves = []\nfor m, i in sorted(mots, key=lambda x: (-len(x[0]), x[0])):\n  texte, n = re.subn(r\"(?<!\\w)(?<!sur l')\" + re.escape(m) + r\"(?!\\w)\", '|', texte)\n  if n and i not in trouves:\n    trouves.append(i)\nreturn sorted(trouves)"
+    "f": "import re\ntexte = ('%s %s %s' % ($Titre or '', $Texte or '', $Etapes or '')).lower().replace('\\u2019', \"'\")\nmots = []\nfor g in Glossaire.all:\n  for m in [g.Terme or ''] + (g.Autres_mots or '').split(','):\n    m = m.strip().lower().replace('\\u2019', \"'\")\n    if len(m) > 2:\n      mots.append((m, g.id))\ntrouves = []\nfor m, i in sorted(mots, key=lambda x: (-len(x[0]), x[0])):\n  texte, n = re.subn(r\"(?<!\\w)(?<!sur l')\" + re.escape(m) + r\"(?!\\w)\", '|', texte)\n  if n and i not in trouves:\n    trouves.append(i)\nreturn sorted(trouves)"
    }
   ]
  },
@@ -1235,11 +1258,42 @@ const SCHEMA = [
     "label": "Partie des instructions"
    },
    {
+    "id": "Etape_cle",
+    "type": "Int",
+    "label": "Étape (technique)",
+    "d": "Lu par l'appli : l'étape qui contient le rang en cours.",
+    "f": "import json\nif not $Partie:\n  return None\nl = []\nfor x in Instructions.lookupRecords(Modele=$Projet.Modele, Taille=$Projet.Taille):\n  if x.Etapes:\n    l += [(e[1], 1000000 + x.id * 1000 + e[0], e[4], e[5]) for e in json.loads(x.Decoupe or '[]') if e[2] == $Partie]\n  elif x.Partie == $Partie:\n    l.append((x.Ordre or 0, x.id, x.Rang_debut or 0, x.Rang_fin or 0))\nif not l:\n  return None\nl.sort(key=lambda e: e[:2])\nr = $Rang_en_cours\nif not r:\n  return l[-1][1]\nreturn next((e[1] for e in l if e[2] and e[2] <= r <= (e[3] or e[2])), l[0][1])"
+   },
+   {
     "id": "Etape",
-    "type": "Ref:Instructions",
+    "type": "Text",
     "label": "Étape d'instructions",
-    "v": "Titre",
-    "f": "if not $Partie:\n  return None\nl = sorted((i for i in Instructions.lookupRecords(Modele=$Projet.Modele, Taille=$Projet.Taille) if i.Partie == $Partie), key=lambda i: i.Ordre or 0)\nif not l:\n  return None\nr = $Rang_en_cours\nif not r:\n  return l[-1]\nreturn next((i for i in l if i.Rang_debut and i.Rang_debut <= r <= (i.Rang_fin or i.Rang_debut)), l[0])"
+    "f": "import json\nc = $Etape_cle\nif not c:\n  return ''\nif c < 1000000:\n  return Instructions.lookupOne(id=c).Titre\ni, n = divmod(c - 1000000, 1000)\nreturn next((e[3] for e in json.loads(Instructions.lookupOne(id=i).Decoupe or '[]') if e[0] == n), '')"
+   },
+   {
+    "id": "Guide",
+    "type": "Text",
+    "label": "Guide (technique)",
+    "d": "Lu par l'appli : chaque rang, sa consigne, ses mailles au départ et à l'arrivée.",
+    "f": "import json\nif not $Partie:\n  return ''\nl = []\nfor x in Instructions.lookupRecords(Modele=$Projet.Modele, Taille=$Projet.Taille):\n  for i, c in enumerate(json.loads(x.Guide_rangs or '[]')):\n    if c.get('Partie') == $Partie and c.get('Du'):\n      l.append((1000000 + x.id * 1000 + i, c))\nif not l:\n  return ''\ndef quand(c):\n  d = c['Du']\n  return range(d, min(c.get('Au') or d, d + 1500) + 1, max(1, c.get('Tous_les') or 1))\n# La consigne la plus précise gagne : celle qui concerne le moins de rangs.\nqui = {}\nfor i, c in sorted(l, key=lambda x: (-len(quand(x[1])), x[0])):\n  for r in quand(c):\n    qui[r] = (i, c)\nd = $Premier_rang or 1\ng, n = [], None\nfor r in range(min(d, min(qui)), min($Dernier_rang or max(qui), d + 1500) + 1):\n  i, c = qui.get(r, (0, {}))\n  if c.get('Mailles_debut') and r == c['Du']:\n    n = c['Mailles_debut']\n  a = n\n  if c and n is not None:\n    n += c.get('Change') or 0\n  if r >= d:\n    g.append([r, i, a, n])\nreturn json.dumps(g)"
+   },
+   {
+    "id": "Consigne_rang",
+    "type": "Text",
+    "label": "Consigne du rang",
+    "f": "import json\nr = $Rang_en_cours\nc = next((x[1] for x in json.loads($Guide or '[]') if x[0] == r), 0)\nif not c:\n  return ''\ni, n = divmod(c - 1000000, 1000)\nreturn json.loads(Instructions.lookupOne(id=i).Guide_rangs or '[]')[n].get('Consigne', '')"
+   },
+   {
+    "id": "Mailles_depart",
+    "type": "Int",
+    "label": "Mailles au départ",
+    "f": "import json\nr = $Rang_en_cours\nreturn next((x[2] for x in json.loads($Guide or '[]') if x[0] == r), None)"
+   },
+   {
+    "id": "Mailles_arrivee",
+    "type": "Int",
+    "label": "Mailles à l'arrivée",
+    "f": "import json\nr = $Rang_en_cours\nreturn next((x[3] for x in json.loads($Guide or '[]') if x[0] == r), None)"
    }
   ]
  },
@@ -1966,13 +2020,13 @@ const SCHEMA = [
     "id": "Nombres",
     "type": "Text",
     "label": "Nombres convertis (étape | unité | patron | moi)",
-    "f": "import re, math\nif not $Rapport_mailles or not $Rapport_rangs:\n  return ''\ndef arrondi(v, pas):\n  return int(max(pas, math.floor(v / pas + 0.5) * pas))\nr = []\nfor i in sorted(Instructions.lookupRecords(Modele=$Modele, Taille=$Modele.Taille_choisie), key=lambda i: (i.Ordre or 0, i.id)):\n  if re.match(r'avant|mat[ée]riel|échantillon', (i.Partie or '').strip().lower()):\n    continue\n  vus = set()\n  for ligne in [i.Titre or ''] + (i.Texte or '').split('\\n'):\n    if re.search(r'10 cm|échantillon|^\\s*(contrôle|à savoir|à vérifier)', ligne.lower()):\n      continue\n    t = [('mailles', int(x)) for x in re.findall(r'(\\d+)\\s*(?:m|mailles?)\\b', ligne) if int(x) >= 10]\n    t += [('rangs', int(x)) for x in re.findall(r'[Rr]angs?\\s+\\d+\\s+à\\s+(\\d+)', ligne) if int(x) >= 4]\n    for u, v in t:\n      if (u, v) in vus:\n        continue\n      vus.add((u, v))\n      # un nombre pair reste pair : côtes 1x1, motifs centrés, retour sur l'endroit\n      k = $Rapport_mailles if u == 'mailles' else $Rapport_rangs\n      titre = re.sub(r'\\s*\\|\\s*', ' ', ' : '.join(x for x in [i.Partie, i.Titre] if x))\n      r.append('%s | %s | %d | %d' % (titre, u, v, arrondi(v * k, 2 if v % 2 == 0 else 1)))\nreturn '\\n'.join(r)"
+    "f": "import re, math, json\nif not $Rapport_mailles or not $Rapport_rangs:\n  return ''\ndef arrondi(v, pas):\n  return int(max(pas, math.floor(v / pas + 0.5) * pas))\nr = []\netapes = []\nfor x in Instructions.lookupRecords(Modele=$Modele, Taille=$Modele.Taille_choisie):\n  if x.Etapes:\n    b = re.split(r'(?m)^## (?=\\d+\\. )', x.Etapes)[1:]\n    etapes += [(e[1], x.id, e[0], e[2], e[3], b[e[0]].partition('\\n')[2]) for e in json.loads(x.Decoupe or '[]')]\n  else:\n    etapes.append((x.Ordre or 0, x.id, 0, x.Partie, x.Titre, x.Texte))\nfor _, _, _, partie, nom, texte in sorted(etapes, key=lambda e: e[:3]):\n  if re.match(r'avant|mat[ée]riel|échantillon', (partie or '').strip().lower()):\n    continue\n  vus = set()\n  for ligne in [nom or ''] + (texte or '').split('\\n'):\n    if re.search(r'10 cm|échantillon|^\\s*(contrôle|à savoir|à vérifier)', ligne.lower()):\n      continue\n    t = [('mailles', int(x)) for x in re.findall(r'(\\d+)\\s*(?:m|mailles?)\\b', ligne) if int(x) >= 10]\n    t += [('rangs', int(x)) for x in re.findall(r'[Rr]angs?\\s+\\d+\\s+à\\s+(\\d+)', ligne) if int(x) >= 4]\n    for u, v in t:\n      if (u, v) in vus:\n        continue\n      vus.add((u, v))\n      # un nombre pair reste pair : côtes 1x1, motifs centrés, retour sur l'endroit\n      k = $Rapport_mailles if u == 'mailles' else $Rapport_rangs\n      titre = re.sub(r'\\s*\\|\\s*', ' ', ' : '.join(x for x in [partie, nom] if x))\n      r.append('%s | %s | %d | %d' % (titre, u, v, arrondi(v * k, 2 if v % 2 == 0 else 1)))\nreturn '\\n'.join(r)"
    },
    {
     "id": "Conseil",
     "type": "Text",
     "label": "Conseils",
-    "f": "import re\nif not $Rapport_mailles:\n  return ''\nr = []\ndef x(v):\n  return ('%.1f' % v).rstrip('0').rstrip('.').replace('.', ',')\nb = [y for y in Besoins_laine.lookupRecords(Modele=$Modele) if y.Mailles_piece]\nmoi = next((y for y in b if y.Taille == $Modele.Taille_choisie), None)\nif moi and abs($Rapport_mailles - 1) >= 0.03:\n  but, m = moi.Mailles_piece * 10.0 / $Modele.Echantillon_mailles, $Echantillon_utile.Mailles_10\n  r.append('Sans rien changer, tes %d mailles feraient %s cm de large au lieu de %s.' % (moi.Mailles_piece, x(moi.Mailles_piece * 10.0 / m), x(but)))\n  p = [y for y in b if y.Taille != moi.Taille and abs(y.Mailles_piece * 10.0 / m - but) <= 1.5]\n  if p:\n    p = min(p, key=lambda y: (abs(y.Mailles_piece * 10.0 / m - but), y.id))\n    r.append('Autre piste : les %d mailles de la taille %s donnent presque ta largeur (%s cm). Il reste à convertir les rangs.' % (p.Mailles_piece, p.Taille, x(p.Mailles_piece * 10.0 / m)))\nt = ' '.join('%s %s' % (i.Titre or '', i.Texte or '') for i in Instructions.lookupRecords(Modele=$Modele, Taille=$Modele.Taille_choisie)).lower()\nif abs($Rapport_mailles - 1) >= 0.03 or abs(($Rapport_rangs or 1) - 1) >= 0.03:\n  if re.search(r'augment|diminu', t):\n    r.append('Augmentations et diminutions : répartis-les à nouveau sur ton nombre de rangs.')\n  if re.search(r'raglan|torsade|jacquard|grille|empiècement', t):\n    r.append('Ce modèle a un raglan ou des motifs : garde les nombres entiers du motif et vérifie chaque étape.')\nif $Echantillon_utile.Du_patron:\n  r.append(\"L'échantillon de cette laine vient d'un patron : vérifie-le avec tes propres mailles.\")\nreturn '\\n'.join(r)"
+    "f": "import re\nif not $Rapport_mailles:\n  return ''\nr = []\ndef x(v):\n  return ('%.1f' % v).rstrip('0').rstrip('.').replace('.', ',')\nb = [y for y in Besoins_laine.lookupRecords(Modele=$Modele) if y.Mailles_piece]\nmoi = next((y for y in b if y.Taille == $Modele.Taille_choisie), None)\nif moi and abs($Rapport_mailles - 1) >= 0.03:\n  but, m = moi.Mailles_piece * 10.0 / $Modele.Echantillon_mailles, $Echantillon_utile.Mailles_10\n  r.append('Sans rien changer, tes %d mailles feraient %s cm de large au lieu de %s.' % (moi.Mailles_piece, x(moi.Mailles_piece * 10.0 / m), x(but)))\n  p = [y for y in b if y.Taille != moi.Taille and abs(y.Mailles_piece * 10.0 / m - but) <= 1.5]\n  if p:\n    p = min(p, key=lambda y: (abs(y.Mailles_piece * 10.0 / m - but), y.id))\n    r.append('Autre piste : les %d mailles de la taille %s donnent presque ta largeur (%s cm). Il reste à convertir les rangs.' % (p.Mailles_piece, p.Taille, x(p.Mailles_piece * 10.0 / m)))\nt = ' '.join('%s %s %s' % (i.Titre or '', i.Texte or '', i.Etapes or '') for i in Instructions.lookupRecords(Modele=$Modele, Taille=$Modele.Taille_choisie)).lower()\nif abs($Rapport_mailles - 1) >= 0.03 or abs(($Rapport_rangs or 1) - 1) >= 0.03:\n  if re.search(r'augment|diminu', t):\n    r.append('Augmentations et diminutions : répartis-les à nouveau sur ton nombre de rangs.')\n  if re.search(r'raglan|torsade|jacquard|grille|empiècement', t):\n    r.append('Ce modèle a un raglan ou des motifs : garde les nombres entiers du motif et vérifie chaque étape.')\nif $Echantillon_utile.Du_patron:\n  r.append(\"L'échantillon de cette laine vient d'un patron : vérifie-le avec tes propres mailles.\")\nreturn '\\n'.join(r)"
    },
    {
     "id": "Resultat",
@@ -2079,7 +2133,7 @@ let D = {}, V = {}, jeton = null, groupes = [], fichiers = new Map(), meta = nul
 
 /* ========== lecture ========== */
 const api = () => grist.docApi;
-const agir = a => api().applyUserActions(a);
+const agir = a => agirLots(a);
 function lignes(t){ return t.id.map((id,i) => { const r = {id}; for (const k in t) if (k !== 'id') r[k] = t[k][i]; return r; }); }
 async function lireMeta(){
   const [t, c] = await Promise.all([api().fetchTable('_grist_Tables'), api().fetchTable('_grist_Tables_column')]);
@@ -2126,10 +2180,87 @@ async function lireTout(){
   if (q.tables.length || q.cols.length || q.types.length) { D = {}; etat.vue = 'creer'; return rendre(q); }
   const t = await Promise.all([...TABLES, '_grist_Attachments'].map(n => api().fetchTable(n)));
   D = {}; TABLES.forEach((n,i) => D[n] = lignes(t[i])); fichiers = new Map(lignes(t.at(-1)).map(f => [f.id, f]));
+  await deplier();
   if (fichiers.size) { try { await jetonFrais(); } catch { jeton = null; } }
   regrouper(); lireChoix(); if (etat.vue === 'creer') etat.vue = PAGE || 'accueil'; rendre();
 }
 async function relire(...tables){ const t = await Promise.all(tables.map(n => api().fetchTable(n))); tables.forEach((n,i) => D[n] = lignes(t[i])); rendre(); }
+
+/* ========== étapes et rangs regroupés ========== */
+// Grist compte les lignes : la table Instructions garde une ligne par modèle et par taille, avec toutes ses étapes
+// (texte lisible) et ses consignes rang par rang. L'appli les déplie en D.Instructions et D.Rangs, et chaque
+// modification d'une étape ou d'un rang réécrit la ligne. Une étape rangée seule sur sa ligne reste lue.
+const VIRTUEL = 1e6, C_RANGS = ['Partie','Du','Au','Tous_les','Titre','En_bref','Consigne','Face','Mailles_debut','Change','Note'];
+let LOTS = [];
+const estLot = r => !!(r.Etapes || r.Guide_rangs), cleLot = r => (r.Modele || 0) + '|' + (r.Taille || '');
+const uneLigne = v => String(v ?? '').replace(/\s*[\r\n]+\s*/g, ' ').trim();
+function ecrireEtapes(l){
+  return l.map(e => { const ph = liste(e.Visuels), t = [uneLigne(e.Partie).replace(/ \| /g, ' / '), uneLigne(e.Titre)];
+    if (e.Rang_debut || e.Rang_fin) t.push(e.Rang_fin ? `rangs ${e.Rang_debut || 0} à ${e.Rang_fin}` : `rang ${e.Rang_debut}`);
+    if (ph.length) t.push('photos ' + ph.join(', '));
+    return `## ${Math.max(0, Math.round(e.Ordre || 0))}. ${t.join(' | ')}\n${String(e.Texte ?? '').replace(/\r\n?/g, '\n').replace(/^## (?=\d+\. )/gm, ' ## ')}`; }).join('\n\n');
+}
+function lireEtapes(txt){
+  const l = []; for (const x of String(txt || '').replace(/\r\n?/g, '\n').split(/^## (?=\d+\. )/m).slice(1)) {
+    const f = x.indexOf('\n'), tete = f < 0 ? x : x.slice(0, f), n = tete.indexOf('. '), p = tete.slice(n + 2).split(' | '), e = {Ordre:Number(tete.slice(0, n)), Texte:f < 0 ? '' : x.slice(f + 1), Visuels:null, Rang_debut:0, Rang_fin:0};
+    let m; if (p.length > 1 && (m = p.at(-1).match(/^photos ([\d, ]+)$/))) { p.pop(); e.Visuels = ['L', ...m[1].split(',').map(Number).filter(Boolean)]; }
+    if (p.length > 1 && (m = p.at(-1).match(/^rangs? (\d+)(?: à (\d+))?$/))) { p.pop(); e.Rang_debut = Number(m[1]); e.Rang_fin = Number(m[2] || 0); }
+    e.Partie = p[0].trim(); e.Titre = p.slice(1).join(' | '); l.push(e); }
+  l.forEach((e,i) => { if (i < l.length - 1) e.Texte = e.Texte.replace(/\n\n$/, ''); });
+  return l;
+}
+const ecrireRangs = l => l.length ? JSON.stringify(l.map(x => Object.fromEntries(C_RANGS.filter(k => x[k] || x[k] === 0 && k === 'Change').map(k => [k, x[k]])))) : '';
+async function deplier(){
+  LOTS = D.Instructions.filter(estLot);
+  const de = r => ({Modele:r.Modele, Taille:r.Taille, lot:r.id}), id = (r, i) => VIRTUEL + r.id * 1000 + i;
+  D.Rangs = [...(meta.tables.has('Rangs') ? lignes(await api().fetchTable('Rangs')) : []), ...LOTS.flatMap(r => lireJson(r.Guide_rangs).map((x,i) => ({...Object.fromEntries(C_RANGS.map(k => [k, null])), ...x, ...de(r), id:id(r, i)})))];
+  D.Instructions = [...D.Instructions.filter(r => !estLot(r)), ...LOTS.flatMap(r => lireEtapes(r.Etapes).map((e,i) => ({...e, ...de(r), Mots:r.Mots, id:id(r, i)})))];
+}
+// Réécrit les lignes des modèles et tailles touchés ; les lignes à une seule étape rejoignent leur groupe.
+function reecrire(cles, etapes, rangs){
+  const a = [], ordre = (x, y) => (x.Ordre || 0) - (y.Ordre || 0) || (x.id || Infinity) - (y.id || Infinity) || 0, vieux = {Instructions:[], Rangs:[]};
+  for (const c of cles) {
+    const e = etapes.filter(x => cleLot(x) === c).sort(ordre), g = rangs.filter(x => cleLot(x) === c), lots = LOTS.filter(x => cleLot(x) === c).map(x => x.id), seules = D.Instructions.filter(x => !x.lot && cleLot(x) === c).map(x => x.id), tete = [...lots, ...seules][0];
+    vieux.Rangs.push(...D.Rangs.filter(x => !x.lot && cleLot(x) === c).map(x => x.id));
+    if (!e.length && !g.length) { vieux.Instructions.push(...lots, ...seules); continue; }
+    if (e.length > 999 || g.length > 999) throw new Error('Trop d\'étapes pour une seule taille.');
+    const x = e[0] || g[0], n = e.length, ph = uniques(e.flatMap(y => liste(y.Visuels))), v = {Modele:x.Modele, Taille:x.Taille || '', Etapes:ecrireEtapes(e), Guide_rangs:ecrireRangs(g), Visuels:ph.length ? ['L', ...ph] : null, Titre:n ? pluriel(n, 'étape') : 'Rang par rang', Ordre:null, Partie:'', Rang_debut:null, Rang_fin:null, Texte:''};
+    a.push(tete ? ['UpdateRecord','Instructions',tete,v] : ['AddRecord','Instructions',null,v]);
+    vieux.Instructions.push(...[...lots, ...seules].filter(i => i !== tete));
+  }
+  for (const t in vieux) if (vieux[t].length) a.push(['BulkRemoveRecord', t, vieux[t]]);
+  return a;
+}
+async function agirLots(a){
+  const vise = x => /Record$/.test(x[0]) && (x[1] === 'Instructions' || x[1] === 'Rangs');
+  if (!a.some(vise)) return api().applyUserActions(a);
+  const S = {Instructions:D.Instructions.map(x => ({...x})), Rangs:D.Rangs.map(x => ({...x}))}, cles = new Set(), ou = [], suite = [];
+  for (const x of a) {
+    if (!vise(x)) { ou.push(suite.push(x) - 1); continue; }
+    ou.push(-1); const [op, t, ids, v] = x, tous = [].concat(ids), vals = i => /^Bulk/.test(op) && v ? Object.fromEntries(Object.entries(v).map(([k,l]) => [k, l[i]])) : v;
+    if (/Add/.test(op)) tous.forEach((_, i) => { const n = {...vals(i)}; S[t].push(n); cles.add(cleLot(n)); });
+    else for (const [i, id] of tous.entries()) { const n = S[t].find(y => y.id === id); if (!n) continue; cles.add(cleLot(n)); if (/Remove/.test(op)) S[t] = S[t].filter(y => y !== n); else { Object.assign(n, vals(i)); cles.add(cleLot(n)); } }
+  }
+  const tout = [...suite, ...reecrire(cles, S.Instructions, S.Rangs)]; if (!tout.length) return {retValues:a.map(() => null)};
+  const r = await api().applyUserActions(tout); return {...r, retValues:ou.map(i => i < 0 ? null : r.retValues[i])};
+}
+const aRegrouper = () => [...D.Instructions, ...D.Rangs].filter(x => !x.lot);
+const empreinte = () => [...D.Instructions.map(e => JSON.stringify([cleLot(e), e.Ordre || 0, uneLigne(e.Partie), uneLigne(e.Titre), e.Rang_debut || 0, e.Rang_fin || 0, String(e.Texte ?? '').replace(/\r\n?/g, '\n'), liste(e.Visuels)])), ...D.Rangs.map(x => JSON.stringify([cleLot(x), C_RANGS.map(k => x[k] || 0)]))].sort();
+async function regrouperEtapes(){
+  await charger();
+  const cles = uniques(aRegrouper().map(cleLot)), avant = empreinte();
+  // relecture à blanc avant d'écrire : ce qui ne se relirait pas à l'identique arrête tout
+  for (const c of cles) { const e = D.Instructions.filter(x => cleLot(x) === c).sort((x,y) => (x.Ordre||0) - (y.Ordre||0) || x.id - y.id), l = lireEtapes(ecrireEtapes(e)), sig = x => JSON.stringify([x.Ordre || 0, uneLigne(x.Partie), uneLigne(x.Titre), x.Rang_debut || 0, x.Rang_fin || 0, String(x.Texte ?? '').replace(/\r\n?/g, '\n'), liste(x.Visuels)]);
+    if (l.length !== e.length || e.some((x,i) => sig(x) !== sig(l[i]))) throw new Error(`Rien n'a été modifié : une étape de ${par('Modeles', e[0]?.Modele)?.Nom || 'ce modèle'} ne se relit pas à l'identique.`); }
+  for (let i = 0; i < cles.length; i += 25) await api().applyUserActions(reecrire(cles.slice(i, i + 25), D.Instructions, D.Rangs));
+  await charger(); const apres = empreinte();
+  if (avant.length !== apres.length || avant.some((x,i) => x !== apres[i])) throw new Error("Le contenu relu diffère de l'original. Reviens à la version précédente dans l'historique du document.");
+}
+function carteRegrouper(){
+  const n = aRegrouper().length; if (n < 200) return '';
+  const total = Object.entries(D).reduce((s,[t,l]) => s + (t === 'Rangs' || t === 'Instructions' ? 0 : l.length), 0) + LOTS.length + n, fin = total - n - LOTS.length + uniques([...D.Instructions, ...D.Rangs].map(cleLot)).length;
+  return `<div class="bandeau" id="regrouper"><span>Ton document a ${nb(total)} lignes. En regroupant les étapes par modèle et par taille, il en aura ${nb(fin)}. Tes étapes restent les mêmes dans l'appli.</span><button class="btn plein" data-act="regrouper">Regrouper les étapes</button><div class="err" id="errRegrouper" role="alert" style="position:static;margin:0"></div></div>`;
+}
 
 /* ========== création des tables et des champs ========== */
 const NOUVEAU = c => { const w = {}; if (c.ch) w.choices = CHOIX[c.ch]; if (c.id === 'Apercu' || c.id === 'Texte' || c.id === 'Notes' || c.id === 'Conseil' || ['En_bref','Geste','Astuce'].includes(c.id)) w.wrap = true; if (c.type === 'Date') w.dateFormat = 'DD-MM-YYYY'; if (c.sw) w.widget = 'Switch';
@@ -2241,7 +2372,8 @@ function fiche(table, titre, champs, rec, o = {}){ // formulaire simple, une lig
   nouveauF();
   ouvrir(rec.id ? 'Modifier ' + titre : 'Ajouter ' + titre, `<div class="deux">${champs.filter(c => !c.large).map(c => champ(c, rec[c.k])).join('')}</div>${champs.filter(c => c.large).map(c => champ(c, rec[c.k])).join('')}${pied('Enregistrer', !!rec.id)}`, {
     pret:o.pret, suppr: rec.id ? () => o.suppr ? o.suppr(rec) : confirmer(`Supprimer ${titre} ?`, 'Cette ligne sera supprimée de Grist.', [['RemoveRecord', table, rec.id]]) : null,
-    ok: async form => { const v = {...(o.defaut || {}), ...lireChamps(champs, form)}; const m = o.controle?.(v); if (m) throw new Error(m); await poserListes(); Object.assign(v, await envoyerFichiers()); if (table === 'Laines' && !v.Epaisseur) delete v.Epaisseur; await agir([rec.id ? ['UpdateRecord', table, rec.id, v] : ['AddRecord', table, null, v], ...(rec.id && o.suite ? o.suite({...rec, ...v}) : [])]); }});
+    ok: async form => { const v = {...(o.defaut || {}), ...lireChamps(champs, form)}; const m = o.controle?.(v); if (m) throw new Error(m); await poserListes(); Object.assign(v, await envoyerFichiers()); if (table === 'Laines' && !v.Epaisseur) delete v.Epaisseur; const x = await agir([rec.id ? ['UpdateRecord', table, rec.id, v] : ['AddRecord', table, null, v], ...(rec.id && o.suite ? o.suite({...rec, ...v}) : [])]);
+      if (table === 'Morceaux' && !rec.id && v.Rangs_faits) await agir([['UpdateRecord', table, x.retValues[0], {Rangs_faits:v.Rangs_faits}]]); /* à la création, la formule du compteur ajoute 1 */ }});
 }
 function confirmer(titre, texte, actions, apres){ nouveauF(); ouvrir(titre, `<p>${esc(texte)}</p>${pied('Supprimer')}`, {classe:'', ok: async () => { await agir(actions); apres?.(); }}); }
 function refuser(titre, texte){ nouveauF(); ouvrir(titre, `<p>${esc(texte)}</p><div class="actions"><button class="btn" value="non">Compris</button></div>`, {classe:''}); }
@@ -2352,13 +2484,13 @@ async function enregistrerModele(m, form, champs){
 }
 function supprimerModele(m){
   if (D.Projets.some(p => p.Modele === m.id)) return refuser('Modèle utilisé', "Ce modèle a un projet. Supprime d'abord le projet depuis sa fiche.");
-  const a = ['Besoins_laine','Besoins_materiel','Instructions','Placements','Sur_mesure','Calculs_prix','Conversions'].map(t => [t, D[t].filter(x => x.Modele === m.id).map(x => x.id)]).filter(x => x[1].length).map(([t,i]) => ['BulkRemoveRecord',t,i]);
+  const a = ['Besoins_laine','Besoins_materiel','Instructions','Rangs','Placements','Sur_mesure','Calculs_prix','Conversions'].map(t => [t, D[t].filter(x => x.Modele === m.id).map(x => x.id)]).filter(x => x[1].length).map(([t,i]) => ['BulkRemoveRecord',t,i]);
   confirmer(`Supprimer ${m.Nom} ?`, 'Le modèle part avec ses tailles, son matériel et ses instructions.', [...a, ['RemoveRecord','Modeles',m.id]], () => { etat.vue = 'modeles'; });
 }
-const copie = (t, r, plus) => { const o = {}; for (const c of SCHEMA.find(x => x.id === t).cols) if (!c.f || c.decl) o[c.id] = r[c.id]; return ['AddRecord', t, null, {...o, ...plus}]; };
+const copie = (t, r, plus) => { const o = {}; for (const c of t === 'Rangs' ? ['Taille', ...C_RANGS].map(id => ({id})) : SCHEMA.find(x => x.id === t).cols) if (!c.f || c.decl) o[c.id] = r[c.id]; return ['AddRecord', t, null, {...o, ...plus}]; };
 async function dupliquer(m){
   const id = (await agir([copie('Modeles', m, {Nom:m.Nom + ' (copie)', Exemple:false})])).retValues[0];
-  await agir(['Besoins_laine','Besoins_materiel','Instructions'].flatMap(t => D[t].filter(x => x.Modele === m.id).map(x => copie(t, x, {Modele:id})))); etat.fiche = id; await charger();
+  await agir(['Besoins_laine','Besoins_materiel','Instructions','Rangs'].flatMap(t => D[t].filter(x => x.Modele === m.id).map(x => copie(t, x, {Modele:id})))); etat.fiche = id; await charger();
 }
 
 /* ----- dessin : grille à cliquer ----- */
@@ -2537,7 +2669,7 @@ function rendre(q){
   if (PAGE) document.querySelector('nav').hidden = true;
   document.documentElement.style.setProperty('--sousTete', document.querySelector('header').offsetHeight + 12 + 'px');
   { const v = document.querySelector('.volet'); if (v && hautVolet) v.scrollTop = hautVolet; if (v && ici) [...v.querySelectorAll('button')].find(b => Object.keys(ici).length && Object.keys(ici).every(k => b.dataset[k] === ici[k]))?.focus({preventScroll:true}); }
-  majBandes();
+  majBandes(); placerGuide();
   if (surBouton && $('rangFini')) $('rangFini').focus({preventScroll:true});
   if (s && $(s.id)) { const n = $(s.id); n.value = s.v; n.focus(); try { n.setSelectionRange(s.d, s.d); } catch {} }
 }
@@ -2569,7 +2701,7 @@ function vueAccueil(){
   const ou = mo ? [mo.Nom, complet(mo) ? 'tous les rangs sont faits' : mo.Rang_en_cours ? 'rang ' + nb((mo.Premier_rang||1) + compte(mo).n) : ''].filter(Boolean).join(', ') : e ? [e.Partie, e.Titre].filter(Boolean).join(', ') : p?.Avancement || '';
   const faisables = D.Modeles.filter(x => x.Bilan === 'Tout est là').length, idees = D.Modeles.filter(x => x.id !== m?.id && !['En cours','En pause'].includes(x.Bilan)).sort((a,b) => (b.Bilan === 'Tout est là') - (a.Bilan === 'Tout est là') || !!b.Envie - !!a.Envie).slice(0,4);
   const stock = groupes.filter(g => g.dispo > 0).sort((a,b) => b.dispo - a.dispo), mots = D.Glossaire.filter(g => g.En_bref), mot = mots[Math.floor(Date.now()/864e5) % (mots.length || 1)], autres = tricots().slice(1,4);
-  return `${bandeau()}${p ? `<section class="heros"><div class="toile">${m ? visuel(m) : pelotes('#C4704F',1,{aiguilles:true})}${numeros(m)}</div><div class="mots"><div class="type">Sur mes aiguilles</div><h2>${esc(p.Nom)}</h2><div class="suivi">${anneau(p.Progression, 'Avancement de ' + p.Nom)}<div><div class="sous">J'en suis à</div><p>${esc(ou || 'À commencer')}</p>${p.Morceaux_finis ? `<div class="sous">${esc(p.Morceaux_finis)} morceaux finis</div>` : ''}</div></div>
+  return `${bandeau()}${carteRegrouper()}${p ? `<section class="heros"><div class="toile">${m ? visuel(m) : pelotes('#C4704F',1,{aiguilles:true})}${numeros(m)}</div><div class="mots"><div class="type">Sur mes aiguilles</div><h2>${esc(p.Nom)}</h2><div class="suivi">${anneau(p.Progression, 'Avancement de ' + p.Nom)}<div><div class="sous">J'en suis à</div><p>${esc(ou || 'À commencer')}</p>${p.Morceaux_finis ? `<div class="sous">${esc(p.Morceaux_finis)} morceaux finis</div>` : ''}</div></div>
       <div class="actions"><button class="btn plein grand" data-compter="${p.id}">Reprendre mon tricot</button>${m ? `<button class="btn" data-fiche="${m.id}">Voir la fiche</button>` : ''}</div>${autres.length ? `<div class="sous autres">Aussi en cours : ${autres.map(x => `<button class="lien" data-compter="${x.id}">${esc(x.Nom)}</button>`).join('')}</div>` : ''}</div></section>`
     : `<section class="heros"><div class="toile">${pelotes('#C4704F',1,{aiguilles:true})}</div><div class="mots"><h2>Qu'est-ce qu'on tricote ?</h2><p>Choisis un modèle ou pars d'une laine de ton stock.</p><div class="actions"><button class="btn plein grand" data-vue="modeles">Voir mes modèles</button><button class="btn" data-vue="magique">Partir d'une laine</button></div></div></section>`}
     <div class="panneau chiffres"><button data-vue="laines"><strong>${nb(groupes.reduce((s,g) => s+g.dispo,0))} m</strong><span>de laine disponible</span></button><button data-vue="modeles"><strong>${D.Modeles.length}</strong><span>modèle${D.Modeles.length > 1 ? 's' : ''}</span></button><button data-dispo="1"><strong>${faisables}</strong><span>à tricoter tout de suite</span></button></div>
@@ -2686,7 +2818,7 @@ async function envoyerCompte(id){
       const t = lignes(await api().fetchTable('Morceaux')), w = enAttente.get(id); if (w.n !== n || w.fini !== fini) continue;
       D.Morceaux = t; enAttente.delete(id); break;
     }
-    const m = par('Morceaux',id), p = m && par('Projets',m.Projet), e = m && !m.Fini && par('Instructions',m.Etape);
+    const m = par('Morceaux',id), p = m && par('Projets',m.Projet), e = m && !m.Fini && par('Instructions',m.Etape_cle);
     if (p && ((e && e.Ordre !== p.Etape) || p.Statut === 'Prévu')) await agir([['UpdateRecord','Projets',p.id,{...(e ? {Etape:e.Ordre} : {}), ...(p.Statut === 'Prévu' ? {Statut:'En cours'} : {})}]]);
     D.Projets = lignes(await api().fetchTable('Projets'));
   } catch (x) { console.log('CéZiTricot', x); const w = enAttente.get(id); if (w) { w.enVol = false; w.erreur = true; } }
@@ -2713,6 +2845,30 @@ function ouvrirTricot(modele){
     const id = (await agir([['AddRecord','Projets',null,p]])).retValues[0], q = morceauxProposes(p); if (q.length) await agir([ajoutMorceaux(id, q)]);
     etat.tricot = id; etat.morceau = null; etat.vue = 'compteur'; }});
 }
+// Guide rang par rang : Grist prépare la liste (Morceaux.Guide), ici on met en avant le rang en cours.
+const mailles = (a, b) => b - a > 0 ? `+${nb(b - a)}` : `−${nb(a - b)}`;
+function guideRangs(m, rang, etape){
+  const g = lireJson(m.Guide); if (!g.length) return '';
+  const change = x => x[2] !== null && x[2] !== x[3], suite = g.find(x => x[0] > rang && change(x)), t = suite && par('Rangs', suite[1]);
+  return `<h2>Rang par rang</h2><ol class="guide" data-cle="${m.id}|${rang}">${g.map(x => { const [n,id,a,b] = x, l = par('Rangs', id) || {}, bref = esc(l.En_bref || l.Titre || 'Pas de consigne pour ce rang'), fin = b === null ? '' : `<span class="gf">${change(x) ? `<b>${mailles(a,b)}</b> ` : ''}${nb(b)} m</span>`;
+    if (n !== rang) return `<li class="${n < rang ? 'fait' : ''} ${change(x) ? 'change' : ''}"><span class="gn">${n < rang ? '<span aria-hidden="true">✓</span>' : nb(n)}</span><span class="gd">${n < rang ? `Rang ${nb(n)} : ` : ''}${bref}</span>${fin}</li>`;
+    // au premier rang, la note (« Monte d'abord… ») se lit avant la consigne
+    const note = oui => oui && l.Note ? `<p class="gNote">${esc(l.Note)}</p>` : '', lignesC = l.Consigne ? texteLie({Texte:l.Consigne, Mots:etape?.Mots}).replace(/(\d) m(?= )/g, '$1\u00a0m').split('\n') : [];
+    return `<li class="ici" aria-current="step"><div class="gt"><span class="gn">${nb(n)}</span><strong>${esc(l.Titre || 'Rang ' + n)}</strong>${l.Face ? `<span class="face">${esc(l.Face)}</span>` : ''}</div>${note(n === g[0][0])}<div class="gc ${lignesC.length > 2 ? 'multi' : ''}">${lignesC.map(t => `<div>${t}</div>`).join('') || 'Pas de consigne pour ce rang.'}</div>
+      ${a === null ? '' : `<div class="gm"><div><b>${nb(a)}</b><span>mailles au départ</span></div><i aria-hidden="true">→</i><div class="${change(x) ? 'autre' : ''}"><b>${nb(b)}</b><span>mailles à l'arrivée</span></div><em>${change(x) ? mailles(a,b) + (Math.abs(b - a) > 1 ? ' mailles' : ' maille') : 'rien ne change'}</em></div>`}${note(n !== g[0][0])}${l.id ? `<button class="lien" data-modifrang="${l.id}">Corriger ce rang</button>` : `<button class="lien" data-ajoutrang="${m.id}" data-n="${n}">Écrire la consigne</button>`}</li>`; }).join('')}</ol>
+    ${suite ? `<p class="prochain">Prochain changement : rang ${nb(suite[0])}${t?.Titre ? ', ' + esc(t.Titre.charAt(0).toLowerCase() + t.Titre.slice(1)) : ''} (${suite[0] - rang > 1 ? `dans ${nb(suite[0] - rang)} rangs` : 'au prochain rang'}).</p>` : ''}`;
+}
+// Le rang en cours reste en vue ; on ne bouge pas la liste si c'est toujours le même rang.
+let placeGuide = null;
+document.addEventListener('scroll', e => { if (e.target.classList?.contains('guide')) placeGuide = {cle:e.target.dataset.cle, y:e.target.scrollTop}; }, {capture:true, passive:true});
+function placerGuide(){ const u = document.querySelector('.guide'); if (!u) return; const i = u.querySelector('.ici'); u.scrollTop = placeGuide?.cle === u.dataset.cle ? placeGuide.y : i ? Math.max(0, i.offsetTop - Math.max(0, Math.min(104, u.clientHeight - i.offsetHeight - 40))) : 0; }
+const C_RANG = [{k:'Du',l:'Du rang',t:'nb',auto:1},{k:'Au',l:'Au rang (vide : un seul)',t:'nb'},{k:'Tous_les',l:'Tous les… rangs (vide : tous)',t:'nb'},{k:'Taille',l:'Taille',t:'choix',ch:'taille'},{k:'Partie',l:'Partie (dos, manche…)'},{k:'Titre',l:'Titre'},{k:'En_bref',l:'En bref, pour la liste'},{k:'Face',l:"Face (sur l'endroit, sur l'envers)"},{k:'Mailles_debut',l:'Mailles au départ (premier rang seulement)',t:'nb'},{k:'Change',l:'Mailles en plus, ou en moins avec −',t:'nb'},{k:'Consigne',l:'Consigne',t:'texte',large:1},{k:'Note',l:'À savoir',t:'texte',large:1}];
+const ouvrirRang = r => fiche('Rangs', r.id && r.Au > r.Du ? `les rangs ${r.Du} à ${r.Au}` : 'un rang du guide', C_RANG, r, {defaut:{Modele:r.Modele}, controle:v => !v.Du ? 'Indique le rang.' : v.Au && v.Au < v.Du ? 'Le dernier rang doit suivre le premier.' : ''});
+// Taille du tricot changée après coup : le compteur garde les rangs de l'ancienne taille.
+function rangsAutreTaille(p){
+  const fin = (t, partie) => Math.max(0, ...D.Instructions.filter(i => i.Modele === p.Modele && (i.Taille||'') === t && i.Partie === partie).map(i => i.Rang_fin || i.Rang_debut || 0)), ts = uniques(D.Instructions.filter(i => i.Modele === p.Modele).map(i => i.Taille||''));
+  return morceauxDe(p.id).map(m => ({m, fin:fin(p.Taille||'', m.Partie)})).filter(({m,fin:f}) => m.Partie && m.Dernier_rang && f && f !== m.Dernier_rang && ts.some(t => t !== (p.Taille||'') && fin(t, m.Partie) === m.Dernier_rang));
+}
 function vueCompteur(){
   const ts = tricots(), p = ts.find(x => x.id === etat.tricot) || ts[0], tete = `<div class="titre"><h2>Je tricote</h2><button class="btn" data-tricoter="0">+ Commencer un tricot</button></div>`;
   if (!p) return tete + `<p class="vide">Aucun tricot en cours.</p>`;
@@ -2726,12 +2882,13 @@ function vueCompteur(){
   const gros = c.fini ? `<div class="bravo"><strong>${esc(m.Nom)} : fini !</strong>${suite ? `<button class="btn plein" data-morceau="${suite.id}">Passer à : ${esc(suite.Nom)}</button>` : '<span>Tous les morceaux sont finis, bravo.</span>'}</div>`
     : plein || (!m.Dernier_rang && l.length && !l.some(i => i.Rang_debut)) ? `<button id="rangFini" class="rang" data-morceaufini="${m.id}" data-v="1"><span>${plein ? 'Tous les rangs sont faits' : 'Sans rang à compter'}</span><strong>Morceau fini</strong></button>`
     : `<button id="rangFini" class="rang" data-rang="${m.id}"><span>${esc(m.Nom)}, je tricote le rang</span><strong>${nb(rang)}</strong><span>Appuie quand il est fini</span></button>`;
-  return tete + choixT + `<div class="compteur"><section>${gros}
+  const guide = c.fini || plein ? '' : guideRangs(m, rang, i0), ecarts = rangsAutreTaille(p);
+  return tete + choixT + (ecarts.length ? `<div class="bandeau" role="status"><span>Ton tricot est en ${esc(p.Taille)}, mais le compteur a les rangs d'une autre taille : ${esc(ecarts.map(e => `${e.m.Nom}, ${e.fin} rangs et non ${e.m.Dernier_rang}`).join(' ; '))}.</span><button class="btn" data-majrangs="${p.id}">Mettre à jour</button></div>` : '') + `<div class="compteur ${guide ? 'avecGuide' : ''}"><section>${gros}
     ${m.Total ? `<div class="jauge" role="progressbar" aria-label="Rangs faits" aria-valuemin="0" aria-valuemax="${m.Total}" aria-valuenow="${Math.min(c.n,m.Total)}"><span style="width:${Math.min(100, c.n*100/m.Total)}%;background:var(--accent)"></span></div>` : ''}
     <p class="etatRang" role="status">${c.fini ? '' : `${pluriel(c.n,'rang')} fait${c.n>1?'s':''}${m.Total ? `, encore ${nb(Math.max(0,m.Total-c.n))}` : ''}`}</p>
     ${c.erreur ? `<div class="bandeau" role="alert"><span>Pas encore enregistré dans Grist. Vérifie ta connexion, ne ferme pas la page.</span><button class="btn" data-renvoi="${m.id}">Réessayer</button></div>` : ''}
     <div class="actions deuxBoutons"><button class="btn" data-annuler="${m.id}" ${c.n || c.fini ? '' : 'disabled'}>${c.fini ? 'Reprendre ce morceau' : 'Annuler le dernier rang'}</button>${c.fini || plein ? '' : `<button class="btn" data-morceaufini="${m.id}" data-v="1">Morceau fini</button>`}<button class="lien" data-modifmorceau="${m.id}">Corriger</button></div></section>
-    <section>${ici.length ? `<h2>À faire maintenant</h2>${ici.map(i => etape(i, true)).join('')}` : ''}${l.length > ici.length ? `<details><summary>${ici.length ? 'Les autres étapes de ce morceau' : 'Les étapes de ce morceau'}</summary>${l.filter(i => !ici.includes(i)).map(i => etape(i)).join('')}</details>` : ''}</section></div>`;
+    <section>${guide ? `${guide}${l.length ? `<details data-partie="patron" ${etat.ouvert.patron ? 'open' : ''}><summary>Lire les étapes entières</summary>${l.map(i => etape(i, ici.includes(i))).join('')}</details>` : ''}` : `${ici.length ? `<h2>À faire maintenant</h2>${ici.map(i => etape(i, true)).join('')}` : ''}${l.length > ici.length ? `<details><summary>${ici.length ? 'Les autres étapes de ce morceau' : 'Les étapes de ce morceau'}</summary>${l.filter(i => !ici.includes(i)).map(i => etape(i)).join('')}</details>` : ''}${m.Partie && !c.fini && m.Dernier_rang ? `<button class="lien" data-ajoutrang="${m.id}" data-n="${rang}">+ Écrire un guide rang par rang</button>` : ''}`}</section></div>`;
 }
 
 /* ----- page magique ----- */
@@ -2911,7 +3068,7 @@ function vueMensurations(){
   return `<div class="titre"><h2>Mensurations</h2><button class="btn plein" data-ajout="personne">+ Ajouter une personne</button></div>${l.length ? `<div class="grille">${l.map(p => `<article class="carte"><div class="corps"><h2>${esc(p.Nom)}</h2><ul style="margin-top:8px">${C.map(([t,k]) => `<li class="ligne"><span>${t}</span><strong>${p[k] ? cm(p[k]) : 'à compléter'}</strong></li>`).join('')}</ul>${p.Notes ? `<p class="sous" style="white-space:pre-line">${esc(p.Notes)}</p>` : ''}<div class="actions"><button class="btn" data-adapter="${p.id}">Adapter un modèle</button><button class="lien" data-personne="${p.id}">Modifier</button></div></div></article>`).join('')}</div>` : `<p class="vide">${D.Mensurations.length ? 'Personne ne correspond.' : 'Ajoute une personne pour adapter tes modèles à ses mesures.'}</p>`}`;
 }
 function vueReglages(){
-  return `<div class="titre"><h2>Mes listes</h2></div><p style="margin-top:0">Ce que tu ajoutes ici apparaît dans les filtres, les formulaires et les colonnes de Grist. Renommer une valeur la renomme partout.</p><div class="grille">${LISTES.map(([k,t]) => `<article class="carte"><div class="corps"><h2>${t}</h2><ul class="valeurs">${V[k].map(x => { const n = usages(k,x), p = PROTEGES[k]?.includes(x); return `<li><span>${esc(x)}</span><span class="sous">${p ? 'sert aux calculs' : n ? `utilisé ${n} fois` : 'libre'}</span>${p ? '' : `<button class="lien" data-renomme="${k}" data-v="${esc(x)}">Renommer</button>${n ? '' : `<button class="lien danger" data-otev="${k}" data-v="${esc(x)}">Supprimer</button>`}`}</li>`; }).join('')}</ul><form class="ajout" data-ajoutv="${k}"><input name="v" aria-label="Nouvelle valeur pour ${t}" placeholder="Nouvelle valeur"><button class="btn">Ajouter</button></form></div></article>`).join('')}</div>`;
+  return `${carteRegrouper()}<div class="titre"><h2>Mes listes</h2></div><p style="margin-top:0">Ce que tu ajoutes ici apparaît dans les filtres, les formulaires et les colonnes de Grist. Renommer une valeur la renomme partout.</p><div class="grille">${LISTES.map(([k,t]) => `<article class="carte"><div class="corps"><h2>${t}</h2><ul class="valeurs">${V[k].map(x => { const n = usages(k,x), p = PROTEGES[k]?.includes(x); return `<li><span>${esc(x)}</span><span class="sous">${p ? 'sert aux calculs' : n ? `utilisé ${n} fois` : 'libre'}</span>${p ? '' : `<button class="lien" data-renomme="${k}" data-v="${esc(x)}">Renommer</button>${n ? '' : `<button class="lien danger" data-otev="${k}" data-v="${esc(x)}">Supprimer</button>`}`}</li>`; }).join('')}</ul><form class="ajout" data-ajoutv="${k}"><input name="v" aria-label="Nouvelle valeur pour ${t}" placeholder="Nouvelle valeur"><button class="btn">Ajouter</button></form></div></article>`).join('')}</div>`;
 }
 function renommer(k, v){ nouveauF(); ouvrir('Renommer « ' + v + ' »', `<label>Nouveau nom<input name="v" autofocus value="${esc(v)}"></label>${pied('Renommer')}`, {classe:'', ok: async form => {
   const n = form.elements.v.value.trim(); if (!n) throw new Error('Indique un nom.'); if (n === v) return; if (V[k].includes(n)) throw new Error('Cette valeur existe déjà.');
@@ -2940,7 +3097,7 @@ function ouvrirLancer(m){
 }
 function retirerExemples(){
   const ids = t => D[t].filter(r => r.Exemple).map(r => r.id), mo = ids('Modeles'), la = ids('Laines'), ma = ids('Materiel'), pr = ids('Projets'), lies = (t,f) => D[t].filter(f).map(r => r.id);
-  const a = [['Morceaux', lies('Morceaux', r => pr.includes(r.Projet))], ['Laine_des_projets', lies('Laine_des_projets', r => pr.includes(r.Projet) || la.includes(r.Laine))], ...['Besoins_laine','Besoins_materiel','Instructions','Placements','Sur_mesure','Calculs_prix','Conversions'].map(t => [t, lies(t, r => mo.includes(r.Modele))]), ['Projets',pr], ['Modeles',mo], ['Laines',la], ['Materiel',ma]].filter(x => x[1].length).map(([t,i]) => ['BulkRemoveRecord',t,i]);
+  const a = [['Morceaux', lies('Morceaux', r => pr.includes(r.Projet))], ['Laine_des_projets', lies('Laine_des_projets', r => pr.includes(r.Projet) || la.includes(r.Laine))], ...['Besoins_laine','Besoins_materiel','Instructions','Rangs','Placements','Sur_mesure','Calculs_prix','Conversions'].map(t => [t, lies(t, r => mo.includes(r.Modele))]), ['Projets',pr], ['Modeles',mo], ['Laines',la], ['Materiel',ma]].filter(x => x[1].length).map(([t,i]) => ['BulkRemoveRecord',t,i]);
   confirmer('Retirer les exemples ?', `Seules les lignes cochées « Ligne d'exemple » partent : ${pluriel(mo.length,'modèle')}, ${pluriel(la.length,'laine')}, ${pluriel(ma.length,'outil')}, ${pluriel(pr.length,'projet')}.`, a);
 }
 
@@ -2948,6 +3105,7 @@ function retirerExemples(){
 function signaler(e){ console.log('CéZiTricot', e); const d = document.createElement('div'); d.className = 'toast'; d.setAttribute('role','alert'); d.textContent = e?.message || String(e); document.body.append(d); setTimeout(() => d.remove(), 6000); }
 async function faire(b, f){ b?.classList.add('occupe'); try { await f(); } catch (e) { signaler(e); } finally { b?.classList.remove('occupe'); } }
 const ACTES = {
+  regrouper: async () => { try { await regrouperEtapes(); } catch (e) { rendre(); const z = $('errRegrouper'); if (z) z.textContent = e.message || String(e); throw e; } },
   installer: async () => { try { await installer(); } catch (e) { $('errCreer').textContent = 'La création a échoué : ' + (e.message || e); throw e; } await charger(); },
   echPatrons: async () => { const l = deMesPatrons(), k = Object.keys(l[0] || {}); if (l.length) await agir([['BulkAddRecord','Echantillons',l.map(() => null),Object.fromEntries(k.map(x => [x, l.map(y => y[x])]))]]); await charger(); },
   exemples: retirerExemples, modifier:() => ouvrirModele(par('Modeles',etat.fiche)), aiguille:() => ajouterAiguille(par('Modeles',etat.fiche)), dupliquer:() => dupliquer(par('Modeles',etat.fiche)), supprimer:() => { nouveauF(); supprimerModele(par('Modeles',etat.fiche)); },
@@ -2979,6 +3137,9 @@ document.addEventListener('click', e => {
   if (s.modiflaine) return ouvrirLaine(par('Laines',id('modiflaine'))); if (s.bain) return ouvrirLaine({...par('Laines',id('bain')), id:undefined, Bain:'', Pelotes:null}); if (s.autrecouleur) return ouvrirLaine({...par('Laines',id('autrecouleur')), id:undefined, Couleur:'', Teinte:'', Bain:'', Photo:null, Pelotes:null}); if (s.modifoutil) return ouvrirOutil(par('Materiel',id('modifoutil'))); if (s.modifdessin) return ouvrirDessin(par('Dessins',id('modifdessin'))); if (s.personne) return ouvrirPersonne(par('Mensurations',id('personne'))); if (s.projet) return ouvrirProjet(par('Projets',id('projet'))); if (s.etape) return ouvrirEtape(par('Instructions',id('etape')), par('Modeles',etat.fiche));
   if (s.ote) return confirmer('Retirer de ce modèle ?', 'Le calcul enregistré sera supprimé.', [['RemoveRecord', s.ote, Number(s.id)]]);
   if (s.rang) return compter(id('rang')); if (s.annuler) return annulerRang(id('annuler')); if (s.morceaufini) return finirMorceau(id('morceaufini'), s.v === '1'); if (s.renvoi) return envoyerCompte(id('renvoi'));
+  if (s.modifrang) return ouvrirRang(par('Rangs', id('modifrang')));
+  if (s.ajoutrang) { const m = par('Morceaux', id('ajoutrang')), p = par('Projets', m.Projet); return ouvrirRang({Modele:p.Modele, Taille:p.Taille, Partie:m.Partie, Du:id('n')}); }
+  if (s.majrangs) return void faire(b, async () => { const e = rangsAutreTaille(par('Projets', id('majrangs'))); await agir(e.map(x => ['UpdateRecord','Morceaux',x.m.id,{Dernier_rang:x.fin}])); await charger(); });
   if (s.morceau) { etat.morceau = id('morceau'); return rendre(); } if (s.modifmorceau) return ouvrirMorceau(par('Morceaux', id('modifmorceau'))); if (s.ajoutmorceau) return ouvrirMorceau(null, id('ajoutmorceau'));
   if (s.compter) { etat.tricot = id('compter'); etat.morceau = null; return aller('compteur'); } if (s.tricoter) return ouvrirTricot(id('tricoter') || null);
   if (s.preparer) return void faire(b, async () => { await agir([ajoutMorceaux(id('preparer'), morceauxProposes(par('Projets',id('preparer'))))]); await charger(); });
